@@ -571,7 +571,6 @@
     }
 
     .pc-in {
-      display: grid;
       position: relative;
       width: 100%;
       transform-style: preserve-3d;
@@ -579,12 +578,19 @@
       transform: rotate(var(--tilt, 0deg));
     }
 
+    .pc-in.is-height-anim {
+      transition: transform 0.65s cubic-bezier(0.24, 0.85, 0.3, 1), height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .pc.is-flipped .pc-in {
       transform: rotateY(180deg) rotate(0deg);
     }
 
     .pc-face {
-      grid-area: 1 / 1;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background: var(--paper);
@@ -2108,6 +2114,21 @@
       return card.note + "\n\n" + extra;
     }
 
+    const cardObservers = [];
+
+    function syncAllCardHeights() {
+      cardsContainer.querySelectorAll(".pc").forEach((btn) => {
+        if (typeof btn._syncCardHeight === "function") {
+          btn._syncCardHeight();
+        }
+      });
+    }
+
+    window.addEventListener("resize", syncAllCardHeights);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncAllCardHeights);
+    }
+
     function buildUnlockedCard(card) {
       const wrap = document.createElement("div");
       wrap.className = "pc-wrap reveal";
@@ -2159,9 +2180,26 @@
       inner.appendChild(back);
       btn.appendChild(inner);
 
+      const syncCardHeight = () => {
+        const targetFace = btn.classList.contains("is-flipped") ? back : front;
+        const h = targetFace.offsetHeight;
+        if (h > 0) {
+          inner.style.height = h + "px";
+        }
+      };
+      btn._syncCardHeight = syncCardHeight;
+
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(syncCardHeight);
+        ro.observe(front);
+        ro.observe(back);
+        cardObservers.push(ro);
+      }
+
       btn.addEventListener("click", () => {
         const flipped = btn.classList.toggle("is-flipped");
         btn.setAttribute("aria-pressed", String(flipped));
+        syncCardHeight();
       });
 
       wrap.appendChild(btn);
@@ -2221,6 +2259,9 @@
     }
 
     function renderChapters() {
+      while (cardObservers.length) {
+        cardObservers.pop().disconnect();
+      }
       cardsContainer.innerHTML = "";
       let hasLocked = false;
 
@@ -2232,6 +2273,13 @@
         } else {
           cardsContainer.appendChild(buildUnlockedCard(card));
         }
+      });
+
+      syncAllCardHeights();
+      requestAnimationFrame(() => {
+        cardsContainer.querySelectorAll(".pc-in").forEach((el) => {
+          el.classList.add("is-height-anim");
+        });
       });
 
       if (countdownInterval) {
