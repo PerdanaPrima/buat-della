@@ -1170,7 +1170,6 @@
       padding: 22px 20px 20px;
       text-align: center;
       --card-tilt: -2deg;
-      overflow: hidden;
     }
 
     .duck-stage {
@@ -1496,7 +1495,7 @@
     <section class="reveal" aria-labelledby="chapters-heading">
       <div class="sec-head">
         <h2 id="chapters-heading" class="sec-title">catatan kecil buat tiap kota</h2>
-        <p class="sec-sub">yang udah kebuka boleh dibalik, yang masih disegel tunggu waktunya yaa</p>
+        <p id="chapters-sub" class="sec-sub">yang udah kebuka boleh dibalik, yang masih disegel tunggu waktunya yaa</p>
       </div>
       <div id="cards" class="cards-stack"></div>
     </section>
@@ -1614,15 +1613,23 @@
       // Tanggal bunga ini dikasih ke Della (format WIB +07:00) -> hari ini = hari ke-0
       giftGivenAt: "2026-11-28T00:00:00+07:00",
 
-      // Tanggal berangkat pulang dari Duri (YYYY-MM-DD) untuk mengubah otomatis isi kartu pos Duri (sebelum / hari-H / sesudah)
-      // Tanggal & jam selesai magang (jam 18:00 WIB) untuk mengubah "bakal nuntasin" -> "udah nuntasin"
+      // Tanggal & jam selesai magang (jam 18:00 WIB) untuk mengubah "bakal nuntasin" -> "udah nuntasin" & fase kartu Duri
       magangDoneAt: "2026-12-03T18:00:00+07:00",
 
+      // Tanggal & jam pindah dari Duri ke Berastagi -> mengubah caption Duri "kota kecil ini" -> "kota kecil itu"
+      duriLeftAt: "2026-12-07T00:00:00+07:00",
+
+      // Tanggal berangkat pulang dari Duri (YYYY-MM-DD) untuk isi belakang kartu pos Duri (sebelum / hari-H / sesudah)
       duriDepartureDate: "2026-12-05",
       duriDynamicNotes: {
         before: "kalau butuh bantuan buat packing, beres-beres, atau persiapan pulang, kabarin aja yaa. nanti bawa pulang semua cerita serunya dari kota kecil ini.",
         onDay: "hari ini akhirnya pulang yaa.. cek lagi barang-barangnya, pastikan gak ada yang ketinggalan di kos. tiati di jalan, bawa pulang semua cerita serunya dari kota kecil ini yaa..",
-        after: "semoga semua pengalaman, tawa, dan cerita bahagia selama di kota kecil ini selalu jadi kenangan yang hangat buat della bawa ke mana pun nanti yaa.."
+        after: "semoga semua pengalaman, tawa, dan cerita bahagia selama di kota kecil itu selalu jadi kenangan yang hangat buat della bawa ke mana pun nanti yaa.."
+      },
+
+      chaptersSub: {
+        hasLocked: "yang udah kebuka boleh dibalik, yang masih disegel tunggu waktunya yaa",
+        allOpen: "semua kartu udah kebuka, ketuk aja buat dibalik dan baca ulang yaa"
       },
 
       // Ubah ke true (atau buka URL dengan ?preview=open) kalau mau tes buka semua surat terkunci
@@ -1651,7 +1658,17 @@
           id: "duri",
           where: "duri, riau",
           title: "akhirnya beres juga",
+          titlePhases: {
+            beforeMagang: "bentar lagi beres",
+            afterMagangInDuri: "akhirnya beres juga",
+            afterLeftDuri: "akhirnya beres juga"
+          },
           caption: "magang di kota kecil ini resmi tuntas",
+          captionPhases: {
+            beforeMagang: "magang di kota kecil ini bentar lagi beress",
+            afterMagangInDuri: "magang di kota kecil ini resmi tuntas",
+            afterLeftDuri: "magang di kota kecil itu resmi tuntas"
+          },
           tilt: "-1deg",
           unlockAt: null, // null = langsung bisa dibuka sekarang
           lockedHint: "",
@@ -1667,7 +1684,7 @@
           caption: "udara dingin, masakan rumah, dan full turu",
           tilt: "0.9deg",
           // Ganti tanggal & jam kedatangan di Berastagi di sini (WIB +07:00):
-          unlockAt: "2026-12-03T18:00:00+07:00",
+          unlockAt: "2026-12-07T00:00:00+07:00",
           lockedHint: "baru boleh dibuka pas della udah sampai di berastagi yaa",
           image: "./assets/images/berastagi.jpg",
           imageAlt: "Ilustrasi pagi berkabut di Berastagi dengan secangkir teh hangat",
@@ -1681,7 +1698,7 @@
           caption: "pot kecil ini siap duduk di pojok meja rumbai",
           tilt: "-0.7deg",
           // Ganti tanggal & jam balik ke Pekanbaru/Rumbai di sini (WIB +07:00):
-          unlockAt: "2026-12-15T09:00:00+07:00",
+          unlockAt: "2027-01-10T00:00:00+07:00",
           lockedHint: "baru boleh dibuka pas della udah balik ke pekanbaru yaa",
           image: "./assets/images/pekanbaru.jpg",
           imageAlt: "Ilustrasi meja belajar cerah di kamar kos dengan pot bunga kawat bulu",
@@ -2097,11 +2114,33 @@
       return { days, hours: pad(hours), mins: pad(mins), secs: pad(secs) };
     }
 
+    const chaptersSubEl = document.getElementById("chapters-sub");
+
+    function getDuriTimelinePhase() {
+      const now = Date.now();
+      const doneTs = new Date(SITE_CONFIG.magangDoneAt).getTime();
+      const leftTs = new Date(SITE_CONFIG.duriLeftAt).getTime();
+      if (!Number.isNaN(doneTs) && now < doneTs) {
+        return "beforeMagang";
+      }
+      if (!Number.isNaN(leftTs) && now < leftTs) {
+        return "afterMagangInDuri";
+      }
+      return "afterLeftDuri";
+    }
+
+    function resolveCardText(card, phaseField, fallbackField) {
+      const phases = card[phaseField];
+      if (!phases) return card[fallbackField];
+      const phase = getDuriTimelinePhase();
+      return phases[phase] || card[fallbackField];
+    }
+
     function getChapterNote(card) {
       if (card.id !== "duri" || !SITE_CONFIG.duriDepartureDate || !SITE_CONFIG.duriDynamicNotes) {
         return card.note;
       }
-      const now = new Date();
+      const now = new Date(Date.now());
       const pad = (n) => (n < 10 ? "0" + n : String(n));
       const todayKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
       const depKey = SITE_CONFIG.duriDepartureDate;
@@ -2130,6 +2169,9 @@
     }
 
     function buildUnlockedCard(card) {
+      const cardTitle = resolveCardText(card, "titlePhases", "title");
+      const cardCaption = resolveCardText(card, "captionPhases", "caption");
+
       const wrap = document.createElement("div");
       wrap.className = "pc-wrap reveal";
 
@@ -2137,7 +2179,7 @@
       btn.type = "button";
       btn.className = "pc";
       btn.setAttribute("aria-pressed", "false");
-      btn.setAttribute("aria-label", "Kartu pos " + card.where + ": " + card.title + ". Ketuk untuk membalik.");
+      btn.setAttribute("aria-label", "Kartu pos " + card.where + ": " + cardTitle + ". Ketuk untuk membalik.");
 
       const inner = document.createElement("div");
       inner.className = "pc-in";
@@ -2152,8 +2194,8 @@
         <div class="pc-front-meta">
           <div>
             <span class="pc-where-sm">${card.where}</span>
-            <h3 class="pc-title">${card.title}</h3>
-            <p class="pc-cap">${card.caption}</p>
+            <h3 class="pc-title">${cardTitle}</h3>
+            <p class="pc-cap">${cardCaption}</p>
           </div>
           <span class="pc-turn" aria-hidden="true">balik ↻</span>
         </div>
@@ -2258,12 +2300,15 @@
       return wrap;
     }
 
+    let activeDuriPhase = null;
+
     function renderChapters() {
       while (cardObservers.length) {
         cardObservers.pop().disconnect();
       }
       cardsContainer.innerHTML = "";
       let hasLocked = false;
+      activeDuriPhase = getDuriTimelinePhase();
 
       SITE_CONFIG.chapters.forEach((card) => {
         const rem = getRemainingMs(card.unlockAt);
@@ -2274,6 +2319,12 @@
           cardsContainer.appendChild(buildUnlockedCard(card));
         }
       });
+
+      if (chaptersSubEl && SITE_CONFIG.chaptersSub) {
+        chaptersSubEl.textContent = hasLocked
+          ? SITE_CONFIG.chaptersSub.hasLocked
+          : SITE_CONFIG.chaptersSub.allOpen;
+      }
 
       syncAllCardHeights();
       requestAnimationFrame(() => {
@@ -2293,7 +2344,7 @@
 
       if (hasLocked) {
         countdownInterval = setInterval(() => {
-          let needsRerender = false;
+          let needsRerender = activeDuriPhase !== getDuriTimelinePhase();
           SITE_CONFIG.chapters.forEach((card) => {
             const box = cardsContainer.querySelector('[data-cd-for="' + card.id + '"]');
             if (!box) return;
@@ -2309,6 +2360,7 @@
             box.querySelector(".cd-s").textContent = cd.secs;
           });
           if (needsRerender) {
+            renderHeroLetter();
             renderChapters();
           }
         }, 1000);
@@ -2790,9 +2842,7 @@
         : "udah " + days + " hari sejak bunga ini dikasih ✿";
     }
 
-    function init() {
-      loadState();
-      songTitleEl.textContent = SITE_CONFIG.songTitle;
+    function renderHeroLetter() {
       document.getElementById("hero-date").textContent = SITE_CONFIG.heroDate;
       document.getElementById("hero-title").textContent = SITE_CONFIG.heroTitle;
       const heroBodyEl = document.getElementById("hero-body");
@@ -2817,6 +2867,12 @@
         heroBodyEl.textContent = fullHeroText;
       }
       document.getElementById("hero-sign").textContent = SITE_CONFIG.heroSign;
+    }
+
+    function init() {
+      loadState();
+      songTitleEl.textContent = SITE_CONFIG.songTitle;
+      renderHeroLetter();
 
       puzzlePreviewImg.src = SITE_CONFIG.puzzle.image;
       puzzleRewardText.textContent = SITE_CONFIG.puzzle.secretNote;
