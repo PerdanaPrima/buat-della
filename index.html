@@ -1075,12 +1075,12 @@
       max-width: 330px;
     }
 
-    /* Large overlapping tap-to-reveal Polaroid collage (uniform 4:5 frame without cutting faces or bowls) */
+    /* Large overlapping tap-to-reveal Polaroid collage (uniform 1:1 crop & card size) */
     .collage-deck {
       position: relative;
       width: 100%;
       max-width: 296px;
-      height: 416px;
+      height: 356px;
       margin: 0 auto 14px;
       transition: height 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1135,9 +1135,8 @@
     }
 
     .polaroid-img {
-      position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 1 / 1;
       border-radius: 3px;
       overflow: hidden;
       background: var(--paper-tint);
@@ -1150,19 +1149,6 @@
       object-fit: cover;
       object-position: 50% 50%;
       display: block;
-    }
-
-    .polaroid-img img.is-mounted {
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 2px;
-      box-shadow: 0 2px 7px rgba(37, 48, 107, 0.10);
     }
 
     .polaroid-note {
@@ -1852,28 +1838,18 @@
       collagePhotos: [
         {
           image: "./assets/images/momen-duri-magang.jpg",
-          ratio: "4 / 5",
-          fit: "cover",
-          pos: "50% 50%",
           note: "selfie pas lagi magang di duri"
         },
         {
           image: "./assets/images/momen-duri-bioskop.jpg",
-          ratio: "4 / 5",
-          fit: "contain",
           note: "nonton bioskop bareng waktu di duri"
         },
         {
           image: "./assets/images/momen-duri-mieayam-1.jpg",
-          ratio: "4 / 5",
-          fit: "contain",
           note: "makan mie ayam bakso bareng di duri"
         },
         {
           image: "./assets/images/momen-duri-mieayam-2.jpg",
-          ratio: "4 / 5",
-          fit: "cover",
-          pos: "50% 50%",
           note: "masih edisi mie ayam bakso lagi di duri"
         }
       ],
@@ -2733,16 +2709,6 @@
           </div>
           <p class="polaroid-note"></p>
         `;
-        const imgWrap = card.querySelector(".polaroid-img");
-        const imgEl = card.querySelector("img");
-        imgWrap.style.aspectRatio = item.ratio || "4 / 5";
-        if (item.fit === "contain") {
-          imgEl.classList.add("is-mounted");
-          imgEl.addEventListener("load", syncCollageHeight);
-        } else {
-          imgEl.style.objectFit = "cover";
-          imgEl.style.objectPosition = item.pos || "50% 50%";
-        }
         card.querySelector(".polaroid-note").textContent = item.note;
 
         card.addEventListener("click", () => {
