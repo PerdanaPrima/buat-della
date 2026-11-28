@@ -302,10 +302,91 @@
     .player-inner {
       max-width: 440px;
       margin: 0 auto;
-      padding: 9px 16px;
+      padding: 8px 16px 8px;
+    }
+
+    .player-main {
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+
+    .track-switch {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--rule);
+    }
+
+    .track-chip {
+      flex: 1 1 0;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px dashed rgba(37, 48, 107, 0.22);
+      background: transparent;
+      font-family: var(--font-hand);
+      font-size: 15.5px;
+      line-height: 1.2;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .track-chip:hover {
+      color: var(--ink);
+      border-color: rgba(37, 48, 107, 0.42);
+    }
+
+    .track-chip.is-active {
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-weight: 700;
+      border: 1.4px solid var(--ink);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+
+    .modal-track-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 14px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1.4px solid var(--ink);
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-family: var(--font-hand);
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.14s ease;
+    }
+
+    .modal-track-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .modal-track-btn.is-playing-now {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: var(--sage);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .modal-track-btn[hidden] {
+      display: none;
     }
 
     .disc-btn {
@@ -1451,27 +1532,31 @@
       <h1 id="opening-title" class="open-title">buat della</h1>
       <p class="open-sub">ada catatan kecil sama lagu yang pernah della bikin</p>
       <button id="open-play-btn" type="button" class="open-tap">ketuk piringan buat buka</button>
+      <button id="open-quiet-btn" type="button" class="open-quiet">atau mulai dengan melodi tenang dulu</button>
     </div>
   </div>
 
   <!-- ==================== STICKY BLACK VINYL BAR ==================== -->
   <header class="player-bar">
     <div class="player-inner">
-      <button id="disc-btn" type="button" class="disc-btn" aria-label="Putar atau jeda lagu" aria-pressed="false">
-        <span class="disc-dot"></span>
-      </button>
-      <div class="player-meta">
-        <div class="player-top">
-          <span id="song-title" class="song-title">lagu yang della bikin</span>
-          <span id="song-time" class="song-time">0:00</span>
-        </div>
-        <div class="player-bottom">
-          <span id="song-status" class="song-status">ketuk piringan untuk putar</span>
-          <input id="scrub" class="scrub" type="range" min="0" max="100" value="0" aria-label="Posisi lagu" />
+      <div class="player-main">
+        <button id="disc-btn" type="button" class="disc-btn" aria-label="Putar atau jeda lagu" aria-pressed="false">
+          <span class="disc-dot"></span>
+        </button>
+        <div class="player-meta">
+          <div class="player-top">
+            <span id="song-title" class="song-title">teman di ruang temu · by della</span>
+            <span id="song-time" class="song-time">0:00</span>
+          </div>
+          <div class="player-bottom">
+            <span id="song-status" class="song-status">ketuk piringan</span>
+            <input id="scrub" class="scrub" type="range" min="0" max="100" value="0" aria-label="Posisi lagu" />
+          </div>
         </div>
       </div>
+      <div id="track-switch" class="track-switch" role="group" aria-label="Pilih lagu latar"></div>
     </div>
-    <audio id="bg-audio" loop preload="auto"></audio>
+    <audio id="bg-audio" loop preload="metadata"></audio>
   </header>
 
   <!-- ==================== MAIN SHEET ==================== -->
@@ -1590,6 +1675,7 @@
       <p id="modal-tag" class="letter-kicker"></p>
       <h3 id="modal-title" class="letter-title"></h3>
       <p id="modal-body" class="letter-body"></p>
+      <button id="modal-track-btn" type="button" class="modal-track-btn" hidden></button>
       <p id="modal-sign" class="letter-sign"></p>
     </div>
   </div>
@@ -1603,9 +1689,26 @@
        menjadi true untuk mencoba membuka semua surat yang tersegel.
        ===================================================================== */
     const SITE_CONFIG = {
-      // Isi "./assets/audio/lagu-kita.mp3" untuk GitHub Pages, atau biarkan "" untuk melodi pratinjau
-      audioSrc: "",
-      songTitle: "lagu yang della bikin",
+      // Daftar lagu latar: bisa tambah lagu baru kapan saja di sini
+      // src: "" memakai melodi instrumen hangat bawaan; isi "./assets/audio/..." untuk file lagu asli
+      tracks: [
+        {
+          id: "della",
+          chipLabel: "♫ teman di ruang temu",
+          title: "teman di ruang temu · by della",
+          src: "./assets/audio/teman-di-ruang-temu.mp3",
+          fallbackDuration: 233
+        },
+        {
+          id: "normal",
+          chipLabel: "✿ melodi tenang",
+          title: "melodi hangat · instrumen tenang",
+          src: "",
+          fallbackDuration: 32
+        }
+      ],
+      defaultTrackId: "della",
+      quietTrackId: "normal",
 
       // Isi "./assets/audio/quack.mp3" kalau mau pakai file suara quack sendiri, atau biarkan "" untuk suara quack bawaan
       duckQuackSrc: "",
@@ -1756,7 +1859,9 @@
           tag: "100/10",
           title: "lagu bikinan della",
           body: "jujur abang gak nyangka della sampai niat bikin lagu itu, dan hasilnya beneran bagus banget (gak pakai bohong).\n\nmakanya langsung abang taruh paling atas di sini, biar gak tenggelam di chat doang yaa..",
-          sign: "makasih yaa.."
+          sign: "makasih yaa..",
+          actionTrackId: "della",
+          actionLabel: "♫ putar teman di ruang temu"
         }
       ],
 
@@ -1867,21 +1972,27 @@
       }
     }
 
-    /* ==================== AUDIO ENGINE (AUTO-START ON LOAD / FIRST TAP) ==================== */
+    /* ==================== AUDIO ENGINE (2-TRACK SWITCHER & SYNTH FALLBACK) ==================== */
     const bgAudio = document.getElementById("bg-audio");
     const discBtn = document.getElementById("disc-btn");
     const songTitleEl = document.getElementById("song-title");
     const songTimeEl = document.getElementById("song-time");
     const songStatusEl = document.getElementById("song-status");
     const scrubEl = document.getElementById("scrub");
+    const trackSwitchEl = document.getElementById("track-switch");
 
-    const hasRealAudio = Boolean(SITE_CONFIG.audioSrc && SITE_CONFIG.audioSrc.trim());
-    if (hasRealAudio) {
-      bgAudio.src = SITE_CONFIG.audioSrc.trim();
-    }
+    const TRACKS = Array.isArray(SITE_CONFIG.tracks) && SITE_CONFIG.tracks.length
+      ? SITE_CONFIG.tracks
+      : [{ id: "normal", chipLabel: "✿ melodi tenang", title: "melodi hangat", src: "", fallbackDuration: 32 }];
 
+    let activeTrackId = SITE_CONFIG.defaultTrackId || TRACKS[0].id;
+    let loadedAudioSrc = "";
+    let pendingSeekTime = null;
+    const trackPositions = {};
     let isPlaying = false;
     let userPausedManually = false;
+    let audioLoadError = false;
+    let playbackAttemptId = 0;
     let audioCtx = null;
     let synthTimer = null;
     let synthElapsed = 0;
@@ -1894,6 +2005,15 @@
       [293.66, 349.23, 440.0, 523.25],
       [261.63, 329.63, 392.0, 493.88]
     ];
+
+    function getActiveTrack() {
+      return TRACKS.find((t) => t.id === activeTrackId) || TRACKS[0];
+    }
+
+    function isRealAudioTrack(track) {
+      const target = track || getActiveTrack();
+      return Boolean(target && target.src && target.src.trim());
+    }
 
     function formatTime(sec) {
       const s = Math.max(0, Math.floor(sec || 0));
@@ -1930,18 +2050,118 @@
       synthStep += 1;
     }
 
-    function updatePlayerUI() {
-      discBtn.classList.toggle("is-playing", isPlaying);
-      discBtn.setAttribute("aria-pressed", String(isPlaying));
-      if (isPlaying) {
-        songStatusEl.textContent = "sedang diputar";
+    function renderTrackSwitch() {
+      if (!trackSwitchEl) return;
+      trackSwitchEl.innerHTML = "";
+      TRACKS.forEach((track) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = track.id === activeTrackId;
+        btn.className = "track-chip" + (active ? " is-active" : "");
+        btn.setAttribute("aria-pressed", String(active));
+        btn.setAttribute("data-track-id", track.id);
+        btn.textContent = track.chipLabel;
+        btn.addEventListener("click", () => {
+          if (track.id === activeTrackId) {
+            if (isPlaying) {
+              userPausedManually = true;
+              pausePlayback();
+            } else {
+              userPausedManually = false;
+              startPlayback();
+            }
+            return;
+          }
+          selectTrack(track.id, true);
+        });
+        trackSwitchEl.appendChild(btn);
+      });
+    }
+
+    function updateTimeAndScrub() {
+      const track = getActiveTrack();
+      if (isRealAudioTrack(track)) {
+        const dur = Number.isFinite(bgAudio.duration) && bgAudio.duration > 0
+          ? bgAudio.duration
+          : (track.fallbackDuration || 0);
+        const cur = bgAudio.currentTime || trackPositions[track.id] || 0;
+        songTimeEl.textContent = dur > 0 ? (formatTime(cur) + " / " + formatTime(dur)) : formatTime(cur);
+        scrubEl.value = dur > 0 ? String(Math.round((cur / dur) * 100)) : "0";
       } else {
-        songStatusEl.textContent = "ketuk piringan hitamnya";
+        const dur = track.fallbackDuration || SYNTH_LOOP_SECONDS;
+        songTimeEl.textContent = formatTime(synthElapsed) + " / " + formatTime(dur);
+        scrubEl.value = String(Math.round((synthElapsed / dur) * 100));
       }
     }
 
-    function beginSynthLoop() {
-      if (isPlaying || userPausedManually) return;
+    function updatePlayerUI() {
+      const track = getActiveTrack();
+      songTitleEl.textContent = track.title;
+      discBtn.classList.toggle("is-playing", isPlaying);
+      discBtn.setAttribute("aria-pressed", String(isPlaying));
+      if (audioLoadError) {
+        songStatusEl.textContent = "audio gagal dimuat";
+      } else if (isPlaying) {
+        songStatusEl.textContent = "sedang diputar";
+      } else {
+        songStatusEl.textContent = "ketuk piringan";
+      }
+      updateTimeAndScrub();
+      renderTrackSwitch();
+      if (typeof syncModalTrackButton === "function") {
+        syncModalTrackButton();
+      }
+    }
+
+    function stopAllEngines() {
+      isPlaying = false;
+      bgAudio.pause();
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+    }
+
+    function selectTrack(trackId, autoPlay) {
+      const nextTrack = TRACKS.find((t) => t.id === trackId) || TRACKS[0];
+      const prevTrack = getActiveTrack();
+
+      if (prevTrack) {
+        trackPositions[prevTrack.id] = isRealAudioTrack(prevTrack)
+          ? (bgAudio.currentTime || trackPositions[prevTrack.id] || 0)
+          : synthElapsed;
+      }
+
+      playbackAttemptId += 1;
+      stopAllEngines();
+      audioLoadError = false;
+      activeTrackId = nextTrack.id;
+
+      if (isRealAudioTrack(nextTrack)) {
+        const targetSrc = nextTrack.src.trim();
+        const savedPos = trackPositions[nextTrack.id] || 0;
+        if (loadedAudioSrc !== targetSrc) {
+          loadedAudioSrc = targetSrc;
+          pendingSeekTime = savedPos > 0 ? savedPos : null;
+          bgAudio.src = targetSrc;
+        } else if (bgAudio.readyState >= 1) {
+          bgAudio.currentTime = savedPos;
+        } else {
+          pendingSeekTime = savedPos > 0 ? savedPos : null;
+        }
+      } else {
+        synthElapsed = trackPositions[nextTrack.id] || 0;
+      }
+
+      updatePlayerUI();
+      if (autoPlay) {
+        userPausedManually = false;
+        startPlayback();
+      }
+    }
+
+    function beginSynthLoop(attemptId) {
+      if (isPlaying || userPausedManually || attemptId !== playbackAttemptId || isRealAudioTrack()) return;
       if (synthTimer) clearInterval(synthTimer);
       isPlaying = true;
       updatePlayerUI();
@@ -1949,10 +2169,10 @@
 
       let tickCount = 0;
       synthTimer = setInterval(() => {
-        if (!isPlaying) return;
+        if (!isPlaying || isRealAudioTrack()) return;
         synthElapsed = (synthElapsed + 0.5) % SYNTH_LOOP_SECONDS;
-        songTimeEl.textContent = formatTime(synthElapsed);
-        scrubEl.value = String(Math.round((synthElapsed / SYNTH_LOOP_SECONDS) * 100));
+        trackPositions[activeTrackId] = synthElapsed;
+        updateTimeAndScrub();
         tickCount += 1;
         if (tickCount % 4 === 0) {
           triggerSynthBar();
@@ -1962,11 +2182,25 @@
 
     function startPlayback() {
       if (isPlaying) return;
-      if (hasRealAudio) {
+      const track = getActiveTrack();
+      const attemptId = ++playbackAttemptId;
+      audioLoadError = false;
+
+      if (isRealAudioTrack(track)) {
+        const targetSrc = track.src.trim();
+        if (loadedAudioSrc !== targetSrc) {
+          loadedAudioSrc = targetSrc;
+          bgAudio.src = targetSrc;
+        }
         bgAudio.play().then(() => {
+          if (attemptId !== playbackAttemptId || activeTrackId !== track.id) {
+            bgAudio.pause();
+            return;
+          }
           isPlaying = true;
           updatePlayerUI();
         }).catch(() => {
+          if (attemptId !== playbackAttemptId) return;
           isPlaying = false;
           updatePlayerUI();
         });
@@ -1979,13 +2213,13 @@
         audioCtx = new AudioContextClass();
       }
       if (audioCtx.state === "running") {
-        beginSynthLoop();
+        beginSynthLoop(attemptId);
         return;
       }
       if (audioCtx.state === "suspended") {
         audioCtx.resume().then(() => {
           if (audioCtx && audioCtx.state === "running") {
-            beginSynthLoop();
+            beginSynthLoop(attemptId);
           } else {
             updatePlayerUI();
           }
@@ -1998,13 +2232,8 @@
     }
 
     function pausePlayback() {
-      isPlaying = false;
-      if (hasRealAudio) {
-        bgAudio.pause();
-      } else if (synthTimer) {
-        clearInterval(synthTimer);
-        synthTimer = null;
-      }
+      playbackAttemptId += 1;
+      stopAllEngines();
       updatePlayerUI();
     }
 
@@ -2022,6 +2251,7 @@
     const openingEl = document.getElementById("opening");
     const openDiscBtn = document.getElementById("open-disc-btn");
     const openPlayBtn = document.getElementById("open-play-btn");
+    const openQuietBtn = document.getElementById("open-quiet-btn");
 
     let revealObserver = null;
 
@@ -2050,11 +2280,10 @@
       });
     }
 
-    function dismissOpening(withSound) {
+    function dismissOpening(trackId) {
       openingEl.classList.add("is-hidden");
-      if (withSound) {
-        userPausedManually = false;
-        startPlayback();
+      if (trackId) {
+        selectTrack(trackId, true);
       } else {
         userPausedManually = true;
       }
@@ -2062,24 +2291,53 @@
       setTimeout(setupScrollReveal, 160);
     }
 
-    openDiscBtn.addEventListener("click", () => dismissOpening(true));
-    openPlayBtn.addEventListener("click", () => dismissOpening(true));
+    openDiscBtn.addEventListener("click", () => dismissOpening(SITE_CONFIG.defaultTrackId || TRACKS[0].id));
+    openPlayBtn.addEventListener("click", () => dismissOpening(SITE_CONFIG.defaultTrackId || TRACKS[0].id));
+    if (openQuietBtn) {
+      openQuietBtn.addEventListener("click", () => dismissOpening(SITE_CONFIG.quietTrackId || "normal"));
+    }
+
+    bgAudio.addEventListener("loadedmetadata", () => {
+      if (pendingSeekTime !== null && Number.isFinite(bgAudio.duration) && pendingSeekTime < bgAudio.duration) {
+        bgAudio.currentTime = pendingSeekTime;
+        pendingSeekTime = null;
+      }
+      updateTimeAndScrub();
+    });
 
     bgAudio.addEventListener("timeupdate", () => {
-      if (!hasRealAudio || !bgAudio.duration) return;
-      songTimeEl.textContent = formatTime(bgAudio.currentTime);
-      scrubEl.value = String(Math.round((bgAudio.currentTime / bgAudio.duration) * 100));
+      if (!isRealAudioTrack() || !bgAudio.duration) return;
+      trackPositions[activeTrackId] = bgAudio.currentTime;
+      updateTimeAndScrub();
+    });
+
+    bgAudio.addEventListener("error", () => {
+      if (!isRealAudioTrack()) return;
+      audioLoadError = true;
+      isPlaying = false;
+      updatePlayerUI();
     });
 
     scrubEl.addEventListener("input", () => {
       const pct = Number(scrubEl.value) / 100;
-      if (hasRealAudio && bgAudio.duration) {
-        bgAudio.currentTime = pct * bgAudio.duration;
-        songTimeEl.textContent = formatTime(bgAudio.currentTime);
+      const track = getActiveTrack();
+      if (isRealAudioTrack(track)) {
+        const dur = Number.isFinite(bgAudio.duration) && bgAudio.duration > 0
+          ? bgAudio.duration
+          : (track.fallbackDuration || 0);
+        if (bgAudio.readyState >= 1 && bgAudio.duration) {
+          bgAudio.currentTime = pct * bgAudio.duration;
+          trackPositions[track.id] = bgAudio.currentTime;
+        } else if (dur > 0) {
+          const targetTime = pct * dur;
+          trackPositions[track.id] = targetTime;
+          pendingSeekTime = targetTime;
+        }
       } else {
         synthElapsed = pct * SYNTH_LOOP_SECONDS;
-        songTimeEl.textContent = formatTime(synthElapsed);
+        trackPositions[track.id] = synthElapsed;
       }
+      updateTimeAndScrub();
     });
 
     /* ==================== TIME-LOCKED & FLIPPABLE POSTCARDS ==================== */
@@ -2613,20 +2871,44 @@
     const modalTag = document.getElementById("modal-tag");
     const modalTitle = document.getElementById("modal-title");
     const modalBody = document.getElementById("modal-body");
+    const modalTrackBtn = document.getElementById("modal-track-btn");
     const modalSign = document.getElementById("modal-sign");
     const modalFoldBtn = document.getElementById("modal-close");
     let lastFocusedEl = null;
     let modalRequireExplicitClose = false;
+    let modalActionEnv = null;
 
+    function syncModalTrackButton() {
+      if (!modalTrackBtn) return;
+      if (!modalActionEnv || !modalActionEnv.actionTrackId) {
+        modalTrackBtn.hidden = true;
+        return;
+      }
+      modalTrackBtn.hidden = false;
+      const isThisPlaying = activeTrackId === modalActionEnv.actionTrackId && isPlaying;
+      modalTrackBtn.classList.toggle("is-playing-now", isThisPlaying);
+      modalTrackBtn.textContent = isThisPlaying
+        ? "♫ lagi diputar di atas"
+        : (modalActionEnv.actionLabel || "♫ putar lagunya sekarang");
+    }
 
+    if (modalTrackBtn) {
+      modalTrackBtn.addEventListener("click", () => {
+        if (!modalActionEnv || !modalActionEnv.actionTrackId) return;
+        if (activeTrackId === modalActionEnv.actionTrackId && isPlaying) return;
+        selectTrack(modalActionEnv.actionTrackId, true);
+      });
+    }
 
     function openLetter(env, triggerEl) {
       lastFocusedEl = triggerEl;
       modalRequireExplicitClose = false;
+      modalActionEnv = env;
       modalTag.textContent = env.tag;
       modalTitle.textContent = env.title;
       modalBody.textContent = env.body;
       modalSign.textContent = "- " + env.sign;
+      syncModalTrackButton();
 
       if (!appState.readEnvelopes.includes(env.id)) {
         appState.readEnvelopes.push(env.id);
@@ -2640,6 +2922,8 @@
     }
 
     function closeLetter() {
+      modalActionEnv = null;
+      syncModalTrackButton();
       letterModal.classList.remove("is-open");
       letterModal.setAttribute("aria-hidden", "true");
       if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
@@ -2688,6 +2972,8 @@
     function openGiftModal(m, triggerEl) {
       lastFocusedEl = triggerEl || duckBtn;
       modalRequireExplicitClose = true;
+      modalActionEnv = null;
+      syncModalTrackButton();
       modalTag.textContent = m.kicker;
       modalTitle.textContent = m.title;
       modalBody.textContent = m.body;
@@ -2871,7 +3157,7 @@
 
     function init() {
       loadState();
-      songTitleEl.textContent = SITE_CONFIG.songTitle;
+      selectTrack(SITE_CONFIG.defaultTrackId || TRACKS[0].id, false);
       renderHeroLetter();
 
       puzzlePreviewImg.src = SITE_CONFIG.puzzle.image;
