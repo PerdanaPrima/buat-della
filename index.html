@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>buat della, catatan kecil dari abang</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23DF527D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='16' fill='%23FBF8F3'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600&family=Young+Serif&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* 60% Warm cotton paper & soft blush-linen desk */
+      --bg: #EFE6E4;
+      --paper: #FBF8F3;
+      --paper-tint: #F7EFEA;
+
+      /* 30% Classic fountain-pen ink & notebook rules */
+      --ink: #25306B;
+      --ink-soft: #4F5882;
+      --ink-faint: #7E85A6;
+      --rule: rgba(37, 48, 107, 0.085);
+      --rule-line: rgba(37, 48, 107, 0.085);
+
+      /* 10% Soft rose-pink craft accents, wax seal, buttercup & sage */
+      --pink: #DF527D;
+      --pink-deep: #B93A62;
+      --pink-soft: #FCE8EE;
+      --pink-stitch: rgba(223, 82, 125, 0.36);
+      --yellow: #F3BF4F;
+      --sage: #3D9468;
+      --sage-soft: #EAF5EE;
+
+      /* Soft diffused paper elevation (gentle blur instead of harsh edge) */
+      --lift: 0 8px 22px rgba(37, 48, 107, 0.08), 0 2px 6px rgba(37, 48, 107, 0.05);
+      --lift-sm: 0 4px 12px rgba(37, 48, 107, 0.07), 0 1px 3px rgba(37, 48, 107, 0.05);
+
+      /* Fonts */
+      --font-display: 'Young Serif', Georgia, serif;
+      --font-hand: 'Gaegu', 'Comic Sans MS', cursive;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(37, 48, 107, 0.065) 1px, transparent 0),
+        radial-gradient(circle at 15% 10%, rgba(252, 232, 238, 0.72), transparent 44%),
+        radial-gradient(circle at 85% 82%, rgba(252, 232, 238, 0.58), transparent 46%);
+      background-size: 18px 18px, 100% 100%, 100% 100%;
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 20px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--pink);
+      outline-offset: 3px;
+    }
+
+    /* ==================== SHARED HANDMADE UTILITIES ==================== */
+    .paper {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      box-shadow: var(--lift);
+    }
+
+    .stitch {
+      outline: 1.8px dashed var(--pink-stitch);
+      outline-offset: -9px;
+    }
+
+    .lined {
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0 28px,
+        var(--rule-line) 28px 29px
+      );
+    }
+
+    .tape {
+      position: absolute;
+      width: 68px;
+      height: 18px;
+      background: rgba(243, 191, 79, 0.34);
+      border-left: 1px dashed rgba(37, 48, 107, 0.14);
+      border-right: 1px dashed rgba(37, 48, 107, 0.14);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .tape-pink {
+      background: rgba(223, 82, 125, 0.22);
+    }
+
+    .thread {
+      height: 76px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .thread::before {
+      content: "";
+      width: 2px;
+      height: 100%;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--pink-stitch) 0 4px,
+        transparent 4px 10px
+      );
+      transform-origin: top center;
+      transform: scaleY(0);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .thread.is-revealed::before {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+
+    /* Progressive scroll disclosure */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) rotate(var(--card-tilt, 0deg));
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0) rotate(var(--card-tilt, 0deg));
+    }
+
+    /* ==================== MINIMAL HANDMADE OPENING ==================== */
+    #opening {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(37, 48, 107, 0.065) 1px, transparent 0),
+        radial-gradient(circle at 50% 40%, rgba(252, 232, 238, 0.8), transparent 60%);
+      background-size: 18px 18px, 100% 100%;
+      transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
+    }
+
+    #opening.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    .open-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 30px 24px 26px;
+      text-align: center;
+      transform: rotate(-0.8deg);
+      transition: transform 0.2s ease;
+    }
+
+    .open-disc {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 2.2px solid #141418;
+      padding: 0;
+      background:
+        radial-gradient(circle at center, var(--pink) 0 22%, #141418 23% 26%, #26262E 27% 44%, #16161B 45% 51%, #2C2C36 52% 68%, #18181E 69% 75%, #282832 76% 90%, #131317 91% 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 3px 4px 0 rgba(20, 20, 24, 0.22);
+      animation: spinVinyl 6s linear infinite;
+      transition: filter 0.16s ease;
+    }
+
+    .open-disc::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border-top: 2.2px solid rgba(255, 255, 255, 0.28);
+      border-right: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+      border-left: 1.5px solid transparent;
+      pointer-events: none;
+    }
+
+    .open-disc::after {
+      content: "";
+      position: absolute;
+      top: 41%;
+      left: 58%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.72);
+      pointer-events: none;
+    }
+
+    .open-disc:hover {
+      filter: brightness(1.06);
+    }
+
+    .open-disc-dot {
+      position: relative;
+      z-index: 2;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1.8px solid #141418;
+    }
+
+    .open-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .open-sub {
+      font-size: 19px;
+      color: var(--ink-soft);
+      margin: 0 0 18px;
+    }
+
+    .open-tap {
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-underline-offset: 5px;
+    }
+
+    .open-quiet {
+      display: block;
+      margin: 10px auto 0;
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      font-size: 15.5px;
+      color: var(--ink-faint);
+    }
+
+    .open-quiet:hover {
+      color: var(--ink-soft);
+    }
+
+    .letter-kicker:empty {
+      display: none;
+    }
+
+    /* ==================== STICKY BLACK VINYL BAR ==================== */
+    .player-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 248, 243, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--rule);
+    }
+
+    .player-inner {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .disc-btn {
+      position: relative;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.8px solid #141418;
+      padding: 0;
+      background:
+        radial-gradient(circle at center, var(--pink) 0 23%, #141418 24% 28%, #26262E 29% 46%, #16161B 47% 54%, #2B2B34 55% 74%, #131317 75% 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 2px 2px 0 rgba(20, 20, 24, 0.22);
+      transition: transform 0.15s ease;
+    }
+
+    .disc-btn::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .disc-btn:active {
+      transform: scale(0.93);
+    }
+
+    .disc-btn.is-playing {
+      animation: spinVinyl 6.5s linear infinite;
+    }
+
+    .disc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1.2px solid #141418;
+      z-index: 1;
+    }
+
+    @keyframes spinVinyl {
+      to { transform: rotate(360deg); }
+    }
+
+    .player-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .player-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .song-title {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-time {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+
+    .player-bottom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .song-status {
+      font-size: 15px;
+      line-height: 1;
+      color: var(--ink-faint);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .scrub {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(37, 48, 107, 0.15);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .scrub::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--pink);
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+    }
+
+    .scrub::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--pink);
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+    }
+
+    /* ==================== MAIN SHEET ==================== */
+    .sheet {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 36px 18px 92px;
+    }
+
+    /* ==================== MAIN PEN-NOTE LOVE LETTER ==================== */
+    .hero-letter {
+      padding: 26px 24px 24px;
+      --card-tilt: -0.7deg;
+      background-position: 0 22px;
+    }
+
+    .hero-top {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed var(--pink-stitch);
+    }
+
+    .mini-flower {
+      flex: 0 0 68px;
+      width: 68px;
+      height: 78px;
+    }
+
+    .draw-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawStroke 1.4s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+    }
+
+    .draw-stem { animation-delay: 0.1s; }
+    .draw-leaf-l { animation-delay: 0.35s; }
+    .draw-leaf-r { animation-delay: 0.5s; }
+    .draw-petals { animation-delay: 0.7s; animation-duration: 1.6s; }
+    .draw-center {
+      opacity: 0;
+      transform-origin: 100px 64px;
+      animation: popIn 0.4s ease 1.35s forwards;
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-date {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: lowercase;
+      color: var(--ink-faint);
+      margin: 0 0 2px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .pen-note {
+      font-size: 21px;
+      line-height: 29px;
+      color: var(--ink);
+      margin: 0 0 14px;
+      white-space: pre-line;
+    }
+
+    .wa-link {
+      color: var(--pink-deep);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-underline-offset: 3px;
+    }
+
+    .wa-link:hover {
+      color: var(--ink);
+    }
+
+    .pen-sign {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      text-align: right;
+      margin: 6px 0 0;
+    }
+
+    /* ==================== SECTION HEADERS ==================== */
+    .sec-head {
+      text-align: center;
+      margin: 0 0 18px;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 0 0 3px;
+      color: var(--ink);
+    }
+
+    .sec-sub {
+      font-size: 18px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* ==================== TIME-LOCKED & FLIPPABLE POSTCARDS ==================== */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 42px;
+    }
+
+    .pc-wrap {
+      perspective: 1150px;
+      position: relative;
+    }
+
+    .pc {
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      text-align: left;
+      display: block;
+    }
+
+    .pc-in {
+      display: grid;
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.24, 0.85, 0.3, 1);
+      transform: rotate(var(--tilt, 0deg));
+    }
+
+    .pc.is-flipped .pc-in {
+      transform: rotateY(180deg) rotate(0deg);
+    }
+
+    .pc-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      box-shadow: var(--lift);
+      overflow: hidden;
+    }
+
+    .pc-front {
+      padding: 12px 12px 15px;
+    }
+
+    .pc-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--paper-tint);
+      border: 1.5px solid var(--rule);
+      margin-bottom: 10px;
+    }
+
+    .pc-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pc-front-meta {
+      padding: 0 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pc-where-sm {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: lowercase;
+      color: var(--pink-deep);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .pc-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1.25;
+      margin: 0 0 2px;
+      color: var(--ink);
+    }
+
+    .pc-cap {
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .pc-turn {
+      flex-shrink: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      white-space: nowrap;
+    }
+
+    .pc-back {
+      transform: rotateY(180deg);
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-position: 0 54px;
+    }
+
+    .pc-back-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed var(--pink-stitch);
+      margin-bottom: 12px;
+    }
+
+    .pc-where {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: lowercase;
+      color: var(--ink-soft);
+    }
+
+    .pc-stamp {
+      width: 32px;
+      height: 36px;
+      border: 1.5px dashed var(--pink);
+      border-radius: 4px;
+      background: var(--pink-soft);
+      display: grid;
+      place-items: center;
+      color: var(--pink-deep);
+      font-size: 14px;
+      transform: rotate(4deg);
+    }
+
+    .pc-note {
+      font-size: 20.5px;
+      line-height: 29px;
+      color: var(--ink);
+      margin: 0 0 14px;
+      white-space: pre-line;
+    }
+
+    .pc-back-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pc-sign {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    /* Wax-Sealed Locked Love Letter Card */
+    .sealed-card {
+      width: 100%;
+      text-align: center;
+      padding: 24px 20px 22px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      box-shadow: var(--lift);
+      transform: rotate(var(--tilt, 0deg));
+      position: relative;
+      transition: transform 0.16s ease;
+    }
+
+    .sealed-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1.5px dashed rgba(37, 48, 107, 0.22);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .sealed-card.is-shake {
+      animation: gentleShake 0.42s ease;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: rotate(var(--tilt, 0deg)) translateX(0); }
+      20% { transform: rotate(var(--tilt, 0deg)) translateX(-6px); }
+      45% { transform: rotate(var(--tilt, 0deg)) translateX(6px); }
+      70% { transform: rotate(var(--tilt, 0deg)) translateX(-4px); }
+    }
+
+    .wax-seal {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #EE7499, var(--pink) 58%, var(--pink-deep) 100%);
+      border: 2px solid rgba(37, 48, 107, 0.28);
+      box-shadow: 2px 3px 0 rgba(37, 48, 107, 0.16);
+      display: grid;
+      place-items: center;
+      color: #FFFDF9;
+      font-size: 20px;
+    }
+
+    .sealed-where {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      color: var(--pink-deep);
+      margin: 0 0 4px;
+    }
+
+    .sealed-title {
+      font-family: var(--font-display);
+      font-size: 17.5px;
+      line-height: 1.25;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .sealed-hint {
+      font-size: 18px;
+      color: var(--ink-soft);
+      margin: 0 0 12px;
+    }
+
+    .countdown-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 4px 0;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .cd-unit {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+
+    .cd-lbl {
+      font-weight: 500;
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+
+    .sealed-reply {
+      margin: 10px auto 0;
+      max-width: 300px;
+      font-size: 18.5px;
+      line-height: 1.3;
+      color: var(--pink-deep);
+      display: none;
+    }
+
+    .sealed-reply.is-visible {
+      display: block;
+      animation: popIn 0.25s ease;
+    }
+
+    /* ==================== HANDMADE 3x3 PHOTO PUZZLE ==================== */
+    .puzzle-card {
+      padding: 20px 18px 20px;
+      text-align: center;
+      --card-tilt: 0deg;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      width: 100%;
+      max-width: 312px;
+      aspect-ratio: 1 / 1;
+      margin: 14px auto 12px;
+      padding: 8px;
+      background: #FFFDF9;
+      border: 1.5px solid var(--rule);
+      border-radius: 8px;
+      box-shadow: var(--lift-sm);
+    }
+
+    .puzzle-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 3px;
+      transition: gap 0.35s ease;
+    }
+
+    .puzzle-grid.is-solved {
+      gap: 0;
+    }
+
+    .p-tile {
+      border: 1px solid rgba(37, 48, 107, 0.16);
+      border-radius: 3px;
+      padding: 0;
+      background-repeat: no-repeat;
+      background-size: 300% 300%;
+      transition: transform 0.15s ease, outline-color 0.15s ease, border-color 0.25s ease;
+    }
+
+    .puzzle-grid.is-solved .p-tile {
+      border-color: transparent;
+      border-radius: 0;
+    }
+
+    .p-tile.is-selected {
+      transform: scale(0.94);
+      outline: 2.5px solid var(--pink);
+      outline-offset: -2px;
+      z-index: 2;
+    }
+
+    .puzzle-preview {
+      position: absolute;
+      inset: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 5;
+    }
+
+    .puzzle-preview.is-show {
+      opacity: 0.94;
+    }
+
+    .puzzle-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .puzzle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 312px;
+      margin: 0 auto;
+      gap: 8px;
+    }
+
+    .puzzle-moves {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .puzzle-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-craft {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16.5px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.14s ease;
+    }
+
+    .btn-craft:hover {
+      background: var(--pink-soft);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn-craft:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-craft:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .puzzle-stage {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .puzzle-stage.is-fading {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .puzzle-stage.is-gone {
+      display: none;
+    }
+
+    .puzzle-reward {
+      display: none;
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    .puzzle-reward.is-open {
+      display: block;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .puzzle-reward-text {
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0 auto 18px;
+      max-width: 330px;
+    }
+
+    /* Large overlapping tap-to-reveal Polaroid collage (replaces puzzle cleanly, no nested box) */
+    .collage-deck {
+      position: relative;
+      width: 100%;
+      max-width: 326px;
+      height: 318px;
+      margin: 0 auto 14px;
+    }
+
+    .collage-foot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .collage-replay {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 16px;
+      color: var(--pink-deep);
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-underline-offset: 4px;
+    }
+
+    .collage-replay:hover {
+      color: var(--ink);
+    }
+
+    .polaroid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      padding: 10px 10px 14px;
+      background: #FFFDF9;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(37, 48, 107, 0.12), 0 2px 6px rgba(37, 48, 107, 0.06);
+      text-align: left;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .polaroid.is-sliding-out {
+      transform: translate(118%, -12px) rotate(11deg) scale(0.95) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    .polaroid-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--paper-tint);
+      margin-bottom: 9px;
+    }
+
+    .polaroid-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-note {
+      font-family: var(--font-hand);
+      font-size: 18.5px;
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .collage-counter {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--ink-faint);
+      margin: 0;
+    }
+
+    /* ==================== OPEN-WHEN ENVELOPES (SINGLE PAPER SHEET, HAND-DRAWN DOODLE) ==================== */
+    .env-sheet {
+      padding: 8px 18px;
+      --card-tilt: 0.6deg;
+    }
+
+    .env-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .env-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 4px;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dashed var(--rule);
+      text-align: left;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .env-btn:last-child {
+      border-bottom: none;
+    }
+
+    .env-btn:hover {
+      transform: translateX(3px);
+    }
+
+    .env-btn:active {
+      transform: translateX(1px);
+    }
+
+    .env-num {
+      flex: 0 0 28px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--pink-deep);
+      opacity: 0.85;
+    }
+
+    .env-btn.is-read .env-num {
+      color: var(--sage);
+    }
+
+    .env-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .env-label {
+      display: block;
+      font-family: var(--font-hand);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .env-btn.is-read .env-label {
+      color: var(--sage);
+    }
+
+    .env-hint {
+      display: block;
+      font-size: 16px;
+      line-height: 1.2;
+      color: var(--ink-faint);
+      margin-top: 1px;
+    }
+
+    .env-btn.is-read .env-hint {
+      color: var(--sage);
+    }
+
+    .env-arrow {
+      flex-shrink: 0;
+      font-size: 18px;
+      color: var(--pink-deep);
+      opacity: 0.85;
+    }
+
+    .env-btn.is-read .env-arrow {
+      color: var(--sage);
+    }
+
+    /* ==================== DUCK STICKER CORNER ==================== */
+    .duck-card {
+      padding: 22px 20px 20px;
+      text-align: center;
+      --card-tilt: -2deg;
+      overflow: hidden;
+    }
+
+    .duck-stage {
+      position: relative;
+      display: inline-block;
+      margin: 6px auto 8px;
+    }
+
+    .duck-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 4px;
+      border-radius: 18px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .duck-img {
+      width: 122px;
+      height: 122px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(3px 4px 0 rgba(37, 48, 107, 0.15));
+      transition: transform 0.15s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .duck-btn:hover .duck-img {
+      transform: translateY(-2px) rotate(-2deg);
+    }
+
+    .duck-btn.is-hop .duck-img {
+      animation: duckHop 0.44s cubic-bezier(0.22, 1.5, 0.36, 1);
+    }
+
+    @keyframes duckHop {
+      0%   { transform: scale(1, 1) translateY(0); }
+      25%  { transform: scale(1.09, 0.88) translateY(4px); }
+      55%  { transform: scale(0.95, 1.08) translateY(-15px) rotate(-5deg); }
+      80%  { transform: scale(1.03, 0.96) translateY(1px) rotate(2deg); }
+      100% { transform: scale(1, 1) translateY(0) rotate(0); }
+    }
+
+    .spark-layer {
+      position: absolute;
+      inset: -14px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .spark {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      font-size: 16px;
+      opacity: 0;
+      animation: floatSpark 0.85s ease-out forwards;
+    }
+
+    @keyframes floatSpark {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot)); }
+    }
+
+    .duck-msg {
+      font-size: 22px;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 2px auto 8px;
+      max-width: 310px;
+    }
+
+    .duck-msg:empty {
+      display: none;
+    }
+
+    .duck-meta {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      margin: 0;
+    }
+
+    .duck-gifts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 10px;
+      margin-top: 10px;
+      font-size: 17px;
+      color: var(--ink-faint);
+    }
+
+    .duck-gifts:empty {
+      display: none;
+      margin-top: 0;
+    }
+
+    .gift-link {
+      background: none;
+      border: none;
+      padding: 2px 3px;
+      color: var(--pink-deep);
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-underline-offset: 4px;
+      font-size: 17px;
+      transition: color 0.14s ease, transform 0.14s ease;
+    }
+
+    .gift-link:hover {
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* ==================== FOOTER ==================== */
+    .foot {
+      margin-top: 32px;
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--rule);
+    }
+
+    .foot-days {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      color: var(--pink-deep);
+      margin: 0 0 6px;
+    }
+
+    .foot-wish {
+      font-size: 19.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      margin: 0 auto 14px;
+      max-width: 360px;
+    }
+
+    .foot-note {
+      font-size: 18px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* ==================== LOVE LETTER MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(37, 48, 107, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .letter-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      max-height: 84vh;
+      overflow-y: auto;
+      padding: 28px 24px 24px;
+      background-position: 0 24px;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .letter-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-kicker {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: lowercase;
+      color: var(--pink-deep);
+      margin: 0 0 6px;
+    }
+
+    .letter-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.28;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .letter-body {
+      font-size: 21px;
+      line-height: 29px;
+      color: var(--ink);
+      margin: 0 0 16px;
+      white-space: pre-line;
+    }
+
+    .letter-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      z-index: 3;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.14s ease, background 0.14s ease;
+    }
+
+    .letter-close svg {
+      display: block;
+    }
+
+    .letter-close:hover {
+      color: var(--pink-deep);
+      background: var(--pink-soft);
+    }
+
+    .letter-sign {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      text-align: right;
+      margin: 0;
+    }
+
+    .letter-sign:empty {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .thread::before {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== MINIMAL HANDMADE OPENING ==================== -->
+  <div id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
+    <div class="paper stitch open-card">
+      <div class="tape tape-pink" style="top:-9px; left:50%; transform:translateX(-50%) rotate(-3deg);" aria-hidden="true"></div>
+      <button id="open-disc-btn" type="button" class="open-disc" aria-label="buka halaman dan putar lagu">
+        <span class="open-disc-dot"></span>
+      </button>
+      <h1 id="opening-title" class="open-title">buat della</h1>
+      <p class="open-sub">ada catatan kecil sama lagu yang pernah della bikin</p>
+      <button id="open-play-btn" type="button" class="open-tap">ketuk piringan buat buka</button>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY BLACK VINYL BAR ==================== -->
+  <header class="player-bar">
+    <div class="player-inner">
+      <button id="disc-btn" type="button" class="disc-btn" aria-label="Putar atau jeda lagu" aria-pressed="false">
+        <span class="disc-dot"></span>
+      </button>
+      <div class="player-meta">
+        <div class="player-top">
+          <span id="song-title" class="song-title">lagu yang della bikin</span>
+          <span id="song-time" class="song-time">0:00</span>
+        </div>
+        <div class="player-bottom">
+          <span id="song-status" class="song-status">ketuk piringan untuk putar</span>
+          <input id="scrub" class="scrub" type="range" min="0" max="100" value="0" aria-label="Posisi lagu" />
+        </div>
+      </div>
+    </div>
+    <audio id="bg-audio" loop preload="auto"></audio>
+  </header>
+
+  <!-- ==================== MAIN SHEET ==================== -->
+  <main class="sheet">
+
+    <!-- MAIN HANDWRITTEN LOVE LETTER -->
+    <article class="paper stitch lined hero-letter reveal" aria-label="Surat utama">
+      <div class="tape tape-pink" style="top:-9px; left:24px; transform:rotate(-5deg);" aria-hidden="true"></div>
+      <div class="hero-top">
+        <p id="hero-date" class="hero-date">catatan kecil buat della</p>
+        <h1 id="hero-title" class="hero-title">pengingat kecil biar della gak lupa sama diri sendiri</h1>
+      </div>
+
+      <p id="hero-body" class="pen-note"></p>
+      <p id="hero-sign" class="pen-sign"></p>
+    </article>
+
+    <div class="thread" aria-hidden="true"></div>
+
+    <!-- TIME-LOCKED & FLIPPABLE LOVE LETTER POSTCARDS -->
+    <section class="reveal" aria-labelledby="chapters-heading">
+      <div class="sec-head">
+        <h2 id="chapters-heading" class="sec-title">catatan kecil buat tiap kota</h2>
+        <p class="sec-sub">yang udah kebuka boleh dibalik, yang masih disegel tunggu waktunya yaa</p>
+      </div>
+      <div id="cards" class="cards-stack"></div>
+    </section>
+
+    <div class="thread" aria-hidden="true"></div>
+
+    <!-- OPEN-WHEN ENVELOPES (Prioritized above puzzle for quick emotional support) -->
+    <section class="reveal" aria-labelledby="envelopes-heading">
+      <div class="sec-head">
+        <h2 id="envelopes-heading" class="sec-title">tiga hal kecil yang abang simpan</h2>
+        <p class="sec-sub">bukan pengingat lagi kok, cuma beberapa hal random tentang della</p>
+      </div>
+      <div class="paper env-sheet">
+        <div class="tape" style="top:-9px; left:26px; transform:rotate(-4deg);" aria-hidden="true"></div>
+        <div id="envs" class="env-list"></div>
+      </div>
+    </section>
+
+    <div class="thread" aria-hidden="true"></div>
+
+    <!-- HANDMADE 3x3 PHOTO PUZZLE GAME -->
+    <section class="paper puzzle-card reveal" aria-labelledby="puzzle-heading">
+      <div class="tape" style="top:-9px; right:26px; transform:rotate(6deg);" aria-hidden="true"></div>
+      <div id="puzzle-stage" class="puzzle-stage">
+        <h2 id="puzzle-heading" class="sec-title">biar kepala rehat sebentar</h2>
+        <p class="sec-sub">ketuk dua potongan buat tukar posisi, liat berapa langkah bisa beres yaa</p>
+
+        <div class="puzzle-frame">
+          <div id="puzzle-grid" class="puzzle-grid" role="group" aria-label="Papan puzzle 3 kali 3"></div>
+          <div id="puzzle-preview" class="puzzle-preview" aria-hidden="true">
+            <img id="puzzle-preview-img" src="" alt="" />
+          </div>
+          <div id="puzzle-spark-layer" class="spark-layer" aria-hidden="true"></div>
+        </div>
+
+        <div class="puzzle-bar">
+          <span id="puzzle-moves" class="puzzle-moves">0 langkah</span>
+          <div class="puzzle-btns">
+            <button id="puzzle-hint-btn" type="button" class="btn-craft">intip</button>
+            <button id="puzzle-shuffle-btn" type="button" class="btn-craft">acak</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="puzzle-reward" class="puzzle-reward" aria-live="polite">
+        <p id="puzzle-reward-text" class="puzzle-reward-text"></p>
+        <div id="collage-deck" class="collage-deck" aria-label="tumpukan foto kenangan"></div>
+        <div class="collage-foot">
+          <span id="collage-counter" class="collage-counter"></span>
+          <span aria-hidden="true" style="color:var(--ink-faint);font-size:12px;">·</span>
+          <button id="collage-replay-btn" type="button" class="collage-replay">main puzzle lagi</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="thread" aria-hidden="true"></div>
+
+    <!-- INTERACTIVE DUCK STICKER -->
+    <section class="paper duck-card reveal" aria-labelledby="duck-heading">
+      <div class="tape tape-pink" style="top:-9px; left:50%; transform:translateX(-50%) rotate(-2deg);" aria-hidden="true"></div>
+      <h2 id="duck-heading" class="sec-title">pesan kecil dari bebek</h2>
+      <p class="sec-sub">ketuk bebeknyaa</p>
+
+      <div class="duck-stage">
+        <button id="duck-btn" type="button" class="duck-btn" aria-label="Ketuk stiker bebek untuk pesan penyemangat">
+          <img
+            id="duck-img"
+            class="duck-img"
+            src="./assets/images/duck.png"
+            alt="Stiker bebek putih mengacungkan jempol"
+          />
+        </button>
+        <div id="spark-layer" class="spark-layer" aria-hidden="true"></div>
+      </div>
+
+      <p id="duck-msg" class="duck-msg"></p>
+      <p id="duck-count" class="duck-meta">belum ditepuk hari ini</p>
+      <div id="duck-gifts" class="duck-gifts" aria-label="hadiah yang sudah ditemukan"></div>
+    </section>
+
+    <footer class="foot reveal">
+      <p id="foot-days" class="foot-days"></p>
+      <p id="foot-note" class="foot-note">kapan pun della scan qr ini lagi, semoga harinya selalu lancar dan menyenangkan yaa..</p>
+    </footer>
+
+  </main>
+
+  <!-- ==================== LOVE LETTER MODAL ==================== -->
+  <div id="letter-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="paper stitch lined letter-sheet">
+      <button id="modal-close" type="button" class="letter-close" aria-label="tutup surat"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5"/></svg></button>
+      <p id="modal-tag" class="letter-kicker"></p>
+      <h3 id="modal-title" class="letter-title"></h3>
+      <p id="modal-body" class="letter-body"></p>
+      <p id="modal-sign" class="letter-sign"></p>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       SITE_CONFIG - Semua variabel penting ada di sini.
+       Tinggal ganti tanggal/jam unlockAt (format WIB +07:00), file lagu,
+       foto asli kalian, dan teks surat sebelum di-push ke GitHub Pages.
+       Tip testing: tambahkan ?preview=open di URL atau ubah previewUnlockAll
+       menjadi true untuk mencoba membuka semua surat yang tersegel.
+       ===================================================================== */
+    const SITE_CONFIG = {
+      // Isi "./assets/audio/lagu-kita.mp3" untuk GitHub Pages, atau biarkan "" untuk melodi pratinjau
+      audioSrc: "",
+      songTitle: "lagu yang della bikin",
+
+      // Isi "./assets/audio/quack.mp3" kalau mau pakai file suara quack sendiri, atau biarkan "" untuk suara quack bawaan
+      duckQuackSrc: "",
+
+      // Tanggal bunga ini dikasih ke Della (format WIB +07:00) -> hari ini = hari ke-0
+      giftGivenAt: "2026-11-28T00:00:00+07:00",
+
+      // Tanggal berangkat pulang dari Duri (YYYY-MM-DD) untuk mengubah otomatis isi kartu pos Duri (sebelum / hari-H / sesudah)
+      // Tanggal & jam selesai magang (jam 18:00 WIB) untuk mengubah "bakal nuntasin" -> "udah nuntasin"
+      magangDoneAt: "2026-12-03T18:00:00+07:00",
+
+      duriDepartureDate: "2026-12-05",
+      duriDynamicNotes: {
+        before: "kalau butuh bantuan buat packing, beres-beres, atau persiapan pulang, kabarin aja yaa. nanti bawa pulang semua cerita serunya dari kota kecil ini.",
+        onDay: "hari ini akhirnya pulang yaa.. cek lagi barang-barangnya, pastikan gak ada yang ketinggalan di kos. tiati di jalan, bawa pulang semua cerita serunya dari kota kecil ini yaa..",
+        after: "semoga semua pengalaman, tawa, dan cerita bahagia selama di kota kecil ini selalu jadi kenangan yang hangat buat della bawa ke mana pun nanti yaa.."
+      },
+
+      // Ubah ke true (atau buka URL dengan ?preview=open) kalau mau tes buka semua surat terkunci
+      previewUnlockAll: false,
+
+      // Ubah ke true buat langsung lihat kondisi puzzle selesai + kolase foto (ubah ke false sebelum deploy!)
+      previewPuzzleSolved: false,
+
+      // Surat utama (lowercase gen-z, timeless reminder & penyemangat)
+      heroDate: "catatan kecil buat della",
+      heroTitle: "pengingat kecil biar della gak lupa sama diri sendiri",
+      heroParagraphs: {
+        p1Before: "della hebat banget tauu, dari kecil sampai sekarang selalu mandiri, ngekost sendiri di duri, berani berangkat ke bali sendiri juga, dan sebentar lagi bakal nuntasin magang nyaa",
+        p1After: "della hebat banget tauu, dari kecil sampai sekarang selalu mandiri, ngekost sendiri di duri, berani berangkat ke bali sendiri juga, dan akhirnya udah nuntasin magang nyaa",
+        p2: "kapan pun della scan qr di pot kecil ini, semoga jadi jeda sebentar buat tarik napas dan sadar seberapa jauh della udah melangkah.",
+        p3: "untuk makan jangan sering tinggal yaa, jangan begadang kalau gak perlu, dan kalau hari lagi kerasa berat atau bikin ovt, jangan ditanggung semuanya sendirian.. bisa kasih tau ke call center ini: 082283432739.."
+      },
+      waNumber: "6282283432739",
+      waDisplay: "082283432739",
+      heroSign: "- abang",
+
+      // 3 surat/kartu pos: Duri langsung terbuka, Berastagi & Pekanbaru (Rumbai) terkunci dengan countdown!
+      // Format waktu WIB: "YYYY-MM-DDTHH:mm:ss+07:00"
+      chapters: [
+        {
+          id: "duri",
+          where: "duri, riau",
+          title: "akhirnya beres juga",
+          caption: "magang di kota kecil ini resmi tuntas",
+          tilt: "-1deg",
+          unlockAt: null, // null = langsung bisa dibuka sekarang
+          lockedHint: "",
+          image: "./assets/images/duri.jpg",
+          imageAlt: "Ilustrasi meja belajar sore hari dengan pot bunga kawat bulu mungil",
+          note: "makasih ya selama di duri udah warnain hari abang, semoga sampai selama-lamanya yaa.. dari yang awalnya gak kenal, sampai jadi orang yang paling sering dicariin tiap hari.",
+          sign: "bangga sama della"
+        },
+        {
+          id: "berastagi",
+          where: "berastagi, sumut",
+          title: "akhirnya sampai rumah",
+          caption: "udara dingin, masakan rumah, dan full turu",
+          tilt: "0.9deg",
+          // Ganti tanggal & jam kedatangan di Berastagi di sini (WIB +07:00):
+          unlockAt: "2026-12-03T18:00:00+07:00",
+          lockedHint: "baru boleh dibuka pas della udah sampai di berastagi yaa",
+          image: "./assets/images/berastagi.jpg",
+          imageAlt: "Ilustrasi pagi berkabut di Berastagi dengan secangkir teh hangat",
+          note: "selamat sampai rumah yaa tuan putri..\n\ndi sini gak usah mikirin deadline atau alarm dulu. puas-puasin ketemu keluarga, makan masakan rumah, sama turu sepuasnya.",
+          sign: "have fun di rumah yaww"
+        },
+        {
+          id: "pekanbaru",
+          where: "pekanbaru · rumbai",
+          title: "balik lagi ke meja kuliah",
+          caption: "pot kecil ini siap duduk di pojok meja rumbai",
+          tilt: "-0.7deg",
+          // Ganti tanggal & jam balik ke Pekanbaru/Rumbai di sini (WIB +07:00):
+          unlockAt: "2026-12-15T09:00:00+07:00",
+          lockedHint: "baru boleh dibuka pas della udah balik ke pekanbaru yaa",
+          image: "./assets/images/pekanbaru.jpg",
+          imageAlt: "Ilustrasi meja belajar cerah di kamar kos dengan pot bunga kawat bulu",
+          note: "selamat balik ke rutinitas kampus ya.\n\ntaruh pot kecil ini di pojok meja. jangan lupa mam, jangan sering-sering jaga jarak sama nasi. kalau suatu malam tugas lagi numpuk, putar lagi lagu della sebentar, atau langsung chat abang aja.",
+          sign: "mangat terus di rumbai"
+        }
+      ],
+
+      // Respon lucu & manis saat surat terkunci diketuk sebelum waktunya
+      lockedResponses: [
+        "eits, sabar dulu yaa~ baru boleh dibuka pas udah sampai",
+        "hoax kalau bilang gak penasaran, tunggu hitung mundurnya sampai nol yaa",
+        "no no ngintip dulu~ simpan biar pas momennya",
+        "tahan dulu tangannya della, segelnya bakal kebuka sendiri kok"
+      ],
+
+      // Konfigurasi game puzzle 3x3 & tumpukan foto polaroid yang kebuka pas puzzle selesai
+      // Nanti tinggal ganti image ke "./assets/images/foto-1.jpg", dst untuk GitHub Pages
+      puzzle: {
+        image: "./assets/images/duri.jpg",
+        secretNote: "beres jugaa.. 100/10, nih beberapa foto & momen kita selama di duri yaa"
+      },
+      collagePhotos: [
+        {
+          image: "./assets/images/duri.jpg",
+          note: "salah satu sore yang tenang di duri"
+        },
+        {
+          image: "./assets/images/berastagi.jpg",
+          note: "suasana dingin yang selalu bikin kangen pulang"
+        },
+        {
+          image: "./assets/images/pekanbaru.jpg",
+          note: "siap lanjut bab baru di meja rumbai"
+        }
+      ],
+
+      envelopes: [
+        {
+          id: "firstchat",
+          tag: "flashback",
+          title: "dulu gak ada nama",
+          body: "awal chat nomornya belum di-save, eh malah nyuruh save 'yang paling cantik'.\n\npede banget emang, tapi faktanya memang beneran sii",
+          sign: "save della"
+        },
+        {
+          id: "jajan",
+          tag: "fakta lapangan",
+          title: "diet manis (gagal)",
+          body: "katanya mau jaga jarak sama yang manis-manis, eh day 1 langsung bolong cari momoyo. plus tim gak tahan pedes tapi kalau urusan mie, bakso, sama corndog selalu paling depan.",
+          sign: "no komen"
+        },
+        {
+          id: "song",
+          tag: "100/10",
+          title: "lagu bikinan della",
+          body: "jujur abang gak nyangka della sampai niat bikin lagu itu, dan hasilnya beneran bagus banget (gak pakai bohong).\n\nmakanya langsung abang taruh paling atas di sini, biar gak tenggelam di chat doang yaa..",
+          sign: "makasih yaa.."
+        }
+      ],
+
+      // Saran-saran care tapi cute dari bebek (diambil dari kebiasaan abang ngingetin della di WA)
+      duckQuotes: [
+        "\"jangan terlalu gak enakan sama orang yaa, nanti ujung-ujungnya della sendiri yang dibikin gak enak\"",
+        "\"kalo ada something, let me help you yaa, jangan bingung-bingung sendiri..\"",
+        "\"makan jangan sering tinggal yaa, perut gak boleh kosong biar aslam gak ngambek\"",
+        "\"jangan terlalu banyak makan yang manis, soalnya orangnya udah manis\"",
+        "\"kalau capek gak usah dipaksain, turu aja dulu.. turu adalah kunci\"",
+        "\"jangan suka mendem perasaan sendiri, kalau ada apa-apa cerita aja ke abang yaa.. i'm here\"",
+        "\"jangan bikin satu hal yang kurang bagus ngerusak hal bagus lain di hari della ya\"",
+        "\"malam gak usah begadang scroll tiktok terus, langsung bobok yang nyenyak\"",
+        "\"kalau lagi sedih boleh kok nangis sebentar, asal jangan berlebih-lebihan yaa cantikk..\"",
+        "\"semoga kuliahnya lancar terus nanti tembus kerja di bank impian della yaa.. tapi daftarnya jangan yang syariah, biar cocok hehe\""
+      ],
+
+      // Easter egg rahasia (ringkas, tanpa pengulangan angka)
+      duckMilestones: [
+        {
+          taps: 10,
+          kicker: "",
+          title: "10x",
+          body: "gabut banget ya, lanjutin aja kalau masih iseng",
+          sign: ""
+        },
+        {
+          taps: 50,
+          kicker: "",
+          title: "50x",
+          body: "jempolnya aman gak tuh? lumayan juga kegabutannya",
+          sign: ""
+        },
+        {
+          taps: 100,
+          kicker: "",
+          title: "100x",
+          body: "oke, resmi jadi pawang bebek, bebeknya udah hafal sama jari della",
+          sign: ""
+        },
+        {
+          taps: 200,
+          kicker: "",
+          title: "200x · tamat",
+          body: "udah mentok, gak ada apa-apa lagi setelah ini, boleh pamer ke abang kalau mau",
+          sign: ""
+        },
+        {
+          taps: 500,
+          kicker: "",
+          title: "500x?!",
+          body: "tadi bilangnya udah tamat, ini kok masih dilanjutin. layar hp-nya gak kasian?",
+          sign: ""
+        },
+        {
+          taps: 1000,
+          kicker: "",
+          title: "1.000x",
+          body: "bebeknya udah capek bunyi quack, tapi respect sih sama kegabutan della",
+          sign: ""
+        },
+        {
+          taps: 2000,
+          kicker: "",
+          title: "2.000x",
+          body: "ini beneran gak ada kerjaan atau lagi nungguin sesuatu? istirahat dulu jempolnya, nanti kram",
+          sign: ""
+        },
+        {
+          taps: 5000,
+          kicker: "",
+          title: "5.000x",
+          body: "abang udah kehabisan kata-kata, ini harusnya udah masuk rekor muri",
+          sign: ""
+        },
+        {
+          taps: 10000,
+          kicker: "",
+          title: "10.000x",
+          body: "oke fix, gak ada lagi setelah ini, beneran. screenshot terus tunjukin ke abang, gak bakal ada yang percaya tanpa bukti",
+          sign: ""
+        }
+      ]
+    };
+
+    /* ==================== STATE & STORAGE ==================== */
+    const STORAGE_KEY = "pipe_flower_love_letter_v2";
+    let appState = { readEnvelopes: [], duckTaps: 0 };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.readEnvelopes)) appState.readEnvelopes = parsed.readEnvelopes;
+          if (typeof parsed.duckTaps === "number") appState.duckTaps = parsed.duckTaps;
+        }
+      } catch (err) {
+        // Ignore storage errors in private/sandboxed views
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    /* ==================== AUDIO ENGINE (AUTO-START ON LOAD / FIRST TAP) ==================== */
+    const bgAudio = document.getElementById("bg-audio");
+    const discBtn = document.getElementById("disc-btn");
+    const songTitleEl = document.getElementById("song-title");
+    const songTimeEl = document.getElementById("song-time");
+    const songStatusEl = document.getElementById("song-status");
+    const scrubEl = document.getElementById("scrub");
+
+    const hasRealAudio = Boolean(SITE_CONFIG.audioSrc && SITE_CONFIG.audioSrc.trim());
+    if (hasRealAudio) {
+      bgAudio.src = SITE_CONFIG.audioSrc.trim();
+    }
+
+    let isPlaying = false;
+    let userPausedManually = false;
+    let audioCtx = null;
+    let synthTimer = null;
+    let synthElapsed = 0;
+    const SYNTH_LOOP_SECONDS = 32;
+    let synthStep = 0;
+
+    const CHORDS = [
+      [349.23, 440.0, 523.25, 659.25],
+      [329.63, 392.0, 493.88, 587.33],
+      [293.66, 349.23, 440.0, 523.25],
+      [261.63, 329.63, 392.0, 493.88]
+    ];
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return m + ":" + (rem < 10 ? "0" : "") + rem;
+    }
+
+    function playWarmNote(freq, startOffset, duration, gainPeak) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + startOffset;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function triggerSynthBar() {
+      const chord = CHORDS[synthStep % CHORDS.length];
+      chord.forEach((freq, idx) => {
+        playWarmNote(freq, idx * 0.16, 2.2, 0.03);
+      });
+      const melodyFreq = chord[chord.length - 1] * 2;
+      playWarmNote(melodyFreq, 0.95, 1.35, 0.015);
+      synthStep += 1;
+    }
+
+    function updatePlayerUI() {
+      discBtn.classList.toggle("is-playing", isPlaying);
+      discBtn.setAttribute("aria-pressed", String(isPlaying));
+      if (isPlaying) {
+        songStatusEl.textContent = "sedang diputar";
+      } else {
+        songStatusEl.textContent = "ketuk piringan hitamnya";
+      }
+    }
+
+    function beginSynthLoop() {
+      if (isPlaying || userPausedManually) return;
+      if (synthTimer) clearInterval(synthTimer);
+      isPlaying = true;
+      updatePlayerUI();
+      triggerSynthBar();
+
+      let tickCount = 0;
+      synthTimer = setInterval(() => {
+        if (!isPlaying) return;
+        synthElapsed = (synthElapsed + 0.5) % SYNTH_LOOP_SECONDS;
+        songTimeEl.textContent = formatTime(synthElapsed);
+        scrubEl.value = String(Math.round((synthElapsed / SYNTH_LOOP_SECONDS) * 100));
+        tickCount += 1;
+        if (tickCount % 4 === 0) {
+          triggerSynthBar();
+        }
+      }, 500);
+    }
+
+    function startPlayback() {
+      if (isPlaying) return;
+      if (hasRealAudio) {
+        bgAudio.play().then(() => {
+          isPlaying = true;
+          updatePlayerUI();
+        }).catch(() => {
+          isPlaying = false;
+          updatePlayerUI();
+        });
+        return;
+      }
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "running") {
+        beginSynthLoop();
+        return;
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().then(() => {
+          if (audioCtx && audioCtx.state === "running") {
+            beginSynthLoop();
+          } else {
+            updatePlayerUI();
+          }
+        }).catch(() => {
+          updatePlayerUI();
+        });
+        return;
+      }
+      updatePlayerUI();
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      if (hasRealAudio) {
+        bgAudio.pause();
+      } else if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+      updatePlayerUI();
+    }
+
+    discBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        userPausedManually = true;
+        pausePlayback();
+      } else {
+        userPausedManually = false;
+        startPlayback();
+      }
+    });
+
+    const openingEl = document.getElementById("opening");
+    const openDiscBtn = document.getElementById("open-disc-btn");
+    const openPlayBtn = document.getElementById("open-play-btn");
+
+    let revealObserver = null;
+
+    function setupScrollReveal() {
+      const targets = document.querySelectorAll(".reveal, .thread");
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach((el) => el.classList.add("is-revealed"));
+        return;
+      }
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.22, rootMargin: "0px 0px -64px 0px" });
+
+      targets.forEach((el) => {
+        if (!el.classList.contains("is-revealed")) {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
+    function dismissOpening(withSound) {
+      openingEl.classList.add("is-hidden");
+      if (withSound) {
+        userPausedManually = false;
+        startPlayback();
+      } else {
+        userPausedManually = true;
+      }
+      // Start progressive scroll reveal right after opening fades out
+      setTimeout(setupScrollReveal, 160);
+    }
+
+    openDiscBtn.addEventListener("click", () => dismissOpening(true));
+    openPlayBtn.addEventListener("click", () => dismissOpening(true));
+
+    bgAudio.addEventListener("timeupdate", () => {
+      if (!hasRealAudio || !bgAudio.duration) return;
+      songTimeEl.textContent = formatTime(bgAudio.currentTime);
+      scrubEl.value = String(Math.round((bgAudio.currentTime / bgAudio.duration) * 100));
+    });
+
+    scrubEl.addEventListener("input", () => {
+      const pct = Number(scrubEl.value) / 100;
+      if (hasRealAudio && bgAudio.duration) {
+        bgAudio.currentTime = pct * bgAudio.duration;
+        songTimeEl.textContent = formatTime(bgAudio.currentTime);
+      } else {
+        synthElapsed = pct * SYNTH_LOOP_SECONDS;
+        songTimeEl.textContent = formatTime(synthElapsed);
+      }
+    });
+
+    /* ==================== TIME-LOCKED & FLIPPABLE POSTCARDS ==================== */
+    const cardsContainer = document.getElementById("cards");
+    const lockedTapCounts = {};
+    let countdownInterval = null;
+
+    function isPreviewOpen() {
+      if (SITE_CONFIG.previewUnlockAll) return true;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("preview") === "open";
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function getRemainingMs(unlockAt) {
+      if (!unlockAt || isPreviewOpen()) return 0;
+      const target = new Date(unlockAt).getTime();
+      if (Number.isNaN(target)) return 0;
+      return Math.max(0, target - Date.now());
+    }
+
+    function formatCountdownParts(ms) {
+      const totalSec = Math.ceil(ms / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => (n < 10 ? "0" + n : String(n));
+      return { days, hours: pad(hours), mins: pad(mins), secs: pad(secs) };
+    }
+
+    function getChapterNote(card) {
+      if (card.id !== "duri" || !SITE_CONFIG.duriDepartureDate || !SITE_CONFIG.duriDynamicNotes) {
+        return card.note;
+      }
+      const now = new Date();
+      const pad = (n) => (n < 10 ? "0" + n : String(n));
+      const todayKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      const depKey = SITE_CONFIG.duriDepartureDate;
+      let extra = SITE_CONFIG.duriDynamicNotes.before;
+      if (todayKey === depKey) {
+        extra = SITE_CONFIG.duriDynamicNotes.onDay;
+      } else if (todayKey > depKey) {
+        extra = SITE_CONFIG.duriDynamicNotes.after;
+      }
+      return card.note + "\n\n" + extra;
+    }
+
+    function buildUnlockedCard(card) {
+      const wrap = document.createElement("div");
+      wrap.className = "pc-wrap reveal";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pc";
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", "Kartu pos " + card.where + ": " + card.title + ". Ketuk untuk membalik.");
+
+      const inner = document.createElement("div");
+      inner.className = "pc-in";
+      inner.style.setProperty("--tilt", card.tilt);
+
+      const front = document.createElement("div");
+      front.className = "pc-face pc-front";
+      front.innerHTML = `
+        <div class="pc-photo">
+          <img src="${card.image}" alt="${card.imageAlt}" loading="lazy" />
+        </div>
+        <div class="pc-front-meta">
+          <div>
+            <span class="pc-where-sm">${card.where}</span>
+            <h3 class="pc-title">${card.title}</h3>
+            <p class="pc-cap">${card.caption}</p>
+          </div>
+          <span class="pc-turn" aria-hidden="true">balik ↻</span>
+        </div>
+      `;
+
+      const back = document.createElement("div");
+      back.className = "pc-face pc-back lined";
+      back.innerHTML = `
+        <div>
+          <div class="pc-back-top">
+            <span class="pc-where">${card.where}</span>
+            <span class="pc-stamp" aria-hidden="true">✿</span>
+          </div>
+          <p class="pc-note"></p>
+        </div>
+        <div class="pc-back-foot">
+          <span class="pc-sign">${card.sign}</span>
+          <span class="pc-turn" aria-hidden="true">↺ depan</span>
+        </div>
+      `;
+      back.querySelector(".pc-note").textContent = getChapterNote(card);
+
+      inner.appendChild(front);
+      inner.appendChild(back);
+      btn.appendChild(inner);
+
+      btn.addEventListener("click", () => {
+        const flipped = btn.classList.toggle("is-flipped");
+        btn.setAttribute("aria-pressed", String(flipped));
+      });
+
+      wrap.appendChild(btn);
+      return wrap;
+    }
+
+    function buildLockedCard(card, remainingMs) {
+      const wrap = document.createElement("div");
+      wrap.className = "pc-wrap reveal";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sealed-card";
+      btn.style.setProperty("--tilt", card.tilt);
+      btn.setAttribute("data-locked-id", card.id);
+      btn.setAttribute("aria-label", "Surat tersegel untuk " + card.where + ". Belum bisa dibuka.");
+
+      const cd = formatCountdownParts(remainingMs);
+      btn.innerHTML = `
+        <div class="wax-seal" aria-hidden="true">✿</div>
+        <p class="sealed-where">${card.where}</p>
+        <h3 class="sealed-title">${card.title}</h3>
+        <p class="sealed-hint">${card.lockedHint}</p>
+        <div class="countdown-box" data-cd-for="${card.id}">
+          <span class="cd-unit"><span class="cd-d">${cd.days}</span><span class="cd-lbl">hari</span></span>
+          <span>·</span>
+          <span class="cd-unit"><span class="cd-h">${cd.hours}</span><span class="cd-lbl">jam</span></span>
+          <span>·</span>
+          <span class="cd-unit"><span class="cd-m">${cd.mins}</span><span class="cd-lbl">mnt</span></span>
+          <span>·</span>
+          <span class="cd-unit"><span class="cd-s">${cd.secs}</span><span class="cd-lbl">dtk</span></span>
+        </div>
+        <p class="sealed-reply" role="status" aria-live="polite"></p>
+      `;
+
+      const replyEl = btn.querySelector(".sealed-reply");
+
+      btn.addEventListener("click", () => {
+        // Re-check in case time just passed
+        if (getRemainingMs(card.unlockAt) <= 0) {
+          renderChapters();
+          return;
+        }
+        const count = lockedTapCounts[card.id] || 0;
+        lockedTapCounts[card.id] = count + 1;
+        const msg = SITE_CONFIG.lockedResponses[count % SITE_CONFIG.lockedResponses.length];
+        replyEl.textContent = msg;
+        replyEl.classList.add("is-visible");
+
+        btn.classList.remove("is-shake");
+        void btn.offsetWidth;
+        btn.classList.add("is-shake");
+      });
+
+      wrap.appendChild(btn);
+      return wrap;
+    }
+
+    function renderChapters() {
+      cardsContainer.innerHTML = "";
+      let hasLocked = false;
+
+      SITE_CONFIG.chapters.forEach((card) => {
+        const rem = getRemainingMs(card.unlockAt);
+        if (rem > 0) {
+          hasLocked = true;
+          cardsContainer.appendChild(buildLockedCard(card, rem));
+        } else {
+          cardsContainer.appendChild(buildUnlockedCard(card));
+        }
+      });
+
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+
+      if (openingEl && openingEl.classList.contains("is-hidden")) {
+        setupScrollReveal();
+      }
+
+      if (hasLocked) {
+        countdownInterval = setInterval(() => {
+          let needsRerender = false;
+          SITE_CONFIG.chapters.forEach((card) => {
+            const box = cardsContainer.querySelector('[data-cd-for="' + card.id + '"]');
+            if (!box) return;
+            const rem = getRemainingMs(card.unlockAt);
+            if (rem <= 0) {
+              needsRerender = true;
+              return;
+            }
+            const cd = formatCountdownParts(rem);
+            box.querySelector(".cd-d").textContent = String(cd.days);
+            box.querySelector(".cd-h").textContent = cd.hours;
+            box.querySelector(".cd-m").textContent = cd.mins;
+            box.querySelector(".cd-s").textContent = cd.secs;
+          });
+          if (needsRerender) {
+            renderChapters();
+          }
+        }, 1000);
+      }
+    }
+
+    /* ==================== HANDMADE 3x3 PHOTO PUZZLE ==================== */
+    const puzzleGrid = document.getElementById("puzzle-grid");
+    const puzzleMovesEl = document.getElementById("puzzle-moves");
+    const puzzleHintBtn = document.getElementById("puzzle-hint-btn");
+    const puzzleShuffleBtn = document.getElementById("puzzle-shuffle-btn");
+    const puzzlePreview = document.getElementById("puzzle-preview");
+    const puzzlePreviewImg = document.getElementById("puzzle-preview-img");
+    const puzzleReward = document.getElementById("puzzle-reward");
+    const puzzleStageEl = document.getElementById("puzzle-stage");
+    const puzzleRewardText = document.getElementById("puzzle-reward-text");
+    const collageReplayBtn = document.getElementById("collage-replay-btn");
+    const puzzleSparkLayer = document.getElementById("puzzle-spark-layer");
+    const collageDeckEl = document.getElementById("collage-deck");
+    const collageCounterEl = document.getElementById("collage-counter");
+    let collageTopIndex = 0;
+    let collageSliding = false;
+
+    function renderCollageDeck() {
+      const photos = SITE_CONFIG.collagePhotos || [];
+      if (!photos.length) return;
+      collageDeckEl.innerHTML = "";
+      const total = photos.length;
+
+      // Render strictly 2 visible tiers: front card (depth 0) + 1 peeking card behind (depth 1)
+      const visibleDepths = total > 1 ? [1, 0] : [0];
+      let nextCardEl = null;
+
+      visibleDepths.forEach((depth) => {
+        const idx = (collageTopIndex + depth) % total;
+        const item = photos[idx];
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "polaroid";
+
+        if (depth === 0) {
+          card.style.zIndex = "2";
+          card.style.transform = "translate(0px, 0px) rotate(-1.1deg) scale(1)";
+          card.style.opacity = "1";
+        } else {
+          card.style.zIndex = "1";
+          card.style.transform = "translate(10px, 8px) rotate(3deg) scale(0.95)";
+          card.style.opacity = "0.88";
+          nextCardEl = card;
+        }
+
+        card.setAttribute("aria-label", "Foto " + (idx + 1) + " dari " + total + ": " + item.note + ". Ketuk buat geser.");
+        card.innerHTML = `
+          <div class="polaroid-img">
+            <img src="${item.image}" alt="${item.note}" loading="lazy" />
+          </div>
+          <p class="polaroid-note"></p>
+        `;
+        card.querySelector(".polaroid-note").textContent = item.note;
+
+        card.addEventListener("click", () => {
+          if (collageSliding || total <= 1) return;
+          collageSliding = true;
+          card.classList.add("is-sliding-out");
+          if (nextCardEl) {
+            nextCardEl.style.transform = "translate(0px, 0px) rotate(-1.1deg) scale(1)";
+            nextCardEl.style.opacity = "1";
+          }
+          setTimeout(() => {
+            collageTopIndex = (collageTopIndex + 1) % total;
+            collageSliding = false;
+            renderCollageDeck();
+          }, 320);
+        });
+
+        collageDeckEl.appendChild(card);
+      });
+
+      collageCounterEl.textContent = "foto " + (collageTopIndex + 1) + " / " + total;
+    }
+
+    function spawnPuzzleSparks() {
+      const icons = ["✿", "♥", "✦", "♡"];
+      for (let i = 0; i < 10; i += 1) {
+        const el = document.createElement("span");
+        el.className = "spark";
+        el.textContent = icons[i % icons.length];
+        el.style.color = i % 2 === 0 ? "#DF527D" : "#F3BF4F";
+        el.style.left = (25 + Math.random() * 50).toFixed(0) + "%";
+        el.style.top = (25 + Math.random() * 40).toFixed(0) + "%";
+        el.style.setProperty("--dx", (Math.random() * 140 - 70).toFixed(0) + "px");
+        el.style.setProperty("--dy", (-45 - Math.random() * 65).toFixed(0) + "px");
+        el.style.setProperty("--rot", (Math.random() * 60 - 30).toFixed(0) + "deg");
+        puzzleSparkLayer.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+    }
+
+    let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selectedSlot = null;
+    let puzzleMoves = 0;
+    let puzzleSolved = false;
+    let hintTimer = null;
+    let cooldownTimer = null;
+
+    function isOrderSolved(arr) {
+      return arr.every((val, idx) => val === idx);
+    }
+
+    function shufflePuzzle() {
+      const arr = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      do {
+        for (let i = arr.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+      } while (isOrderSolved(arr));
+
+      puzzleOrder = arr;
+      selectedSlot = null;
+      puzzleMoves = 0;
+      puzzleSolved = false;
+      puzzleReward.classList.remove("is-open");
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      puzzleGrid.innerHTML = "";
+      puzzleGrid.classList.toggle("is-solved", puzzleSolved);
+      puzzleMovesEl.textContent = puzzleSolved
+        ? "selesai dalam " + puzzleMoves + " langkah"
+        : puzzleMoves + " langkah";
+
+      puzzleOrder.forEach((pieceIndex, slotIndex) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "p-tile" + (selectedSlot === slotIndex ? " is-selected" : "");
+        tile.setAttribute("aria-label", "Potongan puzzle posisi " + (slotIndex + 1));
+
+        const col = pieceIndex % 3;
+        const row = Math.floor(pieceIndex / 3);
+        tile.style.backgroundImage = 'url("' + SITE_CONFIG.puzzle.image + '")';
+        tile.style.backgroundPosition = (col * 50) + "% " + (row * 50) + "%";
+
+        tile.addEventListener("click", () => {
+          if (puzzleSolved) return;
+          if (selectedSlot === null) {
+            selectedSlot = slotIndex;
+            renderPuzzle();
+            return;
+          }
+          if (selectedSlot === slotIndex) {
+            selectedSlot = null;
+            renderPuzzle();
+            return;
+          }
+          // Swap the two tapped pieces
+          const tmp = puzzleOrder[selectedSlot];
+          puzzleOrder[selectedSlot] = puzzleOrder[slotIndex];
+          puzzleOrder[slotIndex] = tmp;
+          selectedSlot = null;
+          puzzleMoves += 1;
+
+          if (isOrderSolved(puzzleOrder)) {
+            puzzleSolved = true;
+            resetHintTimers();
+            puzzleHintBtn.disabled = true;
+            playCelebrationChime();
+            spawnPuzzleSparks();
+            // Let the completed image breathe for a beat, then smoothly swap to the big Polaroid collage
+            setTimeout(() => {
+              puzzleStageEl.classList.add("is-fading");
+              setTimeout(() => {
+                puzzleStageEl.classList.add("is-gone");
+                puzzleReward.classList.add("is-open");
+              }, 420);
+            }, 850);
+          }
+          renderPuzzle();
+        });
+
+        puzzleGrid.appendChild(tile);
+      });
+    }
+
+    function resetHintTimers() {
+      if (hintTimer) {
+        clearInterval(hintTimer);
+        hintTimer = null;
+      }
+      if (cooldownTimer) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+      }
+      puzzlePreview.classList.remove("is-show");
+      puzzleHintBtn.disabled = false;
+      puzzleHintBtn.textContent = "intip";
+    }
+
+    puzzleHintBtn.addEventListener("click", () => {
+      if (puzzleSolved || hintTimer || cooldownTimer) return;
+      let viewLeft = 3;
+      puzzlePreview.classList.add("is-show");
+      puzzleHintBtn.disabled = true;
+      puzzleHintBtn.textContent = "intip (" + viewLeft + "d)";
+
+      hintTimer = setInterval(() => {
+        viewLeft -= 1;
+        if (viewLeft > 0) {
+          puzzleHintBtn.textContent = "intip (" + viewLeft + "d)";
+          return;
+        }
+        clearInterval(hintTimer);
+        hintTimer = null;
+        puzzlePreview.classList.remove("is-show");
+
+        let coolLeft = 60;
+        puzzleHintBtn.textContent = "tunggu " + coolLeft + "d";
+        cooldownTimer = setInterval(() => {
+          coolLeft -= 1;
+          if (coolLeft > 0) {
+            puzzleHintBtn.textContent = "tunggu " + coolLeft + "d";
+            return;
+          }
+          clearInterval(cooldownTimer);
+          cooldownTimer = null;
+          puzzleHintBtn.disabled = false;
+          puzzleHintBtn.textContent = "intip";
+        }, 1000);
+      }, 1000);
+    });
+
+    puzzleShuffleBtn.addEventListener("click", () => {
+      resetHintTimers();
+      shufflePuzzle();
+    });
+
+    collageReplayBtn.addEventListener("click", () => {
+      puzzleReward.classList.remove("is-open");
+      puzzleStageEl.classList.remove("is-gone", "is-fading");
+      resetHintTimers();
+      shufflePuzzle();
+    });
+
+    /* ==================== OPEN-WHEN ENVELOPES & MODAL ==================== */
+    const envsContainer = document.getElementById("envs");
+    const letterModal = document.getElementById("letter-modal");
+    const modalTag = document.getElementById("modal-tag");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const modalSign = document.getElementById("modal-sign");
+    const modalFoldBtn = document.getElementById("modal-close");
+    let lastFocusedEl = null;
+    let modalRequireExplicitClose = false;
+
+
+
+    function openLetter(env, triggerEl) {
+      lastFocusedEl = triggerEl;
+      modalRequireExplicitClose = false;
+      modalTag.textContent = env.tag;
+      modalTitle.textContent = env.title;
+      modalBody.textContent = env.body;
+      modalSign.textContent = "- " + env.sign;
+
+      if (!appState.readEnvelopes.includes(env.id)) {
+        appState.readEnvelopes.push(env.id);
+        saveState();
+        renderEnvelopes();
+      }
+
+      letterModal.classList.add("is-open");
+      letterModal.setAttribute("aria-hidden", "false");
+      modalFoldBtn.focus();
+    }
+
+    function closeLetter() {
+      letterModal.classList.remove("is-open");
+      letterModal.setAttribute("aria-hidden", "true");
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }
+
+    function renderEnvelopes() {
+      envsContainer.innerHTML = "";
+      SITE_CONFIG.envelopes.forEach((env, idx) => {
+        const isRead = appState.readEnvelopes.includes(env.id);
+        const num = "0" + (idx + 1);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "env-btn" + (isRead ? " is-read" : "");
+        btn.innerHTML = `
+          <span class="env-num" aria-hidden="true">${num}</span>
+          <span class="env-text">
+            <span class="env-label">${env.title}</span>
+          </span>
+          <span class="env-arrow" aria-hidden="true">${isRead ? "✓" : "→"}</span>
+        `;
+        btn.addEventListener("click", () => openLetter(env, btn));
+        envsContainer.appendChild(btn);
+      });
+    }
+
+    modalFoldBtn.addEventListener("click", closeLetter);
+    letterModal.addEventListener("click", (e) => {
+      if (e.target === letterModal && !modalRequireExplicitClose) closeLetter();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && letterModal.classList.contains("is-open")) {
+        closeLetter();
+      }
+    });
+
+    /* ==================== INTERACTIVE DUCK STICKER ==================== */
+    const duckBtn = document.getElementById("duck-btn");
+    const duckMsg = document.getElementById("duck-msg");
+    const duckCount = document.getElementById("duck-count");
+    const duckGifts = document.getElementById("duck-gifts");
+    const sparkLayer = document.getElementById("spark-layer");
+    const SPARK_ICONS = ["✿", "♥", "✦", "♡"];
+
+    function openGiftModal(m, triggerEl) {
+      lastFocusedEl = triggerEl || duckBtn;
+      modalRequireExplicitClose = true;
+      modalTag.textContent = m.kicker;
+      modalTitle.textContent = m.title;
+      modalBody.textContent = m.body;
+      modalSign.textContent = m.sign ? "- " + m.sign : "";
+      letterModal.classList.add("is-open");
+      letterModal.setAttribute("aria-hidden", "false");
+      modalFoldBtn.focus();
+    }
+
+    function playCelebrationChime() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        playWarmNote(freq, i * 0.08, 0.45, 0.05);
+      });
+    }
+
+    function renderDuckGifts() {
+      duckGifts.innerHTML = "";
+      const unlockedList = SITE_CONFIG.duckMilestones.filter((m) => appState.duckTaps >= m.taps);
+      unlockedList.forEach((m, i) => {
+        if (i > 0) {
+          const sep = document.createElement("span");
+          sep.textContent = "·";
+          sep.setAttribute("aria-hidden", "true");
+          duckGifts.appendChild(sep);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gift-link";
+        btn.textContent = m.taps + "x";
+        btn.addEventListener("click", () => openGiftModal(m, btn));
+        duckGifts.appendChild(btn);
+      });
+    }
+
+    function updateDuckText() {
+      if (appState.duckTaps === 0) {
+        duckMsg.textContent = "";
+        duckCount.textContent = "belum ditepuk hari ini";
+      } else {
+        const idx = (appState.duckTaps - 1) % SITE_CONFIG.duckQuotes.length;
+        duckMsg.textContent = SITE_CONFIG.duckQuotes[idx];
+        duckCount.textContent = "ditepuk " + appState.duckTaps + " kali";
+      }
+      renderDuckGifts();
+    }
+
+    function spawnSparks(count) {
+      const total = count || 4;
+      for (let i = 0; i < total; i += 1) {
+        const el = document.createElement("span");
+        el.className = "spark";
+        el.textContent = SPARK_ICONS[(appState.duckTaps + i) % SPARK_ICONS.length];
+        el.style.color = i % 2 === 0 ? "#DF527D" : "#F3BF4F";
+        const dx = (Math.random() * 110 - 55).toFixed(0) + "px";
+        const dy = (-42 - Math.random() * 52).toFixed(0) + "px";
+        const rot = (Math.random() * 50 - 25).toFixed(0) + "deg";
+        el.style.setProperty("--dx", dx);
+        el.style.setProperty("--dy", dy);
+        el.style.setProperty("--rot", rot);
+        sparkLayer.appendChild(el);
+        setTimeout(() => el.remove(), 900);
+      }
+    }
+
+    let quackAudio = null;
+    if (SITE_CONFIG.duckQuackSrc && SITE_CONFIG.duckQuackSrc.trim()) {
+      quackAudio = new Audio(SITE_CONFIG.duckQuackSrc.trim());
+      quackAudio.preload = "auto";
+    }
+
+    function playDuckQuack() {
+      if (quackAudio) {
+        try {
+          quackAudio.currentTime = 0;
+          quackAudio.play().catch(() => {});
+          return;
+        } catch (err) {
+          // Fall through to built-in quack synth
+        }
+      }
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      // Cute nasal comic-duck "quack!" pitch & formant envelope
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.045);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.19);
+
+      filter.type = "bandpass";
+      filter.Q.setValueAtTime(4.2, now);
+      filter.frequency.setValueAtTime(950, now);
+      filter.frequency.exponentialRampToValueAtTime(1650, now + 0.055);
+      filter.frequency.exponentialRampToValueAtTime(720, now + 0.2);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.26, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.21);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.23);
+    }
+
+    duckBtn.addEventListener("click", () => {
+      appState.duckTaps += 1;
+      saveState();
+      updateDuckText();
+
+      const hit = SITE_CONFIG.duckMilestones.find((m) => m.taps === appState.duckTaps);
+      if (hit) {
+        spawnSparks(10);
+        playDuckQuack();
+        playCelebrationChime();
+        setTimeout(() => openGiftModal(hit, duckBtn), 260);
+      } else {
+        spawnSparks(4);
+        playDuckQuack();
+      }
+
+      duckBtn.classList.remove("is-hop");
+      void duckBtn.offsetWidth;
+      duckBtn.classList.add("is-hop");
+    });
+
+    /* ==================== INIT ==================== */
+    function renderGiftDays() {
+      const el = document.getElementById("foot-days");
+      if (!el || !SITE_CONFIG.giftGivenAt) return;
+      const start = new Date(SITE_CONFIG.giftGivenAt);
+      if (Number.isNaN(start.getTime())) return;
+      const diffMs = Date.now() - start.getTime();
+      const days = Math.max(0, Math.floor(diffMs / 86400000));
+      el.textContent = days === 0
+        ? "hari pertama bunga ini dikasih ✿"
+        : "udah " + days + " hari sejak bunga ini dikasih ✿";
+    }
+
+    function init() {
+      loadState();
+      songTitleEl.textContent = SITE_CONFIG.songTitle;
+      document.getElementById("hero-date").textContent = SITE_CONFIG.heroDate;
+      document.getElementById("hero-title").textContent = SITE_CONFIG.heroTitle;
+      const heroBodyEl = document.getElementById("hero-body");
+      heroBodyEl.textContent = "";
+      const doneTs = new Date(SITE_CONFIG.magangDoneAt).getTime();
+      const isMagangDone = !Number.isNaN(doneTs) && Date.now() >= doneTs;
+      const p1 = isMagangDone ? SITE_CONFIG.heroParagraphs.p1After : SITE_CONFIG.heroParagraphs.p1Before;
+      const fullHeroText = p1 + "\n\n" + SITE_CONFIG.heroParagraphs.p2 + "\n\n" + SITE_CONFIG.heroParagraphs.p3;
+      const waDisp = SITE_CONFIG.waDisplay;
+      if (waDisp && fullHeroText.includes(waDisp)) {
+        const parts = fullHeroText.split(waDisp);
+        heroBodyEl.appendChild(document.createTextNode(parts[0]));
+        const a = document.createElement("a");
+        a.href = "https://wa.me/" + SITE_CONFIG.waNumber;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "wa-link";
+        a.textContent = waDisp;
+        heroBodyEl.appendChild(a);
+        heroBodyEl.appendChild(document.createTextNode(parts.slice(1).join(waDisp)));
+      } else {
+        heroBodyEl.textContent = fullHeroText;
+      }
+      document.getElementById("hero-sign").textContent = SITE_CONFIG.heroSign;
+
+      puzzlePreviewImg.src = SITE_CONFIG.puzzle.image;
+      puzzleRewardText.textContent = SITE_CONFIG.puzzle.secretNote;
+      renderCollageDeck();
+
+      renderChapters();
+      if (SITE_CONFIG.previewPuzzleSolved) {
+        puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        selectedSlot = null;
+        puzzleMoves = 8;
+        puzzleSolved = true;
+        puzzleHintBtn.disabled = true;
+        puzzleStageEl.classList.add("is-gone");
+        puzzleReward.classList.add("is-open");
+        renderPuzzle();
+      } else {
+        shufflePuzzle();
+      }
+      renderEnvelopes();
+      updateDuckText();
+      updatePlayerUI();
+      renderGiftDays();
+
+      // Audio starts cleanly when opening disc is tapped
+    }
+
+    init();
+  </script>
+</body>
+</html>
