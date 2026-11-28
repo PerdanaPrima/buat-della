@@ -1075,13 +1075,14 @@
       max-width: 330px;
     }
 
-    /* Large overlapping tap-to-reveal Polaroid collage (replaces puzzle cleanly, no nested box) */
+    /* Large overlapping tap-to-reveal Polaroid collage (adaptive height for original photo aspect ratios) */
     .collage-deck {
       position: relative;
       width: 100%;
-      max-width: 326px;
-      height: 318px;
+      max-width: 296px;
+      height: 336px;
       margin: 0 auto 14px;
+      transition: height 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .collage-foot {
@@ -1109,7 +1110,9 @@
 
     .polaroid {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       width: 100%;
       padding: 10px 10px 14px;
       background: #FFFDF9;
@@ -1120,6 +1123,11 @@
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
 
+    .polaroid.is-behind {
+      height: 100%;
+      overflow: hidden;
+    }
+
     .polaroid.is-sliding-out {
       transform: translate(118%, -12px) rotate(11deg) scale(0.95) !important;
       opacity: 0 !important;
@@ -1128,7 +1136,6 @@
 
     .polaroid-img {
       width: 100%;
-      aspect-ratio: 4 / 3;
       border-radius: 3px;
       overflow: hidden;
       background: var(--paper-tint);
@@ -1137,8 +1144,7 @@
 
     .polaroid-img img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
     }
 
@@ -1819,23 +1825,30 @@
       ],
 
       // Konfigurasi game puzzle 3x3 & tumpukan foto polaroid yang kebuka pas puzzle selesai
-      // Nanti tinggal ganti image ke "./assets/images/foto-1.jpg", dst untuk GitHub Pages
       puzzle: {
-        image: "./assets/images/duri.jpg",
-        secretNote: "beres jugaa.. 100/10, nih beberapa foto & momen kita selama di duri yaa"
+        image: "./assets/images/momen-duri-magang.jpg",
+        secretNote: "beres jugaa.. 100/10, nih beberapa foto & momen kita pas di duri yaa"
       },
       collagePhotos: [
         {
-          image: "./assets/images/duri.jpg",
-          note: "salah satu sore yang tenang di duri"
+          image: "./assets/images/momen-duri-magang.jpg",
+          ratio: "1 / 1",
+          note: "selfie pas lagi magang di duri"
         },
         {
-          image: "./assets/images/berastagi.jpg",
-          note: "suasana dingin yang selalu bikin kangen pulang"
+          image: "./assets/images/momen-duri-bioskop.jpg",
+          ratio: "1024 / 767",
+          note: "nonton bioskop bareng waktu di duri"
         },
         {
-          image: "./assets/images/pekanbaru.jpg",
-          note: "siap lanjut bab baru di meja rumbai"
+          image: "./assets/images/momen-duri-mieayam-1.jpg",
+          ratio: "9 / 16",
+          note: "makan mie ayam bakso bareng di duri"
+        },
+        {
+          image: "./assets/images/momen-duri-mieayam-2.jpg",
+          ratio: "9 / 16",
+          note: "masih edisi mie ayam bakso lagi di duri"
         }
       ],
 
@@ -2642,6 +2655,21 @@
     let collageTopIndex = 0;
     let collageSliding = false;
 
+    function syncCollageHeight() {
+      const topCard = collageDeckEl.querySelector(".polaroid:not(.is-behind):not(.is-sliding-out)")
+        || collageDeckEl.querySelector(".polaroid:last-child");
+      if (!topCard) return;
+      const h = topCard.offsetHeight;
+      if (h > 0) {
+        collageDeckEl.style.height = h + "px";
+      }
+    }
+
+    window.addEventListener("resize", syncCollageHeight);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncCollageHeight);
+    }
+
     function renderCollageDeck() {
       const photos = SITE_CONFIG.collagePhotos || [];
       if (!photos.length) return;
@@ -2651,18 +2679,20 @@
       // Render strictly 2 visible tiers: front card (depth 0) + 1 peeking card behind (depth 1)
       const visibleDepths = total > 1 ? [1, 0] : [0];
       let nextCardEl = null;
+      let frontCardEl = null;
 
       visibleDepths.forEach((depth) => {
         const idx = (collageTopIndex + depth) % total;
         const item = photos[idx];
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "polaroid";
+        card.className = "polaroid" + (depth === 1 ? " is-behind" : "");
 
         if (depth === 0) {
           card.style.zIndex = "2";
           card.style.transform = "translate(0px, 0px) rotate(-1.1deg) scale(1)";
           card.style.opacity = "1";
+          frontCardEl = card;
         } else {
           card.style.zIndex = "1";
           card.style.transform = "translate(10px, 8px) rotate(3deg) scale(0.95)";
@@ -2677,6 +2707,20 @@
           </div>
           <p class="polaroid-note"></p>
         `;
+        const imgWrap = card.querySelector(".polaroid-img");
+        const imgEl = card.querySelector("img");
+        if (item.ratio) {
+          imgWrap.style.aspectRatio = item.ratio;
+          imgEl.style.height = "100%";
+        } else {
+          imgEl.addEventListener("load", () => {
+            if (imgEl.naturalWidth && imgEl.naturalHeight) {
+              imgWrap.style.aspectRatio = imgEl.naturalWidth + " / " + imgEl.naturalHeight;
+              imgEl.style.height = "100%";
+              syncCollageHeight();
+            }
+          });
+        }
         card.querySelector(".polaroid-note").textContent = item.note;
 
         card.addEventListener("click", () => {
@@ -2684,6 +2728,11 @@
           collageSliding = true;
           card.classList.add("is-sliding-out");
           if (nextCardEl) {
+            nextCardEl.classList.remove("is-behind");
+            const nextH = nextCardEl.offsetHeight;
+            if (nextH > 0) {
+              collageDeckEl.style.height = nextH + "px";
+            }
             nextCardEl.style.transform = "translate(0px, 0px) rotate(-1.1deg) scale(1)";
             nextCardEl.style.opacity = "1";
           }
@@ -2691,12 +2740,18 @@
             collageTopIndex = (collageTopIndex + 1) % total;
             collageSliding = false;
             renderCollageDeck();
-          }, 320);
+          }, 340);
         });
 
         collageDeckEl.appendChild(card);
       });
 
+      if (frontCardEl) {
+        const h = frontCardEl.offsetHeight;
+        if (h > 0) {
+          collageDeckEl.style.height = h + "px";
+        }
+      }
       collageCounterEl.textContent = "foto " + (collageTopIndex + 1) + " / " + total;
     }
 
@@ -2796,6 +2851,7 @@
               setTimeout(() => {
                 puzzleStageEl.classList.add("is-gone");
                 puzzleReward.classList.add("is-open");
+                syncCollageHeight();
               }, 420);
             }, 850);
           }
@@ -3173,6 +3229,7 @@
         puzzleHintBtn.disabled = true;
         puzzleStageEl.classList.add("is-gone");
         puzzleReward.classList.add("is-open");
+        syncCollageHeight();
         renderPuzzle();
       } else {
         shufflePuzzle();
