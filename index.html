@@ -1338,6 +1338,27 @@
       box-shadow: inset 0 0 0 0.75px rgba(61, 148, 104, 0.5), 0 0 0 0.75px rgba(61, 148, 104, 0.5);
     }
 
+    .tts-cell.is-wrong {
+      background: #FDECE8;
+      box-shadow: inset 0 0 0 1.4px #D9483B, 0 0 0 0.75px #D9483B;
+      z-index: 2;
+    }
+
+    .tts-cell.is-wrong .tts-input {
+      color: #B42318;
+    }
+
+    .tts-board.is-shake {
+      animation: ttsShake 0.36s ease;
+    }
+
+    @keyframes ttsShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      55% { transform: translateX(4px); }
+      80% { transform: translateX(-2px); }
+    }
+
     .tts-num {
       position: absolute;
       top: 2px;
@@ -1391,6 +1412,11 @@
       font-family: var(--font-ui);
       font-size: 11.5px;
       color: var(--ink-faint);
+    }
+
+    .tts-status.is-warn {
+      color: #B42318;
+      font-weight: 600;
     }
 
     .tts-btns {
@@ -2341,7 +2367,7 @@
 
     /* ==================== STATE & STORAGE ==================== */
     const STORAGE_KEY = "pipe_flower_love_letter_v2";
-    let appState = { readEnvelopes: [], duckTaps: 0, ttsAnswers: {}, ttsHints: [] };
+    let appState = { readEnvelopes: [], duckTaps: 0, ttsAnswers: {}, ttsHints: [], ttsGridSig: "" };
 
     function loadState() {
       try {
@@ -2352,6 +2378,7 @@
           if (typeof parsed.duckTaps === "number") appState.duckTaps = parsed.duckTaps;
           if (parsed.ttsAnswers && typeof parsed.ttsAnswers === "object") appState.ttsAnswers = parsed.ttsAnswers;
           if (Array.isArray(parsed.ttsHints)) appState.ttsHints = parsed.ttsHints;
+          if (typeof parsed.ttsGridSig === "string") appState.ttsGridSig = parsed.ttsGridSig;
         }
       } catch (err) {
         // Ignore storage errors in private/sandboxed views
@@ -3411,6 +3438,7 @@
 
     /* ==================== MINI CROSSWORD (TTS) ==================== */
     const ttsGridEl = document.getElementById("tts-grid");
+    const ttsBoardEl = ttsGridEl ? ttsGridEl.parentElement : null;
     const ttsBannerEl = document.getElementById("tts-clue-banner");
     const ttsBannerTagEl = document.getElementById("tts-banner-tag");
     const ttsBannerLeftEl = document.getElementById("tts-banner-left");
@@ -3518,10 +3546,16 @@
       return nextWord;
     }
 
-    function syncTtsUI() {
+    function syncTtsUI(fromUserAction) {
       if (!TTS_CFG) return;
       const unsolved = getUnsolvedWords();
       const doneCount = TTS_CFG.words.length - unsolved.length;
+      const allKeys = Object.keys(ttsSolution);
+      const allFilled = allKeys.length > 0 && allKeys.every((cKey) => Boolean(appState.ttsAnswers[cKey]));
+      const wrongKeys = allFilled && !ttsSolved
+        ? allKeys.filter((cKey) => (appState.ttsAnswers[cKey] || "") !== ttsSolution[cKey])
+        : [];
+      const wrongSet = new Set(wrongKeys);
 
       if (ttsBannerEl) {
         ttsBannerEl.classList.toggle("is-hidden", ttsSolved);
@@ -3556,12 +3590,24 @@
         cellEl.classList.toggle("is-word", activeCells.has(cKey));
         cellEl.classList.toggle("is-focus", !ttsSolved && cKey === ttsFocusCellKey);
         cellEl.classList.toggle("is-hint", appState.ttsHints.includes(cKey));
+        cellEl.classList.toggle("is-wrong", wrongSet.has(cKey));
         cellEl.classList.toggle("is-solved", ttsSolved);
       });
 
-      ttsStatusEl.textContent = ttsSolved
-        ? TTS_CFG.words.length + "/" + TTS_CFG.words.length + " kata beres ✿"
-        : doneCount + "/" + TTS_CFG.words.length + " kata";
+      if (fromUserAction && wrongKeys.length > 0 && ttsBoardEl) {
+        ttsBoardEl.classList.remove("is-shake");
+        void ttsBoardEl.offsetWidth;
+        ttsBoardEl.classList.add("is-shake");
+      }
+
+      ttsStatusEl.classList.toggle("is-warn", wrongKeys.length > 0);
+      if (ttsSolved) {
+        ttsStatusEl.textContent = TTS_CFG.words.length + "/" + TTS_CFG.words.length + " kata beres ✿";
+      } else if (wrongKeys.length > 0) {
+        ttsStatusEl.textContent = "ada " + wrongKeys.length + " huruf belum pas";
+      } else {
+        ttsStatusEl.textContent = doneCount + "/" + TTS_CFG.words.length + " kata";
+      }
       ttsHintBtn.disabled = ttsSolved;
       ttsRewardEl.textContent = TTS_CFG.rewardNote;
       ttsRewardEl.classList.toggle("is-open", ttsSolved);
@@ -3596,6 +3642,14 @@
       const cells = ttsWordCells[ttsActiveWordKey] || [];
       const idx = cells.indexOf(ttsFocusCellKey);
       if (idx === -1) return;
+      if (step > 0) {
+        for (let j = idx + 1; j < cells.length; j += 1) {
+          if (!appState.ttsAnswers[cells[j]]) {
+            focusTtsCell(cells[j], ttsActiveWordKey, false);
+            return;
+          }
+        }
+      }
       const nextIdx = idx + step;
       if (nextIdx >= 0 && nextIdx < cells.length) {
         focusTtsCell(cells[nextIdx], ttsActiveWordKey, false);
@@ -3604,6 +3658,13 @@
 
     function initTts() {
       if (!ttsGridEl || !TTS_CFG) return;
+      const gridSig = TTS_CFG.rows + "x" + TTS_CFG.cols + ":" + TTS_CFG.words.map((w) => w.answer).join(",");
+      if (appState.ttsGridSig !== gridSig) {
+        appState.ttsAnswers = {};
+        appState.ttsHints = [];
+        appState.ttsGridSig = gridSig;
+        saveState();
+      }
       buildTtsModel();
       ttsGridEl.innerHTML = "";
       ttsGridEl.style.gridTemplateColumns = "repeat(" + TTS_CFG.cols + ", minmax(0, 1fr))";
@@ -3683,7 +3744,7 @@
             const justSolved = checkTtsSolved(true);
             const activeWordObj = TTS_CFG.words.find((w) => wordKeyOf(w) === ttsActiveWordKey);
             const activeJustDone = activeWordObj && isWordComplete(activeWordObj);
-            syncTtsUI();
+            syncTtsUI(true);
             if (justSolved) {
               inp.blur();
             } else if (activeJustDone) {
@@ -3772,7 +3833,7 @@
         const justSolved = checkTtsSolved(true);
         const activeWordObj = TTS_CFG.words.find((w) => wordKeyOf(w) === ttsActiveWordKey);
         const activeJustDone = activeWordObj && isWordComplete(activeWordObj);
-        syncTtsUI();
+        syncTtsUI(true);
         if (!justSolved) {
           if (activeJustDone) {
             const nextWord = ensureActiveUnsolvedWord();
