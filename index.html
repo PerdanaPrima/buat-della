@@ -2041,7 +2041,7 @@
       quietTrackId: "normal",
 
       // Isi "./assets/audio/quack.mp3" kalau mau pakai file suara quack sendiri, atau biarkan "" untuk suara quack bawaan
-      duckQuackSrc: "",
+      duckQuackSrc: "./assets/audio/quack.mp3",
 
       // Tanggal bunga ini dikasih ke Della (format WIB +07:00) -> hari ini = hari ke-0
       giftGivenAt: "2026-11-28T00:00:00+07:00",
@@ -3919,17 +3919,25 @@
       }
     }
 
-    let quackAudio = null;
+    const quackPool = [];
+    let quackPoolIdx = 0;
     if (SITE_CONFIG.duckQuackSrc && SITE_CONFIG.duckQuackSrc.trim()) {
-      quackAudio = new Audio(SITE_CONFIG.duckQuackSrc.trim());
-      quackAudio.preload = "auto";
+      const qSrc = SITE_CONFIG.duckQuackSrc.trim();
+      for (let i = 0; i < 3; i += 1) {
+        const a = new Audio(qSrc);
+        a.preload = "auto";
+        a.volume = 0.72;
+        quackPool.push(a);
+      }
     }
 
     function playDuckQuack() {
-      if (quackAudio) {
+      if (quackPool.length) {
         try {
-          quackAudio.currentTime = 0;
-          quackAudio.play().catch(() => {});
+          const q = quackPool[quackPoolIdx % quackPool.length];
+          quackPoolIdx += 1;
+          q.currentTime = 0;
+          q.play().catch(() => {});
           return;
         } catch (err) {
           // Fall through to built-in quack synth
