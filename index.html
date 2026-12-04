@@ -302,7 +302,7 @@
     .player-inner {
       max-width: 440px;
       margin: 0 auto;
-      padding: 8px 16px 8px;
+      padding: 8px 16px 7px;
     }
 
     .player-main {
@@ -312,47 +312,94 @@
     }
 
     .track-switch {
-      display: flex;
-      flex-wrap: wrap;
+      --track-count: 2;
+      --active-idx: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(var(--track-count), minmax(0, 1fr));
       align-items: center;
-      gap: 6px;
       margin-top: 7px;
-      padding-top: 7px;
-      border-top: 1px dashed var(--rule);
+      padding: 3px;
+      border-radius: 99px;
+      background: rgba(37, 48, 107, 0.055);
+      border: 1px solid rgba(37, 48, 107, 0.12);
+    }
+
+    .track-pill {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      bottom: 3px;
+      width: calc((100% - 6px) / var(--track-count));
+      border-radius: 99px;
+      background: #FFFDF9;
+      border: 1px solid rgba(223, 82, 125, 0.36);
+      box-shadow: 0 1px 4px rgba(37, 48, 107, 0.10);
+      transform: translateX(calc(var(--active-idx) * 100%));
+      transition: transform 0.28s cubic-bezier(0.34, 1.25, 0.64, 1);
+      pointer-events: none;
     }
 
     .track-chip {
-      flex: 1 1 0;
+      position: relative;
+      z-index: 1;
       min-width: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 3px 9px;
+      gap: 0;
+      padding: 4px 10px;
       border-radius: 99px;
-      border: 1px dashed rgba(37, 48, 107, 0.22);
+      border: none;
       background: transparent;
       font-family: var(--font-hand);
-      font-size: 15.5px;
-      line-height: 1.2;
-      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.15;
+      color: var(--ink-faint);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: color 0.2s ease;
+    }
+
+    .track-chip > span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .track-chip:hover {
-      color: var(--ink);
-      border-color: rgba(37, 48, 107, 0.42);
+      color: var(--ink-soft);
     }
 
     .track-chip.is-active {
-      background: var(--pink-soft);
       color: var(--pink-deep);
       font-weight: 700;
-      border: 1.4px solid var(--ink);
-      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+
+    .track-chip-dot {
+      width: 0;
+      height: 5px;
+      margin-left: 0;
+      border-radius: 50%;
+      background: var(--pink);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: width 0.2s ease, margin-left 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .track-chip.is-active.is-playing .track-chip-dot {
+      width: 5px;
+      margin-left: 6px;
+      opacity: 1;
+      transform: scale(1);
+      animation: pulseTrackDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseTrackDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.75); }
     }
 
     .modal-track-btn {
@@ -481,12 +528,13 @@
     }
 
     .scrub {
+      --scrub-pct: 0%;
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 4px;
       border-radius: 99px;
-      background: rgba(37, 48, 107, 0.15);
+      background: linear-gradient(to right, var(--pink) var(--scrub-pct), rgba(37, 48, 107, 0.14) var(--scrub-pct));
       outline: none;
       cursor: pointer;
     }
@@ -1734,11 +1782,11 @@
       // Tanggal & jam pindah dari Duri ke Pekanbaru -> mengubah caption Duri "kota kecil ini" -> "kota kecil itu"
       duriLeftAt: "2026-12-07T00:00:00+07:00",
 
-      // Tanggal berangkat pulang dari Duri (YYYY-MM-DD) untuk isi belakang kartu pos Duri (sebelum / hari-H / sesudah)
+      // Tanggal berangkat dari Duri ke Pekanbaru (YYYY-MM-DD) untuk isi belakang kartu pos Duri (sebelum / hari-H / sesudah)
       duriDepartureDate: "2026-12-05",
       duriDynamicNotes: {
-        before: "kalau butuh bantuan buat packing, beres-beres, atau persiapan pulang, kabarin aja yaa. nanti bawa pulang semua cerita serunya dari kota kecil ini.",
-        onDay: "hari ini akhirnya pulang yaa.. cek lagi barang-barangnya, pastikan gak ada yang ketinggalan di kos. tiati di jalan, bawa pulang semua cerita serunya dari kota kecil ini yaa..",
+        before: "kalau butuh bantuan buat packing, beres-beres, atau persiapan berangkat, kabarin aja yaa. nanti bawa semua cerita serunya dari kota kecil ini.",
+        onDay: "hari ini akhirnya berangkat yaa.. cek lagi barang-barangnya, pastikan gak ada yang ketinggalan di kos. tiati di jalan, bawa semua cerita serunya dari kota kecil ini yaa..",
         after: "semoga semua pengalaman, tawa, dan cerita bahagia selama di kota kecil itu selalu jadi kenangan yang hangat buat della bawa ke mana pun nanti yaa.."
       },
 
@@ -1757,10 +1805,10 @@
       heroDate: "catatan kecil buat della",
       heroTitle: "pengingat kecil biar della gak lupa sama diri sendiri",
       heroParagraphs: {
-        p1Before: "della hebat banget tauu, dari kecil sampai sekarang selalu mandiri, ngekost sendiri di duri, berani berangkat ke bali sendiri juga, dan sebentar lagi bakal nuntasin magang nyaa",
-        p1After: "della hebat banget tauu, dari kecil sampai sekarang selalu mandiri, ngekost sendiri di duri, berani berangkat ke bali sendiri juga, dan akhirnya udah nuntasin magang nyaa",
-        p2: "kapan pun della scan qr di pot kecil ini, semoga jadi jeda sebentar buat tarik napas dan sadar seberapa jauh della udah melangkah.",
-        p3: "untuk makan jangan sering tinggal yaa, jangan begadang kalau gak perlu, dan kalau hari lagi kerasa berat atau bikin ovt, jangan ditanggung semuanya sendirian.. bisa kasih tau ke call center ini: 082283432739.."
+        p1Before: "della, kalau diliat lagi, perjalanan della sampai hari ini keren banget tauu.. dari kecil udah mandiri, ngekost sendiri di duri, berani berangkat ke bali juga, dan bentar lagi bakal nuntasin magangnyaa.",
+        p1After: "della, kalau diliat lagi, perjalanan della sampai hari ini keren banget tauu.. dari kecil udah mandiri, ngekost sendiri di duri, berani berangkat ke bali juga, sampai akhirnya sekarang udah tuntas magangnyaa.",
+        p2: "kapan pun della scan qr di pot kecil ini, semoga bisa jadi jeda sebentar buat tarik napas yaa.. biar inget lagi, ternyata della udah melangkah sejauh ini.",
+        p3: "makan jangan sering tinggal yaa, begadangnya juga gak usah kalau emang gak perlu. kalau suatu hari lagi kerasa berat atau bikin ovt, gak harus ditanggung sendirian kok.. bisa kasih tau ke call center ini: 082283432739.."
       },
       waNumber: "6282283432739",
       waDisplay: "082283432739",
@@ -1887,10 +1935,10 @@
         "\"turu aja dulu, turu adalah kunci.. scroll tiktok bukan kunci, itu gembok waktu tidur\"",
         "\"kalau jawab chat lama, kata AI itu tandanya bohong loh.. kata AI ya, bukan kata abang\"",
         "\"laptop abang itu pacar abang ya, della cuma boleh pinjem buat drakor.. eh dracin.. eh terserah\"",
-        "\"mandi sore katanya, ini udah maghrib.. fenomena langka emang susah diprediksi\"",
-        "\"makan yang bener yaa, aslam di perut della itu tukang ngambek, lebih galak dari abang\"",
-        "\"ngambek boleh, tapi maksimal 2 menit aja ya kayak abang.. hemat kuota emosi\"",
-        "\"barang selundupan masih aman di sini, jedai-nya juga abang jaga.. tenang aja tuan putri\"",
+        "\"della dan mandi adalah fenomena langka yang sudah diprediksi dan perlu didokumentasi\"",
+        "\"makannya jangan dilupain yaa, jangan sampai aslamnya ngambek\"",
+        "\"maaf kadang kalau abang bikin badmood, dan kalau lagi badmood jangan lama-lama yaa\"",
+        "\"selalu ingat yaa, ada barang selundupan yang bakal cariin tuan putri\"",
         "\"semoga kuliahnya lancar terus ya, nanti tembus kerja di bank impian della.. biar abang yang antri di loketnya hehe\""
       ],
 
@@ -2065,48 +2113,77 @@
       synthStep += 1;
     }
 
+    let trackSwitchBuilt = false;
+
     function renderTrackSwitch() {
       if (!trackSwitchEl) return;
-      trackSwitchEl.innerHTML = "";
-      TRACKS.forEach((track) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const active = track.id === activeTrackId;
-        btn.className = "track-chip" + (active ? " is-active" : "");
-        btn.setAttribute("aria-pressed", String(active));
-        btn.setAttribute("data-track-id", track.id);
-        btn.textContent = track.chipLabel;
-        btn.addEventListener("click", () => {
-          if (track.id === activeTrackId) {
-            if (isPlaying) {
-              userPausedManually = true;
-              pausePlayback();
-            } else {
-              userPausedManually = false;
-              startPlayback();
+      if (!trackSwitchBuilt) {
+        trackSwitchEl.innerHTML = "";
+        trackSwitchEl.style.setProperty("--track-count", String(TRACKS.length));
+
+        const pill = document.createElement("span");
+        pill.className = "track-pill";
+        pill.setAttribute("aria-hidden", "true");
+        trackSwitchEl.appendChild(pill);
+
+        TRACKS.forEach((track) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "track-chip";
+          btn.setAttribute("data-track-id", track.id);
+
+          const label = document.createElement("span");
+          label.textContent = track.chipLabel;
+
+          const dot = document.createElement("span");
+          dot.className = "track-chip-dot";
+          dot.setAttribute("aria-hidden", "true");
+
+          btn.appendChild(label);
+          btn.appendChild(dot);
+
+          btn.addEventListener("click", () => {
+            if (track.id === activeTrackId) {
+              if (!isPlaying) {
+                userPausedManually = false;
+                startPlayback();
+              }
+              return;
             }
-            return;
-          }
-          selectTrack(track.id, true);
+            selectTrack(track.id, true);
+          });
+          trackSwitchEl.appendChild(btn);
         });
-        trackSwitchEl.appendChild(btn);
+        trackSwitchBuilt = true;
+      }
+
+      const activeIdx = Math.max(0, TRACKS.findIndex((t) => t.id === activeTrackId));
+      trackSwitchEl.style.setProperty("--active-idx", String(activeIdx));
+      trackSwitchEl.querySelectorAll(".track-chip").forEach((btn) => {
+        const active = btn.getAttribute("data-track-id") === activeTrackId;
+        btn.classList.toggle("is-active", active);
+        btn.classList.toggle("is-playing", active && isPlaying);
+        btn.setAttribute("aria-pressed", String(active));
       });
     }
 
     function updateTimeAndScrub() {
       const track = getActiveTrack();
+      let pct = 0;
       if (isRealAudioTrack(track)) {
         const dur = Number.isFinite(bgAudio.duration) && bgAudio.duration > 0
           ? bgAudio.duration
           : (track.fallbackDuration || 0);
         const cur = bgAudio.currentTime || trackPositions[track.id] || 0;
         songTimeEl.textContent = dur > 0 ? (formatTime(cur) + " / " + formatTime(dur)) : formatTime(cur);
-        scrubEl.value = dur > 0 ? String(Math.round((cur / dur) * 100)) : "0";
+        pct = dur > 0 ? Math.min(100, Math.max(0, Math.round((cur / dur) * 100))) : 0;
       } else {
         const dur = track.fallbackDuration || SYNTH_LOOP_SECONDS;
         songTimeEl.textContent = formatTime(synthElapsed) + " / " + formatTime(dur);
-        scrubEl.value = String(Math.round((synthElapsed / dur) * 100));
+        pct = Math.min(100, Math.max(0, Math.round((synthElapsed / dur) * 100)));
       }
+      scrubEl.value = String(pct);
+      scrubEl.style.setProperty("--scrub-pct", pct + "%");
     }
 
     function updatePlayerUI() {
