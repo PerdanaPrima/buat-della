@@ -357,31 +357,6 @@
       font-weight: 700;
     }
 
-    .track-chip-dot {
-      width: 0;
-      height: 5px;
-      margin-left: 0;
-      border-radius: 50%;
-      background: var(--pink);
-      opacity: 0;
-      transform: scale(0.4);
-      transition: width 0.2s ease, margin-left 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .track-chip.is-active.is-playing .track-chip-dot {
-      width: 5px;
-      margin-left: 6px;
-      opacity: 1;
-      transform: scale(1);
-      animation: pulseTrackDot 1.6s ease-in-out infinite;
-    }
-
-    @keyframes pulseTrackDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.75); }
-    }
-
     .modal-track-btn {
       display: inline-flex;
       align-items: center;
@@ -2493,12 +2468,7 @@
           const label = document.createElement("span");
           label.textContent = track.chipLabel;
 
-          const dot = document.createElement("span");
-          dot.className = "track-chip-dot";
-          dot.setAttribute("aria-hidden", "true");
-
           btn.appendChild(label);
-          btn.appendChild(dot);
 
           btn.addEventListener("click", () => {
             if (track.id === activeTrackId) {
@@ -2520,7 +2490,6 @@
       trackSwitchEl.querySelectorAll(".track-chip").forEach((btn) => {
         const active = btn.getAttribute("data-track-id") === activeTrackId;
         btn.classList.toggle("is-active", active);
-        btn.classList.toggle("is-playing", active && isPlaying);
         btn.setAttribute("aria-pressed", String(active));
       });
     }
