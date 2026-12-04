@@ -248,14 +248,8 @@
       font-family: var(--font-display);
       font-size: 22px;
       line-height: 1.25;
-      margin: 0 0 6px;
+      margin: 0 0 14px;
       color: var(--ink);
-    }
-
-    .open-sub {
-      font-size: 19px;
-      color: var(--ink-soft);
-      margin: 0 0 18px;
     }
 
     .open-tap {
@@ -268,20 +262,6 @@
       text-decoration: underline;
       text-decoration-style: dashed;
       text-underline-offset: 5px;
-    }
-
-    .open-quiet {
-      display: block;
-      margin: 10px auto 0;
-      background: none;
-      border: none;
-      padding: 4px 8px;
-      font-size: 15.5px;
-      color: var(--ink-faint);
-    }
-
-    .open-quiet:hover {
-      color: var(--ink-soft);
     }
 
     .letter-kicker:empty {
@@ -1590,9 +1570,7 @@
         <span class="open-disc-dot"></span>
       </button>
       <h1 id="opening-title" class="open-title">buat della</h1>
-      <p class="open-sub">ada catatan kecil sama lagu yang pernah della bikin</p>
       <button id="open-play-btn" type="button" class="open-tap">ketuk piringan buat buka</button>
-      <button id="open-quiet-btn" type="button" class="open-quiet">atau mulai dengan melodi tenang dulu</button>
     </div>
   </div>
 
@@ -2345,7 +2323,6 @@
     const openingEl = document.getElementById("opening");
     const openDiscBtn = document.getElementById("open-disc-btn");
     const openPlayBtn = document.getElementById("open-play-btn");
-    const openQuietBtn = document.getElementById("open-quiet-btn");
 
     let revealObserver = null;
 
@@ -2387,9 +2364,6 @@
 
     openDiscBtn.addEventListener("click", () => dismissOpening(SITE_CONFIG.defaultTrackId || TRACKS[0].id));
     openPlayBtn.addEventListener("click", () => dismissOpening(SITE_CONFIG.defaultTrackId || TRACKS[0].id));
-    if (openQuietBtn) {
-      openQuietBtn.addEventListener("click", () => dismissOpening(SITE_CONFIG.quietTrackId || "normal"));
-    }
 
     bgAudio.addEventListener("loadedmetadata", () => {
       if (pendingSeekTime !== null && Number.isFinite(bgAudio.duration) && pendingSeekTime < bgAudio.duration) {
