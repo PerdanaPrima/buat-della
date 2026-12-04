@@ -1439,19 +1439,148 @@
     .tts-reward {
       display: none;
       max-width: 322px;
-      margin: 0 auto 12px;
-      padding: 9px 12px;
+      margin: 2px auto 0;
+      padding: 14px 14px 15px;
       border-radius: 10px;
-      background: var(--sage-soft);
-      border: 1px dashed rgba(61, 148, 104, 0.45);
-      color: var(--sage);
-      font-size: 17.5px;
-      line-height: 1.28;
+      background: #FFFDF9;
+      border: 1.4px dashed var(--pink-stitch);
+      color: var(--ink);
+      text-align: center;
     }
 
     .tts-reward.is-open {
       display: block;
       animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tts-gift-bow {
+      width: 28px;
+      height: 20px;
+      margin: 0 auto 6px;
+      color: var(--pink-deep);
+      display: block;
+    }
+
+    .tts-reward-note {
+      margin: 0 0 11px;
+      font-size: 17.5px;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .tts-gift-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 99px;
+      border: 1.4px solid var(--ink);
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-family: var(--font-hand);
+      font-size: 17.5px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.14s ease;
+    }
+
+    .tts-gift-btn:hover {
+      background: #FFE0EB;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .tts-gift-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .video-sheet {
+      max-width: 416px;
+      padding: 26px 18px 20px;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      margin: 8px 0 10px;
+      padding: 7px;
+      background: #FFFDF9;
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      box-shadow: var(--lift-sm);
+    }
+
+    .video-frame-wrap.is-portrait {
+      max-width: 248px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .video-aspect {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #1B203B;
+    }
+
+    .video-frame-wrap.is-portrait .video-aspect {
+      aspect-ratio: 9 / 16;
+    }
+
+    .video-aspect iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-placeholder {
+      padding: 28px 16px;
+      text-align: center;
+      border-radius: 6px;
+      background: var(--paper-tint);
+      border: 1px dashed var(--pink-stitch);
+      color: var(--ink-soft);
+      font-size: 17.5px;
+      line-height: 1.35;
+    }
+
+    .video-modal-caption {
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--ink-soft);
+      text-align: center;
+      margin: 4px 0 0;
+    }
+
+    .video-modal-caption:empty {
+      display: none;
+    }
+
+    .video-yt-fallback {
+      display: block;
+      margin: 8px auto 0;
+      width: fit-content;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--ink-faint);
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-underline-offset: 3px;
+    }
+
+    .video-yt-fallback:hover {
+      color: var(--pink-deep);
+    }
+
+    .video-yt-fallback[hidden] {
+      display: none;
     }
 
     /* ==================== OPEN-WHEN ENVELOPES (SINGLE PAPER SHEET, HAND-DRAWN DOODLE) ==================== */
@@ -1963,7 +2092,16 @@
         </div>
       </div>
 
-      <div id="tts-reward" class="tts-reward" aria-live="polite"></div>
+      <div id="tts-reward" class="tts-reward" aria-live="polite">
+        <svg class="tts-gift-bow" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 10C10.5 4 4 3.5 4 7.5c0 3.2 5.2 4 10 2.5z"/>
+          <path d="M14 10C17.5 4 24 3.5 24 7.5c0 3.2-5.2 4-10 2.5z"/>
+          <circle cx="14" cy="10" r="2.2" fill="currentColor" stroke="none"/>
+          <path d="M12.5 11.8L9 17.5M15.5 11.8L19 17.5"/>
+        </svg>
+        <p id="tts-reward-note" class="tts-reward-note"></p>
+        <button id="tts-open-gift-btn" type="button" class="tts-gift-btn">buka hadiah videonya</button>
+      </div>
     </section>
 
     <div class="thread" aria-hidden="true"></div>
@@ -2007,6 +2145,24 @@
       <p id="modal-body" class="letter-body"></p>
       <button id="modal-track-btn" type="button" class="modal-track-btn" hidden></button>
       <p id="modal-sign" class="letter-sign"></p>
+    </div>
+  </div>
+
+  <!-- ==================== VIDEO GIFT MODAL (TTS REWARD) ==================== -->
+  <div id="video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" aria-hidden="true">
+    <div class="paper stitch letter-sheet video-sheet">
+      <div class="tape tape-pink" style="top:-9px; left:50%; transform:translateX(-50%) rotate(-2deg);" aria-hidden="true"></div>
+      <button id="video-modal-close" type="button" class="letter-close" aria-label="tutup hadiah video"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5"/></svg></button>
+      <p class="letter-kicker">hadiah teka-teki</p>
+      <h3 id="video-modal-title" class="letter-title" style="margin-bottom:8px;"></h3>
+      <div id="video-frame-wrap" class="video-frame-wrap">
+        <div id="video-aspect" class="video-aspect"></div>
+        <div id="video-placeholder" class="video-placeholder" hidden>
+          hadiah videonya lagi dibungkus sebentar yaa.. nanti link youtube-nya langsung bisa diputar di sini
+        </div>
+      </div>
+      <p id="video-modal-caption" class="video-modal-caption"></p>
+      <a id="video-yt-link" class="video-yt-fallback" href="#" target="_blank" rel="noopener noreferrer" hidden>kalau gak muter, buka di youtube ↗</a>
     </div>
   </div>
 
@@ -2176,7 +2332,12 @@
       tts: {
         rows: 6,
         cols: 9,
-        rewardNote: "beress! 100/10.. ternyata della hafal semua hal random kita yaa",
+        rewardNote: "beress! ada satu hadiah video buat della di balik pita ini",
+        // Isi link YouTube (watch?v=..., youtu.be/..., atau youtube.com/shorts/...) saat video sudah siap:
+        videoUrl: "",
+        videoTitle: "hadiah kecil dari teka-teki",
+        videoCaption: "tonton pelan-pelan yaa..",
+        videoPortrait: false,
         words: [
           {
             num: 1,
@@ -3417,7 +3578,123 @@
     const ttsHintBtn = document.getElementById("tts-hint-btn");
     const ttsResetBtn = document.getElementById("tts-reset-btn");
     const ttsRewardEl = document.getElementById("tts-reward");
+    const ttsRewardNoteEl = document.getElementById("tts-reward-note");
+    const ttsOpenGiftBtn = document.getElementById("tts-open-gift-btn");
     const ttsSparkLayer = document.getElementById("tts-spark-layer");
+    const videoModal = document.getElementById("video-modal");
+    const videoModalTitle = document.getElementById("video-modal-title");
+    const videoModalCaption = document.getElementById("video-modal-caption");
+    const videoFrameWrap = document.getElementById("video-frame-wrap");
+    const videoAspectEl = document.getElementById("video-aspect");
+    const videoPlaceholderEl = document.getElementById("video-placeholder");
+    const videoYtLink = document.getElementById("video-yt-link");
+    const videoModalCloseBtn = document.getElementById("video-modal-close");
+    let wasPlayingBeforeVideo = false;
+    let lastVideoFocusEl = null;
+
+    function parseYouTubeInfo(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== "string") return null;
+      const clean = rawUrl.trim();
+      if (!clean) return null;
+      try {
+        const u = new URL(clean);
+        let id = "";
+        let isShorts = false;
+        if (u.hostname.includes("youtu.be")) {
+          id = u.pathname.replace(/^\/+/, "").split("/")[0];
+        } else if (u.hostname.includes("youtube.com")) {
+          if (u.pathname.startsWith("/shorts/")) {
+            id = u.pathname.split("/")[2] || "";
+            isShorts = true;
+          } else if (u.pathname.startsWith("/embed/")) {
+            id = u.pathname.split("/")[2] || "";
+          } else {
+            id = u.searchParams.get("v") || "";
+          }
+        }
+        if (!id) return null;
+        return {
+          id,
+          isShorts,
+          watchUrl: clean,
+          embedUrl: "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?rel=0&modestbranding=1&playsinline=1"
+        };
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function openVideoGift(triggerEl) {
+      if (!videoModal || !TTS_CFG) return;
+      lastVideoFocusEl = triggerEl || ttsOpenGiftBtn;
+      videoModalTitle.textContent = TTS_CFG.videoTitle || "hadiah teka-teki";
+      videoModalCaption.textContent = TTS_CFG.videoCaption || "";
+
+      const yt = parseYouTubeInfo(TTS_CFG.videoUrl);
+      videoAspectEl.innerHTML = "";
+      if (yt) {
+        const portrait = Boolean(TTS_CFG.videoPortrait || yt.isShorts);
+        videoFrameWrap.classList.toggle("is-portrait", portrait);
+        videoAspectEl.hidden = false;
+        videoPlaceholderEl.hidden = true;
+
+        const iframe = document.createElement("iframe");
+        iframe.src = yt.embedUrl;
+        iframe.title = TTS_CFG.videoTitle || "Hadiah video buat della";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        videoAspectEl.appendChild(iframe);
+
+        videoYtLink.href = yt.watchUrl;
+        videoYtLink.hidden = false;
+
+        wasPlayingBeforeVideo = isPlaying;
+        if (isPlaying) {
+          pausePlayback();
+        }
+      } else {
+        videoFrameWrap.classList.remove("is-portrait");
+        videoAspectEl.hidden = true;
+        videoPlaceholderEl.hidden = false;
+        videoYtLink.hidden = true;
+        wasPlayingBeforeVideo = false;
+      }
+
+      videoModal.classList.add("is-open");
+      videoModal.setAttribute("aria-hidden", "false");
+      if (videoModalCloseBtn) videoModalCloseBtn.focus();
+    }
+
+    function closeVideoGift() {
+      if (!videoModal || !videoModal.classList.contains("is-open")) return;
+      videoAspectEl.innerHTML = "";
+      videoModal.classList.remove("is-open");
+      videoModal.setAttribute("aria-hidden", "true");
+      if (wasPlayingBeforeVideo && !userPausedManually) {
+        wasPlayingBeforeVideo = false;
+        startPlayback();
+      }
+      if (lastVideoFocusEl && typeof lastVideoFocusEl.focus === "function") {
+        lastVideoFocusEl.focus();
+      }
+    }
+
+    if (videoModalCloseBtn) {
+      videoModalCloseBtn.addEventListener("click", closeVideoGift);
+    }
+    if (videoModal) {
+      videoModal.addEventListener("click", (e) => {
+        if (e.target === videoModal) closeVideoGift();
+      });
+    }
+    if (ttsOpenGiftBtn) {
+      ttsOpenGiftBtn.addEventListener("click", () => openVideoGift(ttsOpenGiftBtn));
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && videoModal && videoModal.classList.contains("is-open")) {
+        closeVideoGift();
+      }
+    });
 
     const TTS_CFG = SITE_CONFIG.tts;
     const ttsSolution = {};
@@ -3577,7 +3854,9 @@
         ttsStatusEl.textContent = doneCount + "/" + TTS_CFG.words.length + " kata";
       }
       ttsHintBtn.disabled = ttsSolved;
-      ttsRewardEl.textContent = TTS_CFG.rewardNote;
+      if (ttsRewardNoteEl) {
+        ttsRewardNoteEl.textContent = TTS_CFG.rewardNote;
+      }
       ttsRewardEl.classList.toggle("is-open", ttsSolved);
     }
 
