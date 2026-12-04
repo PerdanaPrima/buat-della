@@ -1197,6 +1197,246 @@
       margin: 0;
     }
 
+    /* ==================== HANDMADE MINI CROSSWORD (TTS) ==================== */
+    .tts-card {
+      padding: 20px 15px 20px;
+      text-align: center;
+      --card-tilt: 0.45deg;
+    }
+
+    .tts-clue-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 326px;
+      margin: 12px auto 10px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: #FFFDF9;
+      border: 1px dashed rgba(37, 48, 107, 0.24);
+      text-align: left;
+      font-size: 16.5px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .tts-clue-banner-tag {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--pink-deep);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tts-clue-banner-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tts-board {
+      position: relative;
+      max-width: 326px;
+      margin: 0 auto 10px;
+      padding: 7px;
+      border-radius: 8px;
+      background: rgba(37, 48, 107, 0.045);
+      border: 1.5px solid var(--rule);
+      box-shadow: var(--lift-sm);
+    }
+
+    .tts-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 3px;
+    }
+
+    .tts-void {
+      aspect-ratio: 1 / 1;
+      pointer-events: none;
+    }
+
+    .tts-cell {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      background: #FFFDF9;
+      border: 1.3px solid rgba(37, 48, 107, 0.26);
+      transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .tts-cell.is-word {
+      background: var(--pink-soft);
+      border-color: rgba(223, 82, 125, 0.48);
+    }
+
+    .tts-cell.is-focus {
+      background: #FFE1EC;
+      border-color: var(--pink-deep);
+      box-shadow: inset 0 0 0 1px var(--pink-deep);
+      z-index: 2;
+    }
+
+    .tts-cell.is-solved {
+      background: var(--sage-soft);
+      border-color: rgba(74, 124, 89, 0.45);
+    }
+
+    .tts-num {
+      position: absolute;
+      top: 1px;
+      left: 2.5px;
+      font-family: var(--font-ui);
+      font-size: 7.5px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-faint);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tts-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      padding: 4px 0 0;
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--ink);
+      caret-color: transparent;
+      outline: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .tts-cell.is-hint .tts-input {
+      color: var(--pink-deep);
+    }
+
+    .tts-cell.is-solved .tts-input {
+      color: var(--sage);
+    }
+
+    .tts-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 326px;
+      margin: 0 auto 12px;
+      gap: 8px;
+    }
+
+    .tts-status {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .tts-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tts-reward {
+      display: none;
+      max-width: 326px;
+      margin: 0 auto 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--sage-soft);
+      border: 1.3px dashed rgba(74, 124, 89, 0.45);
+      color: var(--sage);
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .tts-reward.is-open {
+      display: block;
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tts-clues {
+      max-width: 326px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .tts-clue-group-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--pink-deep);
+      margin: 0 0 4px;
+    }
+
+    .tts-clue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tts-clue-btn {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      font-family: var(--font-hand);
+      font-size: 17px;
+      line-height: 1.25;
+      color: var(--ink-soft);
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .tts-clue-btn:hover {
+      background: rgba(37, 48, 107, 0.04);
+      color: var(--ink);
+    }
+
+    .tts-clue-btn.is-active {
+      background: var(--pink-soft);
+      border-color: rgba(223, 82, 125, 0.35);
+      color: var(--ink);
+    }
+
+    .tts-clue-btn.is-done {
+      color: var(--sage);
+    }
+
+    .tts-clue-num {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      flex-shrink: 0;
+    }
+
+    .tts-clue-btn.is-done .tts-clue-num {
+      color: var(--sage);
+    }
+
+    .tts-clue-check {
+      margin-left: auto;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--sage);
+      flex-shrink: 0;
+    }
+
     /* ==================== OPEN-WHEN ENVELOPES (SINGLE PAPER SHEET, HAND-DRAWN DOODLE) ==================== */
     .env-sheet {
       padding: 8px 18px;
@@ -1676,6 +1916,37 @@
 
     <div class="thread" aria-hidden="true"></div>
 
+    <!-- HANDMADE MINI CROSSWORD (TTS) -->
+    <section class="paper tts-card reveal" aria-labelledby="tts-heading">
+      <div class="tape" style="top:-9px; left:26px; transform:rotate(-3deg);" aria-hidden="true"></div>
+      <h2 id="tts-heading" class="sec-title">teka-teki kecil kita</h2>
+      <p class="sec-sub">ketuk kotak atau petunjuknya buat isi yaa</p>
+
+      <div id="tts-clue-banner" class="tts-clue-banner" aria-live="polite">
+        <span id="tts-banner-tag" class="tts-clue-banner-tag"></span>
+        <span id="tts-banner-text" class="tts-clue-banner-text"></span>
+      </div>
+
+      <div class="tts-board">
+        <div id="tts-grid" class="tts-grid" role="grid" aria-label="Teka-teki silang mini"></div>
+        <div id="tts-spark-layer" class="spark-layer" aria-hidden="true"></div>
+      </div>
+
+      <div class="tts-bar">
+        <span id="tts-status" class="tts-status">0/6 kata beres</span>
+        <div class="tts-btns">
+          <button id="tts-hint-btn" type="button" class="btn-craft">bantu 1</button>
+          <button id="tts-reset-btn" type="button" class="btn-craft">ulang</button>
+        </div>
+      </div>
+
+      <div id="tts-reward" class="tts-reward" aria-live="polite"></div>
+
+      <div id="tts-clues" class="tts-clues"></div>
+    </section>
+
+    <div class="thread" aria-hidden="true"></div>
+
     <!-- INTERACTIVE DUCK STICKER -->
     <section class="paper duck-card reveal" aria-labelledby="duck-heading">
       <div class="tape tape-pink" style="top:-9px; left:50%; transform:translateX(-50%) rotate(-2deg);" aria-hidden="true"></div>
@@ -1880,6 +2151,63 @@
         }
       ],
 
+      // Konfigurasi game Teka-Teki Silang (TTS) mini 6x10
+      tts: {
+        rows: 6,
+        cols: 10,
+        rewardNote: "beress! 100/10.. ternyata della hafal banget sama semua hal random kita yaa",
+        words: [
+          {
+            num: 1,
+            dir: "down",
+            row: 0,
+            col: 1,
+            answer: "BEBEK",
+            clue: "stiker andalan della yang nongkrong di paling bawah halaman ini"
+          },
+          {
+            num: 2,
+            dir: "down",
+            row: 0,
+            col: 8,
+            answer: "BARANG",
+            clue: "kata depan dari julukan \"... selundupan\" buat abang"
+          },
+          {
+            num: 3,
+            dir: "across",
+            row: 1,
+            col: 5,
+            answer: "ASLAM",
+            clue: "si tukang ngambek kalau della lupa makan"
+          },
+          {
+            num: 4,
+            dir: "down",
+            row: 2,
+            col: 3,
+            answer: "TURU",
+            clue: "kata abang ini adalah kunci kalau lagi capek dan pusing"
+          },
+          {
+            num: 5,
+            dir: "across",
+            row: 3,
+            col: 0,
+            answer: "SELUNDUPAN",
+            clue: "barang ..., nama lain abang bagi della"
+          },
+          {
+            num: 6,
+            dir: "across",
+            row: 5,
+            col: 2,
+            answer: "DURI",
+            clue: "kota kecil tempat magang beres, makan mie ayam bakso, dan ada bakso pak kabul"
+          }
+        ]
+      },
+
       envelopes: [
         {
           id: "firstchat",
@@ -1992,7 +2320,7 @@
 
     /* ==================== STATE & STORAGE ==================== */
     const STORAGE_KEY = "pipe_flower_love_letter_v2";
-    let appState = { readEnvelopes: [], duckTaps: 0 };
+    let appState = { readEnvelopes: [], duckTaps: 0, ttsAnswers: {}, ttsHints: [] };
 
     function loadState() {
       try {
@@ -2001,6 +2329,8 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.readEnvelopes)) appState.readEnvelopes = parsed.readEnvelopes;
           if (typeof parsed.duckTaps === "number") appState.duckTaps = parsed.duckTaps;
+          if (parsed.ttsAnswers && typeof parsed.ttsAnswers === "object") appState.ttsAnswers = parsed.ttsAnswers;
+          if (Array.isArray(parsed.ttsHints)) appState.ttsHints = parsed.ttsHints;
         }
       } catch (err) {
         // Ignore storage errors in private/sandboxed views
@@ -3058,6 +3388,361 @@
       }
     });
 
+    /* ==================== MINI CROSSWORD (TTS) ==================== */
+    const ttsGridEl = document.getElementById("tts-grid");
+    const ttsCluesEl = document.getElementById("tts-clues");
+    const ttsBannerTagEl = document.getElementById("tts-banner-tag");
+    const ttsBannerTextEl = document.getElementById("tts-banner-text");
+    const ttsStatusEl = document.getElementById("tts-status");
+    const ttsHintBtn = document.getElementById("tts-hint-btn");
+    const ttsResetBtn = document.getElementById("tts-reset-btn");
+    const ttsRewardEl = document.getElementById("tts-reward");
+    const ttsSparkLayer = document.getElementById("tts-spark-layer");
+
+    const TTS_CFG = SITE_CONFIG.tts;
+    const ttsSolution = {};
+    const ttsNumbers = {};
+    const ttsWordCells = {};
+    const ttsCellWords = {};
+    const ttsInputs = {};
+    const ttsCellEls = {};
+    let ttsActiveWordKey = "";
+    let ttsFocusCellKey = "";
+    let ttsSolved = false;
+
+    function wordKeyOf(w) {
+      return w.num + "-" + w.dir;
+    }
+
+    function buildTtsModel() {
+      if (!TTS_CFG || !Array.isArray(TTS_CFG.words)) return;
+      TTS_CFG.words.forEach((w) => {
+        const wKey = wordKeyOf(w);
+        const cells = [];
+        const dr = w.dir === "down" ? 1 : 0;
+        const dc = w.dir === "across" ? 1 : 0;
+        for (let i = 0; i < w.answer.length; i += 1) {
+          const r = w.row + i * dr;
+          const c = w.col + i * dc;
+          const cKey = r + "," + c;
+          ttsSolution[cKey] = w.answer[i].toUpperCase();
+          if (i === 0 && !ttsNumbers[cKey]) {
+            ttsNumbers[cKey] = w.num;
+          }
+          cells.push(cKey);
+          if (!ttsCellWords[cKey]) ttsCellWords[cKey] = [];
+          ttsCellWords[cKey].push(wKey);
+        }
+        ttsWordCells[wKey] = cells;
+      });
+      if (TTS_CFG.words.length) {
+        ttsActiveWordKey = wordKeyOf(TTS_CFG.words[0]);
+        ttsFocusCellKey = ttsWordCells[ttsActiveWordKey][0];
+      }
+    }
+
+    function spawnTtsSparks() {
+      if (!ttsSparkLayer) return;
+      const icons = ["✿", "♥", "✦", "♡"];
+      for (let i = 0; i < 12; i += 1) {
+        const el = document.createElement("span");
+        el.className = "spark";
+        el.textContent = icons[i % icons.length];
+        el.style.color = i % 2 === 0 ? "#DF527D" : "#4A7C59";
+        const dx = (Math.random() * 180 - 90).toFixed(0) + "px";
+        const dy = (-50 - Math.random() * 75).toFixed(0) + "px";
+        const rot = (Math.random() * 50 - 25).toFixed(0) + "deg";
+        el.style.setProperty("--dx", dx);
+        el.style.setProperty("--dy", dy);
+        el.style.setProperty("--rot", rot);
+        ttsSparkLayer.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+    }
+
+    function isWordComplete(w) {
+      const cells = ttsWordCells[wordKeyOf(w)] || [];
+      return cells.length > 0 && cells.every((cKey) => (appState.ttsAnswers[cKey] || "") === ttsSolution[cKey]);
+    }
+
+    function checkTtsSolved(fromUserAction) {
+      const allKeys = Object.keys(ttsSolution);
+      const nowSolved = allKeys.length > 0 && allKeys.every((cKey) => (appState.ttsAnswers[cKey] || "") === ttsSolution[cKey]);
+      const justSolved = nowSolved && !ttsSolved;
+      ttsSolved = nowSolved;
+      if (justSolved && fromUserAction) {
+        spawnTtsSparks();
+        playCelebrationChime();
+      }
+      return justSolved;
+    }
+
+    function syncTtsUI() {
+      if (!TTS_CFG) return;
+      const activeWord = TTS_CFG.words.find((w) => wordKeyOf(w) === ttsActiveWordKey) || TTS_CFG.words[0];
+      if (activeWord) {
+        ttsBannerTagEl.textContent = activeWord.num + " " + (activeWord.dir === "across" ? "mendatar" : "menurun");
+        ttsBannerTextEl.textContent = activeWord.clue;
+      }
+
+      const activeCells = new Set(ttsWordCells[ttsActiveWordKey] || []);
+      Object.keys(ttsCellEls).forEach((cKey) => {
+        const cellEl = ttsCellEls[cKey];
+        const inp = ttsInputs[cKey];
+        const val = appState.ttsAnswers[cKey] || "";
+        if (inp.value !== val) inp.value = val;
+        cellEl.classList.toggle("is-word", activeCells.has(cKey));
+        cellEl.classList.toggle("is-focus", cKey === ttsFocusCellKey);
+        cellEl.classList.toggle("is-hint", appState.ttsHints.includes(cKey));
+        cellEl.classList.toggle("is-solved", ttsSolved);
+      });
+
+      let doneCount = 0;
+      TTS_CFG.words.forEach((w) => {
+        const wKey = wordKeyOf(w);
+        const done = isWordComplete(w);
+        if (done) doneCount += 1;
+        const btn = ttsCluesEl.querySelector('[data-word-key="' + wKey + '"]');
+        if (btn) {
+          btn.classList.toggle("is-active", wKey === ttsActiveWordKey);
+          btn.classList.toggle("is-done", done);
+          const chk = btn.querySelector(".tts-clue-check");
+          if (chk) chk.textContent = done ? "✓" : "";
+        }
+      });
+
+      ttsStatusEl.textContent = ttsSolved
+        ? "6/6 kata beres ✿"
+        : doneCount + "/" + TTS_CFG.words.length + " kata beres";
+      ttsHintBtn.disabled = ttsSolved;
+      ttsRewardEl.textContent = TTS_CFG.rewardNote;
+      ttsRewardEl.classList.toggle("is-open", ttsSolved);
+    }
+
+    function focusTtsCell(cKey, preferredWordKey, toggleIfSame) {
+      const wordsHere = ttsCellWords[cKey] || [];
+      if (!wordsHere.length) return;
+      if (preferredWordKey && wordsHere.includes(preferredWordKey)) {
+        ttsActiveWordKey = preferredWordKey;
+      } else if (toggleIfSame && cKey === ttsFocusCellKey && wordsHere.length > 1) {
+        const nextIdx = (wordsHere.indexOf(ttsActiveWordKey) + 1) % wordsHere.length;
+        ttsActiveWordKey = wordsHere[nextIdx];
+      } else if (!wordsHere.includes(ttsActiveWordKey)) {
+        ttsActiveWordKey = wordsHere[0];
+      }
+      ttsFocusCellKey = cKey;
+      syncTtsUI();
+      const inp = ttsInputs[cKey];
+      if (inp) {
+        inp.focus({ preventScroll: true });
+      }
+    }
+
+    function moveInActiveWord(step) {
+      const cells = ttsWordCells[ttsActiveWordKey] || [];
+      const idx = cells.indexOf(ttsFocusCellKey);
+      if (idx === -1) return;
+      const nextIdx = idx + step;
+      if (nextIdx >= 0 && nextIdx < cells.length) {
+        focusTtsCell(cells[nextIdx], ttsActiveWordKey, false);
+      }
+    }
+
+    function initTts() {
+      if (!ttsGridEl || !TTS_CFG) return;
+      buildTtsModel();
+      ttsGridEl.innerHTML = "";
+      ttsCluesEl.innerHTML = "";
+
+      for (let r = 0; r < TTS_CFG.rows; r += 1) {
+        for (let c = 0; c < TTS_CFG.cols; c += 1) {
+          const cKey = r + "," + c;
+          if (!ttsSolution[cKey]) {
+            const voidEl = document.createElement("div");
+            voidEl.className = "tts-void";
+            voidEl.setAttribute("aria-hidden", "true");
+            ttsGridEl.appendChild(voidEl);
+            continue;
+          }
+
+          const cellEl = document.createElement("div");
+          cellEl.className = "tts-cell";
+
+          if (ttsNumbers[cKey]) {
+            const numEl = document.createElement("span");
+            numEl.className = "tts-num";
+            numEl.textContent = String(ttsNumbers[cKey]);
+            cellEl.appendChild(numEl);
+          }
+
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "tts-input";
+          inp.setAttribute("inputmode", "text");
+          inp.setAttribute("autocapitalize", "characters");
+          inp.setAttribute("autocomplete", "off");
+          inp.setAttribute("autocorrect", "off");
+          inp.setAttribute("spellcheck", "false");
+          inp.setAttribute("enterkeyhint", "next");
+          inp.setAttribute("aria-label", "Kotak baris " + (r + 1) + " kolom " + (c + 1));
+
+          inp.addEventListener("pointerdown", (e) => {
+            if (document.activeElement === inp) {
+              e.preventDefault();
+              focusTtsCell(cKey, null, true);
+            }
+          });
+
+          inp.addEventListener("focus", () => {
+            const wordsHere = ttsCellWords[cKey] || [];
+            if (!wordsHere.includes(ttsActiveWordKey) && wordsHere.length) {
+              ttsActiveWordKey = wordsHere[0];
+            }
+            ttsFocusCellKey = cKey;
+            syncTtsUI();
+          });
+
+          inp.addEventListener("input", () => {
+            if (ttsSolved) {
+              inp.value = appState.ttsAnswers[cKey] || "";
+              return;
+            }
+            const cleaned = inp.value.replace(/[^a-zA-Z]/g, "").toUpperCase();
+            if (!cleaned) {
+              delete appState.ttsAnswers[cKey];
+              inp.value = "";
+              saveState();
+              checkTtsSolved(false);
+              syncTtsUI();
+              return;
+            }
+            const letter = cleaned.slice(-1);
+            appState.ttsAnswers[cKey] = letter;
+            appState.ttsHints = appState.ttsHints.filter((k) => k !== cKey);
+            inp.value = letter;
+            saveState();
+            const justSolved = checkTtsSolved(true);
+            syncTtsUI();
+            if (!justSolved) {
+              moveInActiveWord(1);
+            } else {
+              inp.blur();
+            }
+          });
+
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace") {
+              e.preventDefault();
+              if (ttsSolved) return;
+              if (appState.ttsAnswers[cKey]) {
+                delete appState.ttsAnswers[cKey];
+                inp.value = "";
+                appState.ttsHints = appState.ttsHints.filter((k) => k !== cKey);
+                saveState();
+                checkTtsSolved(false);
+                syncTtsUI();
+              } else {
+                const cells = ttsWordCells[ttsActiveWordKey] || [];
+                const idx = cells.indexOf(cKey);
+                if (idx > 0) {
+                  const prevKey = cells[idx - 1];
+                  delete appState.ttsAnswers[prevKey];
+                  appState.ttsHints = appState.ttsHints.filter((k) => k !== prevKey);
+                  saveState();
+                  focusTtsCell(prevKey, ttsActiveWordKey, false);
+                }
+              }
+              return;
+            }
+            const deltas = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+            if (deltas[e.key]) {
+              e.preventDefault();
+              const [dr, dc] = deltas[e.key];
+              const nextKey = (r + dr) + "," + (c + dc);
+              if (ttsSolution[nextKey]) {
+                const prefDir = dc !== 0 ? "across" : "down";
+                const matchWord = (ttsCellWords[nextKey] || []).find((wk) => wk.endsWith("-" + prefDir));
+                focusTtsCell(nextKey, matchWord || null, false);
+              }
+            }
+          });
+
+          cellEl.appendChild(inp);
+          ttsGridEl.appendChild(cellEl);
+          ttsCellEls[cKey] = cellEl;
+          ttsInputs[cKey] = inp;
+        }
+      }
+
+      const groups = [
+        { label: "mendatar", items: TTS_CFG.words.filter((w) => w.dir === "across") },
+        { label: "menurun", items: TTS_CFG.words.filter((w) => w.dir === "down") }
+      ];
+      groups.forEach((grp) => {
+        const box = document.createElement("div");
+        const heading = document.createElement("h3");
+        heading.className = "tts-clue-group-title";
+        heading.textContent = grp.label;
+        box.appendChild(heading);
+
+        const list = document.createElement("div");
+        list.className = "tts-clue-list";
+        grp.items.forEach((w) => {
+          const wKey = wordKeyOf(w);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tts-clue-btn";
+          btn.setAttribute("data-word-key", wKey);
+          btn.innerHTML = `<span class="tts-clue-num">${w.num}.</span><span></span><span class="tts-clue-check" aria-hidden="true"></span>`;
+          btn.children[1].textContent = w.clue;
+          btn.addEventListener("click", () => {
+            const cells = ttsWordCells[wKey] || [];
+            const firstEmpty = cells.find((cKey) => !appState.ttsAnswers[cKey]);
+            focusTtsCell(firstEmpty || cells[0], wKey, false);
+          });
+          list.appendChild(btn);
+        });
+        box.appendChild(list);
+        ttsCluesEl.appendChild(box);
+      });
+
+      ttsHintBtn.addEventListener("click", () => {
+        if (ttsSolved) return;
+        const activeCells = ttsWordCells[ttsActiveWordKey] || [];
+        let targetKey = activeCells.find((cKey) => (appState.ttsAnswers[cKey] || "") !== ttsSolution[cKey]);
+        if (!targetKey) {
+          targetKey = Object.keys(ttsSolution).find((cKey) => (appState.ttsAnswers[cKey] || "") !== ttsSolution[cKey]);
+        }
+        if (!targetKey) return;
+        appState.ttsAnswers[targetKey] = ttsSolution[targetKey];
+        if (!appState.ttsHints.includes(targetKey)) appState.ttsHints.push(targetKey);
+        saveState();
+        const justSolved = checkTtsSolved(true);
+        syncTtsUI();
+        if (!justSolved) {
+          const nextCells = ttsWordCells[ttsActiveWordKey] || [];
+          const nextEmpty = nextCells.find((cKey) => !appState.ttsAnswers[cKey]);
+          if (nextEmpty) focusTtsCell(nextEmpty, ttsActiveWordKey, false);
+        }
+      });
+
+      ttsResetBtn.addEventListener("click", () => {
+        appState.ttsAnswers = {};
+        appState.ttsHints = [];
+        ttsSolved = false;
+        saveState();
+        const firstWord = TTS_CFG.words[0];
+        if (firstWord) {
+          ttsActiveWordKey = wordKeyOf(firstWord);
+          ttsFocusCellKey = ttsWordCells[ttsActiveWordKey][0];
+        }
+        syncTtsUI();
+      });
+
+      checkTtsSolved(false);
+      syncTtsUI();
+    }
+
     /* ==================== INTERACTIVE DUCK STICKER ==================== */
     const duckBtn = document.getElementById("duck-btn");
     const duckMsg = document.getElementById("duck-msg");
@@ -3276,6 +3961,7 @@
         shufflePuzzle();
       }
       renderEnvelopes();
+      initTts();
       updateDuckText();
       updatePlayerUI();
       renderGiftDays();
