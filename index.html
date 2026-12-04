@@ -1731,7 +1731,7 @@
       // Tanggal & jam selesai magang (jam 18:00 WIB) untuk mengubah "bakal nuntasin" -> "udah nuntasin" & fase kartu Duri
       magangDoneAt: "2026-12-03T18:00:00+07:00",
 
-      // Tanggal & jam pindah dari Duri ke Berastagi -> mengubah caption Duri "kota kecil ini" -> "kota kecil itu"
+      // Tanggal & jam pindah dari Duri ke Pekanbaru -> mengubah caption Duri "kota kecil ini" -> "kota kecil itu"
       duriLeftAt: "2026-12-07T00:00:00+07:00",
 
       // Tanggal berangkat pulang dari Duri (YYYY-MM-DD) untuk isi belakang kartu pos Duri (sebelum / hari-H / sesudah)
@@ -1766,7 +1766,7 @@
       waDisplay: "082283432739",
       heroSign: "- abang",
 
-      // 3 surat/kartu pos: Duri langsung terbuka, Berastagi & Pekanbaru (Rumbai) terkunci dengan countdown!
+      // 3 surat/kartu pos: Duri langsung terbuka, Pekanbaru (Rumbai) & Berastagi terkunci dengan countdown!
       // Format waktu WIB: "YYYY-MM-DDTHH:mm:ss+07:00"
       chapters: [
         {
@@ -1793,32 +1793,32 @@
           sign: "bangga sama della"
         },
         {
-          id: "berastagi",
-          where: "berastagi, sumut",
-          title: "akhirnya sampai rumah",
-          caption: "udara dingin, masakan rumah, dan full turu",
-          tilt: "0.9deg",
-          // Ganti tanggal & jam kedatangan di Berastagi di sini (WIB +07:00):
-          unlockAt: "2026-12-07T00:00:00+07:00",
-          lockedHint: "baru boleh dibuka pas della udah sampai di berastagi yaa",
-          image: "./assets/images/berastagi.jpg",
-          imageAlt: "Ilustrasi pagi berkabut di Berastagi dengan secangkir teh hangat",
-          note: "selamat sampai rumah yaa tuan putri..\n\ndi sini gak usah mikirin deadline atau alarm dulu. puas-puasin ketemu keluarga, makan masakan rumah, sama turu sepuasnya.",
-          sign: "have fun di rumah yaww"
-        },
-        {
           id: "pekanbaru",
           where: "pekanbaru · rumbai",
           title: "balik lagi ke meja kuliah",
           caption: "pot kecil ini siap duduk di pojok meja rumbai",
-          tilt: "-0.7deg",
+          tilt: "0.9deg",
           // Ganti tanggal & jam balik ke Pekanbaru/Rumbai di sini (WIB +07:00):
-          unlockAt: "2027-01-10T00:00:00+07:00",
+          unlockAt: "2026-12-07T00:00:00+07:00",
           lockedHint: "baru boleh dibuka pas della udah balik ke pekanbaru yaa",
           image: "./assets/images/pekanbaru.jpg",
           imageAlt: "Ilustrasi meja belajar cerah di kamar kos dengan pot bunga kawat bulu",
           note: "selamat balik ke rutinitas kampus ya.\n\ntaruh pot kecil ini di pojok meja. jangan lupa mam, jangan sering-sering jaga jarak sama nasi. kalau suatu malam tugas lagi numpuk, putar lagi lagu della sebentar, atau langsung chat abang aja.",
           sign: "mangat terus di rumbai"
+        },
+        {
+          id: "berastagi",
+          where: "berastagi, sumut",
+          title: "akhirnya sampai rumah",
+          caption: "udara dingin, masakan rumah, dan full turu",
+          tilt: "-0.7deg",
+          // Ganti tanggal & jam kedatangan di Berastagi di sini (WIB +07:00):
+          unlockAt: "2027-01-10T00:00:00+07:00",
+          lockedHint: "baru boleh dibuka pas della udah sampai di berastagi yaa",
+          image: "./assets/images/berastagi.jpg",
+          imageAlt: "Ilustrasi pagi berkabut di Berastagi dengan secangkir teh hangat",
+          note: "selamat sampai rumah yaa tuan putri..\n\ndi sini gak usah mikirin deadline atau alarm dulu. puas-puasin ketemu keluarga, makan masakan rumah, sama turu sepuasnya.",
+          sign: "have fun di rumah yaww"
         }
       ],
 
