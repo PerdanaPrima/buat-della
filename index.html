@@ -1440,10 +1440,10 @@
       display: none;
       max-width: 322px;
       margin: 2px auto 0;
-      padding: 14px 14px 15px;
+      padding: 13px 14px 14px;
       border-radius: 10px;
-      background: #FFFDF9;
-      border: 1.4px dashed var(--pink-stitch);
+      background: var(--paper-tint);
+      border: 1.2px dashed rgba(223, 82, 125, 0.34);
       color: var(--ink);
       text-align: center;
     }
@@ -1453,16 +1453,8 @@
       animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .tts-gift-bow {
-      width: 28px;
-      height: 20px;
-      margin: 0 auto 6px;
-      color: var(--pink-deep);
-      display: block;
-    }
-
     .tts-reward-note {
-      margin: 0 0 11px;
+      margin: 0 0 10px;
       font-size: 17.5px;
       line-height: 1.28;
       color: var(--ink);
@@ -1472,28 +1464,35 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       padding: 6px 15px;
       border-radius: 99px;
-      border: 1.4px solid var(--ink);
-      background: var(--pink-soft);
+      border: 1px solid rgba(223, 82, 125, 0.44);
+      background: #FFFDF9;
       color: var(--pink-deep);
       font-family: var(--font-hand);
-      font-size: 17.5px;
+      font-size: 17px;
       font-weight: 700;
-      box-shadow: 2px 2px 0 var(--ink);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.14s ease;
+      box-shadow: 0 2px 6px rgba(37, 48, 107, 0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
     }
 
     .tts-gift-btn:hover {
-      background: #FFE0EB;
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--pink-soft);
+      border-color: var(--pink-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(223, 82, 125, 0.16);
     }
 
     .tts-gift-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 var(--ink);
+      transform: scale(0.97);
+    }
+
+    .tts-gift-btn svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+      display: block;
     }
 
     .video-sheet {
@@ -2093,14 +2092,8 @@
       </div>
 
       <div id="tts-reward" class="tts-reward" aria-live="polite">
-        <svg class="tts-gift-bow" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M14 10C10.5 4 4 3.5 4 7.5c0 3.2 5.2 4 10 2.5z"/>
-          <path d="M14 10C17.5 4 24 3.5 24 7.5c0 3.2-5.2 4-10 2.5z"/>
-          <circle cx="14" cy="10" r="2.2" fill="currentColor" stroke="none"/>
-          <path d="M12.5 11.8L9 17.5M15.5 11.8L19 17.5"/>
-        </svg>
         <p id="tts-reward-note" class="tts-reward-note"></p>
-        <button id="tts-open-gift-btn" type="button" class="tts-gift-btn">buka hadiah videonya</button>
+        <button id="tts-open-gift-btn" type="button" class="tts-gift-btn"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.8L10.2 6 2.5 10.2V1.8z"/></svg><span>putar videonya</span></button>
       </div>
     </section>
 
@@ -2153,7 +2146,7 @@
     <div class="paper stitch letter-sheet video-sheet">
       <div class="tape tape-pink" style="top:-9px; left:50%; transform:translateX(-50%) rotate(-2deg);" aria-hidden="true"></div>
       <button id="video-modal-close" type="button" class="letter-close" aria-label="tutup hadiah video"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5"/></svg></button>
-      <p class="letter-kicker">hadiah teka-teki</p>
+      <p class="letter-kicker">bonus</p>
       <h3 id="video-modal-title" class="letter-title" style="margin-bottom:8px;"></h3>
       <div id="video-frame-wrap" class="video-frame-wrap">
         <div id="video-aspect" class="video-aspect"></div>
@@ -2332,11 +2325,11 @@
       tts: {
         rows: 6,
         cols: 9,
-        rewardNote: "beress! ada satu hadiah video buat della di balik pita ini",
+        rewardNote: "beress! ada satu video buat della di sini",
         // Isi link YouTube (watch?v=..., youtu.be/..., atau youtube.com/shorts/...) saat video sudah siap:
-        videoUrl: "",
-        videoTitle: "satu video buat della",
-        videoCaption: "tonton pelan-pelan yaa..",
+        videoUrl: "https://youtu.be/rFwE6UBhirA?si=MAaeaPsLqNSOfVEs",
+        videoTitle: "kejutan buat della",
+        videoCaption: "",
         videoPortrait: false,
         words: [
           {
@@ -3847,7 +3840,7 @@
 
       ttsStatusEl.classList.toggle("is-warn", wrongKeys.length > 0);
       if (ttsSolved) {
-        ttsStatusEl.textContent = TTS_CFG.words.length + "/" + TTS_CFG.words.length + " kata beres ✿";
+        ttsStatusEl.textContent = TTS_CFG.words.length + "/" + TTS_CFG.words.length + " kata beres";
       } else if (wrongKeys.length > 0) {
         ttsStatusEl.textContent = "ada " + wrongKeys.length + " huruf belum pas";
       } else {
