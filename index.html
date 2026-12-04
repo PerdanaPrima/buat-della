@@ -1299,14 +1299,14 @@
 
     .tts-board {
       position: relative;
-      max-width: 322px;
+      max-width: 308px;
       margin: 0 auto 10px;
       padding: 2px;
     }
 
     .tts-grid {
       display: grid;
-      grid-template-columns: repeat(10, minmax(0, 1fr));
+      grid-template-columns: repeat(9, minmax(0, 1fr));
       gap: 0;
     }
 
@@ -2172,10 +2172,10 @@
         }
       ],
 
-      // Konfigurasi game Teka-Teki Silang (TTS) mini 6x10
+      // Konfigurasi game Teka-Teki Silang (TTS) mini 6x9
       tts: {
         rows: 6,
-        cols: 10,
+        cols: 9,
         rewardNote: "beress! 100/10.. ternyata della hafal semua hal random kita yaa",
         words: [
           {
@@ -2190,15 +2190,15 @@
             num: 2,
             dir: "down",
             row: 0,
-            col: 8,
+            col: 7,
             answer: "BARANG",
-            clue: "kata depan dari julukan \"... selundupan\" buat abang"
+            clue: "kata depan dari julukan \"... seludupan\" buat abang"
           },
           {
             num: 3,
             dir: "across",
             row: 1,
-            col: 5,
+            col: 4,
             answer: "ASLAM",
             clue: "si tukang ngambek kalau della lupa makan"
           },
@@ -2215,7 +2215,7 @@
             dir: "across",
             row: 3,
             col: 0,
-            answer: "SELUNDUPAN",
+            answer: "SELUDUPAN",
             clue: "barang ..., nama lain abang bagi della"
           },
           {
@@ -2261,7 +2261,7 @@
         "\"kalau capek dan pusing, turu aja duluu.. karena turu adalah kunci\"",
         "\"della dan mandi adalah fenomena langka yang sudah diprediksi dan perlu didokumentasi\"",
         "\"maaf kadang kalau abang bikin badmood, dan kalau lagi badmood jangan lama-lama yaa\"",
-        "\"selalu ingat yaa, ada barang selundupan yang bakal cariin tuan putri\"",
+        "\"selalu ingat yaa, ada barang seludupan yang bakal cariin tuan putri\"",
         "\"kalau lagi sedih boleh kok nangis sebentar, tapi jangan lama-lama yaa.. mata coklat itu terlalu manis buat dibikin sembab\"",
         "\"tau gaa, ada 1 hal yang belum kesampaian buat abang.. dimasakin sama della tauu, della jago masak soalnya\"",
         "\"outfit-nya kurang cakep adalah hoax, jadi jangan lupa kirim pap yaa.. galeri abang emang butuh asupan\"",
@@ -3606,6 +3606,7 @@
       if (!ttsGridEl || !TTS_CFG) return;
       buildTtsModel();
       ttsGridEl.innerHTML = "";
+      ttsGridEl.style.gridTemplateColumns = "repeat(" + TTS_CFG.cols + ", minmax(0, 1fr))";
 
       for (let r = 0; r < TTS_CFG.rows; r += 1) {
         for (let c = 0; c < TTS_CFG.cols; c += 1) {
