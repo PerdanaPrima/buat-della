@@ -1210,11 +1210,15 @@
       gap: 6px;
       max-width: 326px;
       margin: 12px auto 14px;
-      padding: 7px 8px;
+      padding: 8px 8px;
       border-radius: 10px;
       background: var(--pink-soft);
       text-align: left;
       color: var(--ink);
+    }
+
+    .tts-clue-banner.is-hidden {
+      display: none;
     }
 
     .tts-nav-btn {
@@ -1231,15 +1235,20 @@
       font-size: 13px;
       font-weight: 700;
       line-height: 1;
-      transition: background 0.14s ease, transform 0.12s ease;
+      transition: background 0.14s ease, transform 0.12s ease, opacity 0.14s ease;
     }
 
-    .tts-nav-btn:hover {
+    .tts-nav-btn:hover:not(:disabled) {
       background: #FFFDF9;
     }
 
-    .tts-nav-btn:active {
+    .tts-nav-btn:active:not(:disabled) {
       transform: scale(0.92);
+    }
+
+    .tts-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
     }
 
     .tts-clue-banner-body {
@@ -1248,21 +1257,33 @@
       text-align: center;
     }
 
+    .tts-clue-banner-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
     .tts-clue-banner-tag {
-      display: block;
       font-family: var(--font-ui);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      text-transform: uppercase;
       color: var(--pink-deep);
-      margin-bottom: 1px;
+    }
+
+    .tts-clue-banner-left {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ink-faint);
     }
 
     .tts-clue-banner-text {
       display: block;
       font-size: 16px;
-      line-height: 1.22;
+      line-height: 1.24;
       color: var(--ink);
     }
 
@@ -1421,85 +1442,6 @@
     .tts-reward.is-open {
       display: block;
       animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .tts-clues {
-      max-width: 322px;
-      margin: 0 auto;
-      padding-top: 10px;
-      border-top: 1px dashed var(--rule);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .tts-clue-group-title {
-      font-family: var(--font-ui);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--pink-deep);
-      margin: 0 0 3px;
-    }
-
-    .tts-clue-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .tts-clue-btn {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      width: 100%;
-      padding: 3px 7px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      text-align: left;
-      font-family: var(--font-hand);
-      font-size: 16.5px;
-      line-height: 1.22;
-      color: var(--ink-soft);
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-
-    .tts-clue-btn:hover {
-      background: rgba(37, 48, 107, 0.04);
-      color: var(--ink);
-    }
-
-    .tts-clue-btn.is-active {
-      background: rgba(252, 232, 238, 0.72);
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .tts-clue-btn.is-done {
-      color: var(--sage);
-    }
-
-    .tts-clue-num {
-      font-family: var(--font-ui);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--pink-deep);
-      flex-shrink: 0;
-    }
-
-    .tts-clue-btn.is-done .tts-clue-num {
-      color: var(--sage);
-    }
-
-    .tts-clue-check {
-      margin-left: auto;
-      font-family: var(--font-ui);
-      font-size: 10.5px;
-      color: var(--sage);
-      flex-shrink: 0;
     }
 
     /* ==================== OPEN-WHEN ENVELOPES (SINGLE PAPER SHEET, HAND-DRAWN DOODLE) ==================== */
@@ -1985,12 +1927,15 @@
     <section class="paper tts-card reveal" aria-labelledby="tts-heading">
       <div class="tape" style="top:-9px; left:26px; transform:rotate(-3deg);" aria-hidden="true"></div>
       <h2 id="tts-heading" class="sec-title">teka-teki kecil kita</h2>
-      <p class="sec-sub">ketuk kotak atau petunjuknya buat isi yaa</p>
+      <p class="sec-sub">ketuk kotak atau ‹ › buat lihat petunjuknya</p>
 
       <div id="tts-clue-banner" class="tts-clue-banner" aria-live="polite">
         <button id="tts-prev-btn" type="button" class="tts-nav-btn" aria-label="Petunjuk sebelumnya">‹</button>
         <div class="tts-clue-banner-body">
-          <span id="tts-banner-tag" class="tts-clue-banner-tag"></span>
+          <div class="tts-clue-banner-top">
+            <span id="tts-banner-tag" class="tts-clue-banner-tag"></span>
+            <span id="tts-banner-left" class="tts-clue-banner-left"></span>
+          </div>
           <span id="tts-banner-text" class="tts-clue-banner-text"></span>
         </div>
         <button id="tts-next-btn" type="button" class="tts-nav-btn" aria-label="Petunjuk berikutnya">›</button>
@@ -2010,8 +1955,6 @@
       </div>
 
       <div id="tts-reward" class="tts-reward" aria-live="polite"></div>
-
-      <div id="tts-clues" class="tts-clues"></div>
     </section>
 
     <div class="thread" aria-hidden="true"></div>
@@ -3459,8 +3402,9 @@
 
     /* ==================== MINI CROSSWORD (TTS) ==================== */
     const ttsGridEl = document.getElementById("tts-grid");
-    const ttsCluesEl = document.getElementById("tts-clues");
+    const ttsBannerEl = document.getElementById("tts-clue-banner");
     const ttsBannerTagEl = document.getElementById("tts-banner-tag");
+    const ttsBannerLeftEl = document.getElementById("tts-banner-left");
     const ttsBannerTextEl = document.getElementById("tts-banner-text");
     const ttsPrevBtn = document.getElementById("tts-prev-btn");
     const ttsNextBtn = document.getElementById("tts-next-btn");
@@ -3548,42 +3492,60 @@
       return justSolved;
     }
 
+    function getUnsolvedWords() {
+      if (!TTS_CFG || !Array.isArray(TTS_CFG.words)) return [];
+      return TTS_CFG.words.filter((w) => !isWordComplete(w));
+    }
+
+    function ensureActiveUnsolvedWord() {
+      const unsolved = getUnsolvedWords();
+      if (!unsolved.length) return null;
+      const current = unsolved.find((w) => wordKeyOf(w) === ttsActiveWordKey);
+      if (current) return current;
+      const nextWord = unsolved[0];
+      ttsActiveWordKey = wordKeyOf(nextWord);
+      const cells = ttsWordCells[ttsActiveWordKey] || [];
+      ttsFocusCellKey = cells.find((cKey) => !appState.ttsAnswers[cKey]) || cells[0] || ttsFocusCellKey;
+      return nextWord;
+    }
+
     function syncTtsUI() {
       if (!TTS_CFG) return;
-      const activeWord = TTS_CFG.words.find((w) => wordKeyOf(w) === ttsActiveWordKey) || TTS_CFG.words[0];
-      if (activeWord) {
-        ttsBannerTagEl.textContent = activeWord.num + " " + (activeWord.dir === "across" ? "mendatar" : "menurun");
-        ttsBannerTextEl.textContent = activeWord.clue;
+      const unsolved = getUnsolvedWords();
+      const doneCount = TTS_CFG.words.length - unsolved.length;
+
+      if (ttsBannerEl) {
+        ttsBannerEl.classList.toggle("is-hidden", ttsSolved);
+      }
+      if (!ttsSolved) {
+        const activeWord = ensureActiveUnsolvedWord() || TTS_CFG.words[0];
+        if (activeWord) {
+          const dirLabel = activeWord.dir === "across" ? "MENDATAR →" : "MENURUN ↓";
+          ttsBannerTagEl.textContent = "NO. " + activeWord.num + " · " + dirLabel;
+          if (ttsBannerLeftEl) {
+            ttsBannerLeftEl.textContent = "· sisa " + unsolved.length;
+          }
+          ttsBannerTextEl.textContent = activeWord.clue;
+        }
+        const navDisabled = unsolved.length <= 1;
+        if (ttsPrevBtn) ttsPrevBtn.disabled = navDisabled;
+        if (ttsNextBtn) ttsNextBtn.disabled = navDisabled;
       }
 
-      const activeCells = new Set(ttsWordCells[ttsActiveWordKey] || []);
+      const activeCells = ttsSolved ? new Set() : new Set(ttsWordCells[ttsActiveWordKey] || []);
       Object.keys(ttsCellEls).forEach((cKey) => {
         const cellEl = ttsCellEls[cKey];
         const inp = ttsInputs[cKey];
         const val = appState.ttsAnswers[cKey] || "";
         if (inp.value !== val) inp.value = val;
         cellEl.classList.toggle("is-word", activeCells.has(cKey));
-        cellEl.classList.toggle("is-focus", cKey === ttsFocusCellKey);
+        cellEl.classList.toggle("is-focus", !ttsSolved && cKey === ttsFocusCellKey);
         cellEl.classList.toggle("is-hint", appState.ttsHints.includes(cKey));
         cellEl.classList.toggle("is-solved", ttsSolved);
       });
 
-      let doneCount = 0;
-      TTS_CFG.words.forEach((w) => {
-        const wKey = wordKeyOf(w);
-        const done = isWordComplete(w);
-        if (done) doneCount += 1;
-        const btn = ttsCluesEl.querySelector('[data-word-key="' + wKey + '"]');
-        if (btn) {
-          btn.classList.toggle("is-active", wKey === ttsActiveWordKey);
-          btn.classList.toggle("is-done", done);
-          const chk = btn.querySelector(".tts-clue-check");
-          if (chk) chk.textContent = done ? "✓" : "";
-        }
-      });
-
       ttsStatusEl.textContent = ttsSolved
-        ? "6/6 kata beres ✿"
+        ? TTS_CFG.words.length + "/" + TTS_CFG.words.length + " kata beres ✿"
         : doneCount + "/" + TTS_CFG.words.length + " kata";
       ttsHintBtn.disabled = ttsSolved;
       ttsRewardEl.textContent = TTS_CFG.rewardNote;
@@ -3593,13 +3555,19 @@
     function focusTtsCell(cKey, preferredWordKey, toggleIfSame) {
       const wordsHere = ttsCellWords[cKey] || [];
       if (!wordsHere.length) return;
+      const unsolvedHere = wordsHere.filter((wk) => {
+        const w = TTS_CFG.words.find((item) => wordKeyOf(item) === wk);
+        return w && !isWordComplete(w);
+      });
+      const pool = unsolvedHere.length ? unsolvedHere : wordsHere;
+
       if (preferredWordKey && wordsHere.includes(preferredWordKey)) {
         ttsActiveWordKey = preferredWordKey;
-      } else if (toggleIfSame && cKey === ttsFocusCellKey && wordsHere.length > 1) {
-        const nextIdx = (wordsHere.indexOf(ttsActiveWordKey) + 1) % wordsHere.length;
-        ttsActiveWordKey = wordsHere[nextIdx];
-      } else if (!wordsHere.includes(ttsActiveWordKey)) {
-        ttsActiveWordKey = wordsHere[0];
+      } else if (toggleIfSame && cKey === ttsFocusCellKey && pool.length > 1) {
+        const nextIdx = (pool.indexOf(ttsActiveWordKey) + 1) % pool.length;
+        ttsActiveWordKey = pool[nextIdx];
+      } else if (!pool.includes(ttsActiveWordKey)) {
+        ttsActiveWordKey = pool[0];
       }
       ttsFocusCellKey = cKey;
       syncTtsUI();
@@ -3623,7 +3591,6 @@
       if (!ttsGridEl || !TTS_CFG) return;
       buildTtsModel();
       ttsGridEl.innerHTML = "";
-      ttsCluesEl.innerHTML = "";
 
       for (let r = 0; r < TTS_CFG.rows; r += 1) {
         for (let c = 0; c < TTS_CFG.cols; c += 1) {
@@ -3666,8 +3633,13 @@
 
           inp.addEventListener("focus", () => {
             const wordsHere = ttsCellWords[cKey] || [];
-            if (!wordsHere.includes(ttsActiveWordKey) && wordsHere.length) {
-              ttsActiveWordKey = wordsHere[0];
+            const unsolvedHere = wordsHere.filter((wk) => {
+              const w = TTS_CFG.words.find((item) => wordKeyOf(item) === wk);
+              return w && !isWordComplete(w);
+            });
+            const pool = unsolvedHere.length ? unsolvedHere : wordsHere;
+            if (!pool.includes(ttsActiveWordKey) && pool.length) {
+              ttsActiveWordKey = pool[0];
             }
             ttsFocusCellKey = cKey;
             syncTtsUI();
@@ -3693,11 +3665,21 @@
             inp.value = letter;
             saveState();
             const justSolved = checkTtsSolved(true);
+            const activeWordObj = TTS_CFG.words.find((w) => wordKeyOf(w) === ttsActiveWordKey);
+            const activeJustDone = activeWordObj && isWordComplete(activeWordObj);
             syncTtsUI();
-            if (!justSolved) {
-              moveInActiveWord(1);
-            } else {
+            if (justSolved) {
               inp.blur();
+            } else if (activeJustDone) {
+              const nextWord = ensureActiveUnsolvedWord();
+              if (nextWord) {
+                const nextKey = wordKeyOf(nextWord);
+                const nextCells = ttsWordCells[nextKey] || [];
+                const nextEmpty = nextCells.find((ck) => !appState.ttsAnswers[ck]);
+                focusTtsCell(nextEmpty || nextCells[0], nextKey, false);
+              }
+            } else {
+              moveInActiveWord(1);
             }
           });
 
@@ -3745,43 +3727,12 @@
         }
       }
 
-      const groups = [
-        { label: "mendatar", items: TTS_CFG.words.filter((w) => w.dir === "across") },
-        { label: "menurun", items: TTS_CFG.words.filter((w) => w.dir === "down") }
-      ];
-      groups.forEach((grp) => {
-        const box = document.createElement("div");
-        const heading = document.createElement("h3");
-        heading.className = "tts-clue-group-title";
-        heading.textContent = grp.label;
-        box.appendChild(heading);
-
-        const list = document.createElement("div");
-        list.className = "tts-clue-list";
-        grp.items.forEach((w) => {
-          const wKey = wordKeyOf(w);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tts-clue-btn";
-          btn.setAttribute("data-word-key", wKey);
-          btn.innerHTML = `<span class="tts-clue-num">${w.num}.</span><span></span><span class="tts-clue-check" aria-hidden="true"></span>`;
-          btn.children[1].textContent = w.clue;
-          btn.addEventListener("click", () => {
-            const cells = ttsWordCells[wKey] || [];
-            const firstEmpty = cells.find((cKey) => !appState.ttsAnswers[cKey]);
-            focusTtsCell(firstEmpty || cells[0], wKey, false);
-          });
-          list.appendChild(btn);
-        });
-        box.appendChild(list);
-        ttsCluesEl.appendChild(box);
-      });
-
       const stepClue = (delta) => {
-        const len = TTS_CFG.words.length;
+        const unsolved = getUnsolvedWords();
+        const len = unsolved.length;
         if (!len) return;
-        const curIdx = Math.max(0, TTS_CFG.words.findIndex((w) => wordKeyOf(w) === ttsActiveWordKey));
-        const nextWord = TTS_CFG.words[(curIdx + delta + len) % len];
+        const curIdx = Math.max(0, unsolved.findIndex((w) => wordKeyOf(w) === ttsActiveWordKey));
+        const nextWord = unsolved[(curIdx + delta + len) % len];
         const wKey = wordKeyOf(nextWord);
         const cells = ttsWordCells[wKey] || [];
         const firstEmpty = cells.find((cKey) => !appState.ttsAnswers[cKey]);
@@ -3803,11 +3754,23 @@
         if (!appState.ttsHints.includes(targetKey)) appState.ttsHints.push(targetKey);
         saveState();
         const justSolved = checkTtsSolved(true);
+        const activeWordObj = TTS_CFG.words.find((w) => wordKeyOf(w) === ttsActiveWordKey);
+        const activeJustDone = activeWordObj && isWordComplete(activeWordObj);
         syncTtsUI();
         if (!justSolved) {
-          const nextCells = ttsWordCells[ttsActiveWordKey] || [];
-          const nextEmpty = nextCells.find((cKey) => !appState.ttsAnswers[cKey]);
-          if (nextEmpty) focusTtsCell(nextEmpty, ttsActiveWordKey, false);
+          if (activeJustDone) {
+            const nextWord = ensureActiveUnsolvedWord();
+            if (nextWord) {
+              const nextKey = wordKeyOf(nextWord);
+              const nextCells = ttsWordCells[nextKey] || [];
+              const nextEmpty = nextCells.find((ck) => !appState.ttsAnswers[ck]);
+              focusTtsCell(nextEmpty || nextCells[0], nextKey, false);
+            }
+          } else {
+            const nextCells = ttsWordCells[ttsActiveWordKey] || [];
+            const nextEmpty = nextCells.find((cKey) => !appState.ttsAnswers[cKey]);
+            if (nextEmpty) focusTtsCell(nextEmpty, ttsActiveWordKey, false);
+          }
         }
       });
 
