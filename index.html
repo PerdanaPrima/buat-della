@@ -2189,8 +2189,8 @@
       defaultTrackId: "della",
       quietTrackId: "normal",
 
-      // Isi "./assets/audio/quack.mp3" kalau mau pakai file suara quack sendiri, atau biarkan "" untuk suara quack bawaan
-      duckQuackSrc: "./assets/audio/quack.mp3",
+      // Isi "./assets/audio/quack.mp3?v=2" kalau mau pakai file suara quack sendiri, atau biarkan "" untuk suara quack bawaan
+      duckQuackSrc: "./assets/audio/quack.mp3?v=2",
 
       // Tanggal bunga ini dikasih ke Della (format WIB +07:00) -> hari ini = hari ke-0
       giftGivenAt: "2026-11-28T00:00:00+07:00",
@@ -4192,30 +4192,26 @@
       }
     }
 
+    let duckAudioBuffer = null;
+    let duckArrayBufPromise = null;
     const quackPool = [];
     let quackPoolIdx = 0;
-    if (SITE_CONFIG.duckQuackSrc && SITE_CONFIG.duckQuackSrc.trim()) {
-      const qSrc = SITE_CONFIG.duckQuackSrc.trim();
+    const duckQuackSrc = (SITE_CONFIG.duckQuackSrc && SITE_CONFIG.duckQuackSrc.trim()) || "";
+    if (duckQuackSrc) {
       for (let i = 0; i < 3; i += 1) {
-        const a = new Audio(qSrc);
+        const a = new Audio(duckQuackSrc);
         a.preload = "auto";
-        a.volume = 0.72;
+        a.volume = 0.88;
         quackPool.push(a);
+      }
+      if (window.fetch) {
+        duckArrayBufPromise = fetch(duckQuackSrc)
+          .then((r) => (r.ok ? r.arrayBuffer() : null))
+          .catch(() => null);
       }
     }
 
-    function playDuckQuack() {
-      if (quackPool.length) {
-        try {
-          const q = quackPool[quackPoolIdx % quackPool.length];
-          quackPoolIdx += 1;
-          q.currentTime = 0;
-          q.play().catch(() => {});
-          return;
-        } catch (err) {
-          // Fall through to built-in quack synth
-        }
-      }
+    function playDuckSynth() {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
       if (!audioCtx) audioCtx = new AudioContextClass();
@@ -4248,6 +4244,49 @@
       gain.connect(audioCtx.destination);
       osc.start(now);
       osc.stop(now + 0.23);
+    }
+
+    function playDuckQuack() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (duckQuackSrc && AudioContextClass) {
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        if (duckAudioBuffer) {
+          const src = audioCtx.createBufferSource();
+          const gain = audioCtx.createGain();
+          gain.gain.value = 0.92;
+          src.buffer = duckAudioBuffer;
+          src.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(0);
+          return;
+        }
+        if (duckArrayBufPromise) {
+          duckArrayBufPromise.then((ab) => {
+            if (!ab || duckAudioBuffer || !audioCtx) return;
+            audioCtx.decodeAudioData(ab.slice(0)).then((decoded) => {
+              duckAudioBuffer = decoded;
+            }).catch(() => {});
+          });
+        }
+      }
+      if (quackPool.length) {
+        try {
+          const q = quackPool[quackPoolIdx % quackPool.length];
+          quackPoolIdx += 1;
+          q.currentTime = 0;
+          const p = q.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => playDuckSynth());
+          }
+          return;
+        } catch (err) {
+          // Fall through to built-in quack synth
+        }
+      }
+      playDuckSynth();
     }
 
     duckBtn.addEventListener("click", () => {
