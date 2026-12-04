@@ -3633,7 +3633,8 @@
 
         const iframe = document.createElement("iframe");
         iframe.src = yt.embedUrl;
-        iframe.title = TTS_CFG.videoTitle || "Hadiah video buat della";
+        iframe.title = TTS_CFG.videoTitle || "kejutan buat della";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         iframe.allowFullscreen = true;
         videoAspectEl.appendChild(iframe);
