@@ -1199,58 +1199,84 @@
 
     /* ==================== HANDMADE MINI CROSSWORD (TTS) ==================== */
     .tts-card {
-      padding: 20px 15px 20px;
+      padding: 20px 14px 18px;
       text-align: center;
-      --card-tilt: 0.45deg;
+      --card-tilt: 0deg;
     }
 
     .tts-clue-banner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       max-width: 326px;
-      margin: 12px auto 10px;
-      padding: 7px 11px;
-      border-radius: 8px;
-      background: #FFFDF9;
-      border: 1px dashed rgba(37, 48, 107, 0.24);
+      margin: 12px auto 14px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: var(--pink-soft);
       text-align: left;
-      font-size: 16.5px;
-      line-height: 1.25;
       color: var(--ink);
     }
 
-    .tts-clue-banner-tag {
-      font-family: var(--font-ui);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+    .tts-nav-btn {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.78);
       color: var(--pink-deep);
-      white-space: nowrap;
-      flex-shrink: 0;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+
+    .tts-nav-btn:hover {
+      background: #FFFDF9;
+    }
+
+    .tts-nav-btn:active {
+      transform: scale(0.92);
+    }
+
+    .tts-clue-banner-body {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .tts-clue-banner-tag {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      margin-bottom: 1px;
     }
 
     .tts-clue-banner-text {
-      flex: 1;
-      min-width: 0;
+      display: block;
+      font-size: 16.5px;
+      line-height: 1.22;
+      color: var(--ink);
     }
 
     .tts-board {
       position: relative;
-      max-width: 326px;
+      max-width: 322px;
       margin: 0 auto 10px;
-      padding: 7px;
-      border-radius: 8px;
-      background: rgba(37, 48, 107, 0.045);
-      border: 1.5px solid var(--rule);
-      box-shadow: var(--lift-sm);
+      padding: 2px;
     }
 
     .tts-grid {
       display: grid;
       grid-template-columns: repeat(10, minmax(0, 1fr));
-      gap: 3px;
+      gap: 0;
     }
 
     .tts-void {
@@ -1261,33 +1287,30 @@
     .tts-cell {
       position: relative;
       aspect-ratio: 1 / 1;
-      border-radius: 4px;
       background: #FFFDF9;
-      border: 1.3px solid rgba(37, 48, 107, 0.26);
-      transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: inset 0 0 0 0.75px rgba(37, 48, 107, 0.42), 0 0 0 0.75px rgba(37, 48, 107, 0.42);
+      transition: background 0.14s ease, box-shadow 0.14s ease;
     }
 
     .tts-cell.is-word {
-      background: var(--pink-soft);
-      border-color: rgba(223, 82, 125, 0.48);
+      background: #FDF2F5;
     }
 
     .tts-cell.is-focus {
-      background: #FFE1EC;
-      border-color: var(--pink-deep);
-      box-shadow: inset 0 0 0 1px var(--pink-deep);
-      z-index: 2;
+      background: #FFE0EB;
+      box-shadow: inset 0 0 0 1.8px var(--pink-deep), 0 0 0 0.75px var(--pink-deep);
+      z-index: 3;
     }
 
     .tts-cell.is-solved {
       background: var(--sage-soft);
-      border-color: rgba(74, 124, 89, 0.45);
+      box-shadow: inset 0 0 0 0.75px rgba(61, 148, 104, 0.5), 0 0 0 0.75px rgba(61, 148, 104, 0.5);
     }
 
     .tts-num {
       position: absolute;
-      top: 1px;
-      left: 2.5px;
+      top: 2px;
+      left: 3px;
       font-family: var(--font-ui);
       font-size: 7.5px;
       font-weight: 700;
@@ -1302,18 +1325,17 @@
       height: 100%;
       border: none;
       background: transparent;
-      padding: 4px 0 0;
+      padding: 6px 0 0;
       margin: 0;
       text-align: center;
-      font-family: var(--font-display);
-      font-size: 16px;
+      font-family: var(--font-hand);
+      font-size: 19px;
       font-weight: 700;
       line-height: 1;
       text-transform: uppercase;
       color: var(--ink);
       caret-color: transparent;
       outline: none;
-      border-radius: 3px;
       cursor: pointer;
     }
 
@@ -1329,33 +1351,71 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      max-width: 326px;
+      max-width: 322px;
       margin: 0 auto 12px;
       gap: 8px;
     }
 
     .tts-status {
       font-family: var(--font-ui);
-      font-size: 12px;
-      color: var(--ink-soft);
+      font-size: 11.5px;
+      color: var(--ink-faint);
     }
 
     .tts-btns {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tts-pill-btn {
+      padding: 3px 11px;
+      border-radius: 99px;
+      border: 1px solid rgba(37, 48, 107, 0.2);
+      background: var(--paper-tint);
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 700;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tts-pill-btn:hover:not(:disabled) {
+      background: var(--pink-soft);
+      border-color: rgba(223, 82, 125, 0.45);
+      color: var(--pink-deep);
+    }
+
+    .tts-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .tts-text-btn {
+      background: none;
+      border: none;
+      padding: 2px 3px;
+      font-size: 15.5px;
+      color: var(--ink-faint);
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-underline-offset: 4px;
+    }
+
+    .tts-text-btn:hover {
+      color: var(--pink-deep);
     }
 
     .tts-reward {
       display: none;
-      max-width: 326px;
+      max-width: 322px;
       margin: 0 auto 12px;
-      padding: 10px 14px;
-      border-radius: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
       background: var(--sage-soft);
-      border: 1.3px dashed rgba(74, 124, 89, 0.45);
+      border: 1px dashed rgba(61, 148, 104, 0.45);
       color: var(--sage);
-      font-size: 18px;
-      line-height: 1.3;
+      font-size: 17.5px;
+      line-height: 1.28;
     }
 
     .tts-reward.is-open {
@@ -1364,25 +1424,30 @@
     }
 
     .tts-clues {
-      max-width: 326px;
+      max-width: 322px;
       margin: 0 auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 8px;
       text-align: left;
     }
 
     .tts-clue-group-title {
-      font-family: var(--font-display);
-      font-size: 13px;
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--pink-deep);
-      margin: 0 0 4px;
+      margin: 0 0 3px;
     }
 
     .tts-clue-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 1px;
     }
 
     .tts-clue-btn {
@@ -1390,16 +1455,16 @@
       align-items: baseline;
       gap: 6px;
       width: 100%;
-      padding: 5px 8px;
+      padding: 3px 7px;
       border-radius: 6px;
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
       text-align: left;
       font-family: var(--font-hand);
-      font-size: 17px;
-      line-height: 1.25;
+      font-size: 16.5px;
+      line-height: 1.22;
       color: var(--ink-soft);
-      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      transition: background 0.14s ease, color 0.14s ease;
     }
 
     .tts-clue-btn:hover {
@@ -1408,9 +1473,9 @@
     }
 
     .tts-clue-btn.is-active {
-      background: var(--pink-soft);
-      border-color: rgba(223, 82, 125, 0.35);
+      background: rgba(252, 232, 238, 0.72);
       color: var(--ink);
+      font-weight: 700;
     }
 
     .tts-clue-btn.is-done {
@@ -1419,7 +1484,7 @@
 
     .tts-clue-num {
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--pink-deep);
       flex-shrink: 0;
@@ -1432,7 +1497,7 @@
     .tts-clue-check {
       margin-left: auto;
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--sage);
       flex-shrink: 0;
     }
@@ -1923,8 +1988,12 @@
       <p class="sec-sub">ketuk kotak atau petunjuknya buat isi yaa</p>
 
       <div id="tts-clue-banner" class="tts-clue-banner" aria-live="polite">
-        <span id="tts-banner-tag" class="tts-clue-banner-tag"></span>
-        <span id="tts-banner-text" class="tts-clue-banner-text"></span>
+        <button id="tts-prev-btn" type="button" class="tts-nav-btn" aria-label="Petunjuk sebelumnya">‹</button>
+        <div class="tts-clue-banner-body">
+          <span id="tts-banner-tag" class="tts-clue-banner-tag"></span>
+          <span id="tts-banner-text" class="tts-clue-banner-text"></span>
+        </div>
+        <button id="tts-next-btn" type="button" class="tts-nav-btn" aria-label="Petunjuk berikutnya">›</button>
       </div>
 
       <div class="tts-board">
@@ -1933,10 +2002,10 @@
       </div>
 
       <div class="tts-bar">
-        <span id="tts-status" class="tts-status">0/6 kata beres</span>
+        <span id="tts-status" class="tts-status">0/6 kata</span>
         <div class="tts-btns">
-          <button id="tts-hint-btn" type="button" class="btn-craft">bantu 1</button>
-          <button id="tts-reset-btn" type="button" class="btn-craft">ulang</button>
+          <button id="tts-hint-btn" type="button" class="tts-pill-btn">bantu 1 huruf</button>
+          <button id="tts-reset-btn" type="button" class="tts-text-btn">ulang</button>
         </div>
       </div>
 
@@ -3393,6 +3462,8 @@
     const ttsCluesEl = document.getElementById("tts-clues");
     const ttsBannerTagEl = document.getElementById("tts-banner-tag");
     const ttsBannerTextEl = document.getElementById("tts-banner-text");
+    const ttsPrevBtn = document.getElementById("tts-prev-btn");
+    const ttsNextBtn = document.getElementById("tts-next-btn");
     const ttsStatusEl = document.getElementById("tts-status");
     const ttsHintBtn = document.getElementById("tts-hint-btn");
     const ttsResetBtn = document.getElementById("tts-reset-btn");
@@ -3513,7 +3584,7 @@
 
       ttsStatusEl.textContent = ttsSolved
         ? "6/6 kata beres ✿"
-        : doneCount + "/" + TTS_CFG.words.length + " kata beres";
+        : doneCount + "/" + TTS_CFG.words.length + " kata";
       ttsHintBtn.disabled = ttsSolved;
       ttsRewardEl.textContent = TTS_CFG.rewardNote;
       ttsRewardEl.classList.toggle("is-open", ttsSolved);
@@ -3705,6 +3776,20 @@
         box.appendChild(list);
         ttsCluesEl.appendChild(box);
       });
+
+      const stepClue = (delta) => {
+        const len = TTS_CFG.words.length;
+        if (!len) return;
+        const curIdx = Math.max(0, TTS_CFG.words.findIndex((w) => wordKeyOf(w) === ttsActiveWordKey));
+        const nextWord = TTS_CFG.words[(curIdx + delta + len) % len];
+        const wKey = wordKeyOf(nextWord);
+        const cells = ttsWordCells[wKey] || [];
+        const firstEmpty = cells.find((cKey) => !appState.ttsAnswers[cKey]);
+        focusTtsCell(firstEmpty || cells[0], wKey, false);
+      };
+
+      if (ttsPrevBtn) ttsPrevBtn.addEventListener("click", () => stepClue(-1));
+      if (ttsNextBtn) ttsNextBtn.addEventListener("click", () => stepClue(1));
 
       ttsHintBtn.addEventListener("click", () => {
         if (ttsSolved) return;
