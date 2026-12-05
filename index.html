@@ -2240,7 +2240,7 @@
       duckQuackSrc: "./assets/audio/quack.mp3?v=2",
 
       // Tanggal bunga ini dikasih ke Della (format WIB +07:00) -> hari ini = hari ke-0
-      giftGivenAt: "2026-11-28T00:00:00+07:00",
+      giftGivenAt: "2026-12-05T00:00:00+07:00",
 
       // Tanggal & jam selesai magang (jam 18:00 WIB) untuk mengubah "bakal nuntasin" -> "udah nuntasin" & fase kartu Duri
       magangDoneAt: "2026-12-03T18:00:00+07:00",
@@ -4419,8 +4419,8 @@
       const diffMs = Date.now() - start.getTime();
       const days = Math.max(0, Math.floor(diffMs / 86400000));
       el.textContent = days === 0
-        ? "hari pertama bunga ini dikasih ✿"
-        : "udah " + days + " hari sejak bunga ini dikasih ✿";
+        ? "hari pertama bunga ini dikasih"
+        : "udah " + days + " hari sejak bunga ini dikasih";
     }
 
     function renderHeroLetter() {
