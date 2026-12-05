@@ -1496,15 +1496,15 @@
     }
 
     .video-sheet {
-      max-width: 416px;
-      padding: 26px 18px 20px;
+      max-width: 600px;
+      padding: 24px 20px 18px;
     }
 
     .video-frame-wrap {
       position: relative;
       width: 100%;
       margin: 8px 0 10px;
-      padding: 7px;
+      padding: 6px;
       background: #FFFDF9;
       border: 1.5px solid var(--rule);
       border-radius: 10px;
@@ -1512,9 +1512,24 @@
     }
 
     .video-frame-wrap.is-portrait {
-      max-width: 248px;
+      max-width: 280px;
       margin-left: auto;
       margin-right: auto;
+    }
+
+    @media (max-width: 520px) {
+      #video-modal {
+        padding: 10px;
+      }
+
+      .video-sheet {
+        padding: 20px 12px 14px;
+      }
+
+      .video-frame-wrap {
+        padding: 5px;
+        margin: 6px 0 8px;
+      }
     }
 
     .video-aspect {
