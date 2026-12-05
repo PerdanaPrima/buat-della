@@ -1171,6 +1171,38 @@
       margin: 0;
     }
 
+    .polaroid-img.is-placeholder {
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.94), var(--pink-soft));
+      border: 1.5px dashed rgba(223, 82, 125, 0.38);
+    }
+
+    .polaroid-placeholder-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--pink-deep);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .polaroid-placeholder-inner svg {
+      width: 44px;
+      height: 44px;
+      opacity: 0.78;
+    }
+
+    .polaroid-placeholder-dots {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      letter-spacing: 0.35em;
+      color: var(--pink-deep);
+      opacity: 0.72;
+    }
+
     /* ==================== HANDMADE MINI CROSSWORD (TTS) ==================== */
     .tts-card {
       padding: 20px 14px 18px;
@@ -1970,7 +2002,7 @@
       <button id="open-disc-btn" type="button" class="open-disc" aria-label="buka halaman dan putar lagu">
         <span class="open-disc-dot"></span>
       </button>
-      <h1 id="opening-title" class="open-title">buat della</h1>
+      <h1 id="opening-title" class="open-title">buat tuan putri della</h1>
       <button id="open-play-btn" type="button" class="open-tap">ketuk piringan buat buka</button>
     </div>
   </div>
@@ -2373,6 +2405,10 @@
         {
           image: "./assets/images/momen-jalan-lapangan.jpg",
           note: "joging pas jumat bergerak mobilkom"
+        },
+        {
+          image: "",
+          note: "foto lain otw nyusul"
         }
       ],
 
@@ -3311,9 +3347,18 @@
         }
 
         card.setAttribute("aria-label", "Foto " + (idx + 1) + " dari " + total + ": " + item.note + ". Ketuk buat geser.");
+        const mediaHtml = item.image
+          ? `<img src="${item.image}" alt="${item.note}" loading="lazy" />`
+          : `<div class="polaroid-placeholder-inner" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7.5 6.5H4a2 2 0 0 0-2 2v9.5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.5a2 2 0 0 0-2-2h-3.5L14.5 4z"/>
+                <circle cx="12" cy="13" r="3.5"/>
+              </svg>
+              <span class="polaroid-placeholder-dots">•••</span>
+            </div>`;
         card.innerHTML = `
-          <div class="polaroid-img">
-            <img src="${item.image}" alt="${item.note}" loading="lazy" />
+          <div class="polaroid-img${item.image ? "" : " is-placeholder"}">
+            ${mediaHtml}
           </div>
           <p class="polaroid-note"></p>
         `;
