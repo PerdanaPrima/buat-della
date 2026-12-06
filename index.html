@@ -892,6 +892,16 @@
       color: var(--ink);
     }
 
+    .countdown-box.is-pending {
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--pink-soft);
+      border: 1px dashed rgba(223, 82, 125, 0.4);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--pink-deep);
+    }
+
     .cd-unit {
       display: inline-flex;
       align-items: baseline;
@@ -2280,8 +2290,8 @@
       waDisplay: "082283432739",
       heroSign: "- abang",
 
-      // 3 surat/kartu pos: Duri langsung terbuka, Pekanbaru (Rumbai) & Berastagi terkunci dengan countdown!
-      // Format waktu WIB: "YYYY-MM-DDTHH:mm:ss+07:00"
+      // 4 surat/kartu pos: Duri & Minas terbuka, Pekanbaru (Rumbai) nunggu kabar, Berastagi terkunci countdown!
+      // Format waktu WIB: "YYYY-MM-DDTHH:mm:ss+07:00" | null = langsung terbuka | "pending" = nunggu jadwal
       chapters: [
         {
           id: "duri",
@@ -2307,17 +2317,30 @@
           sign: "bangga sama della"
         },
         {
+          id: "minas",
+          where: "minas, riau",
+          title: "tarik napas dulu",
+          caption: "rehat sejenak habis dari duri sebelum lanjut lagi",
+          tilt: "0.7deg",
+          unlockAt: null, // null = langsung bisa dibuka sekarang
+          lockedHint: "",
+          image: "./assets/images/minas.jpg",
+          imageAlt: "Ilustrasi sudut kamar santai di Minas dengan laptop tertutup dan cangkir hangat",
+          note: "istirahat dulu yaa dari hiruk pikuk magang sama kampus yang kemarin padat banget.\n\ndi sini boleh kok melupakan laptop sebentar, rebahan dulu sepuasnya.. tapi ingat sebentar aja yaa, soalnya laporan KP-nya udah menunggu buat disentuh ituu hehe.",
+          sign: "rehat dulu yaa"
+        },
+        {
           id: "pekanbaru",
           where: "pekanbaru · rumbai",
           title: "balik lagi ke meja kuliah",
           caption: "pot kecil ini siap duduk di pojok meja rumbai",
           tilt: "0.9deg",
-          // Ganti tanggal & jam balik ke Pekanbaru/Rumbai di sini (WIB +07:00):
-          unlockAt: "2026-12-07T00:00:00+07:00",
-          lockedHint: "baru boleh dibuka pas della udah balik ke pekanbaru yaa",
+          // Set ke "pending" selama jadwal ke Rumbai belum pasti; ganti ke format WIB saat tanggalnya sudah fix:
+          unlockAt: "pending",
+          lockedHint: "baru boleh dibuka pas della udah balik ke rumbai yaa.. kalau udah tau jadwalnya, infoin ke abang yaww",
           image: "./assets/images/pekanbaru.jpg",
           imageAlt: "Ilustrasi meja belajar cerah di kamar kos dengan pot bunga kawat bulu",
-          note: "selamat balik ke rutinitas kampus ya.\n\ntaruh pot kecil ini di pojok meja. jangan lupa mam, jangan sering-sering jaga jarak sama nasi. kalau suatu malam tugas lagi numpuk, putar lagi lagu della sebentar, atau langsung chat abang aja.",
+          note: "selamat balik ke rutinitas kampus yaa..\n\ntaruh pot kecil ini di pojok meja. jangan sering telat mam, apalagi lupain mam karena lagi sibuk-sibuknyaa.\n\nkalau suatu malam ngerasa sepi, telpon aja abang langsung biar kalo tepar orangnya kebangun.",
           sign: "mangat terus di rumbai"
         },
         {
@@ -2342,6 +2365,11 @@
         "hoax kalau bilang gak penasaran, tunggu hitung mundurnya sampai nol yaa",
         "jangan ngintip dulu dong, simpan buat dibuka pas udah nyampe",
         "tahan dulu tangannya della, nanti segelnya kebuka sendiri kok"
+      ],
+      lockedPendingResponses: [
+        "kapan balik ke rumbai nih? infoin ke abang yaww biar segelnya dibuka",
+        "eits, sabar dulu yaa.. kasih tau abang dulu kapan nyampenya",
+        "jangan ngintip dulu dong tuan putri, kabarin abang dulu jadwal ke rumbainya yaww"
       ],
 
       // Konfigurasi game puzzle 3x3 & tumpukan foto polaroid yang kebuka pas puzzle selesai
@@ -3014,8 +3042,13 @@
       }
     }
 
+    function isPendingUnlock(unlockAt) {
+      return typeof unlockAt === "string" && unlockAt.trim().toLowerCase() === "pending";
+    }
+
     function getRemainingMs(unlockAt) {
       if (!unlockAt || isPreviewOpen()) return 0;
+      if (isPendingUnlock(unlockAt)) return Number.POSITIVE_INFINITY;
       const target = new Date(unlockAt).getTime();
       if (Number.isNaN(target)) return 0;
       return Math.max(0, target - Date.now());
@@ -3176,21 +3209,31 @@
       btn.setAttribute("data-locked-id", card.id);
       btn.setAttribute("aria-label", "Surat tersegel untuk " + card.where + ". Belum bisa dibuka.");
 
-      const cd = formatCountdownParts(remainingMs);
+      const isPending = !Number.isFinite(remainingMs);
+      let countdownHtml = "";
+      if (isPending) {
+        countdownHtml = `<div class="countdown-box is-pending"><span>jadwal balik masih belum ditentuin</span></div>`;
+      } else {
+        const cd = formatCountdownParts(remainingMs);
+        countdownHtml = `
+          <div class="countdown-box" data-cd-for="${card.id}">
+            <span class="cd-unit"><span class="cd-d">${cd.days}</span><span class="cd-lbl">hari</span></span>
+            <span>·</span>
+            <span class="cd-unit"><span class="cd-h">${cd.hours}</span><span class="cd-lbl">jam</span></span>
+            <span>·</span>
+            <span class="cd-unit"><span class="cd-m">${cd.mins}</span><span class="cd-lbl">mnt</span></span>
+            <span>·</span>
+            <span class="cd-unit"><span class="cd-s">${cd.secs}</span><span class="cd-lbl">dtk</span></span>
+          </div>
+        `;
+      }
+
       btn.innerHTML = `
         <div class="wax-seal" aria-hidden="true">✿</div>
         <p class="sealed-where">${card.where}</p>
         <h3 class="sealed-title">${card.title}</h3>
         <p class="sealed-hint">${card.lockedHint}</p>
-        <div class="countdown-box" data-cd-for="${card.id}">
-          <span class="cd-unit"><span class="cd-d">${cd.days}</span><span class="cd-lbl">hari</span></span>
-          <span>·</span>
-          <span class="cd-unit"><span class="cd-h">${cd.hours}</span><span class="cd-lbl">jam</span></span>
-          <span>·</span>
-          <span class="cd-unit"><span class="cd-m">${cd.mins}</span><span class="cd-lbl">mnt</span></span>
-          <span>·</span>
-          <span class="cd-unit"><span class="cd-s">${cd.secs}</span><span class="cd-lbl">dtk</span></span>
-        </div>
+        ${countdownHtml}
         <p class="sealed-reply" role="status" aria-live="polite"></p>
       `;
 
@@ -3204,7 +3247,10 @@
         }
         const count = lockedTapCounts[card.id] || 0;
         lockedTapCounts[card.id] = count + 1;
-        const msg = SITE_CONFIG.lockedResponses[count % SITE_CONFIG.lockedResponses.length];
+        const pool = isPending && SITE_CONFIG.lockedPendingResponses && SITE_CONFIG.lockedPendingResponses.length
+          ? SITE_CONFIG.lockedPendingResponses
+          : SITE_CONFIG.lockedResponses;
+        const msg = pool[count % pool.length];
         replyEl.textContent = msg;
         replyEl.classList.add("is-visible");
 
