@@ -2337,7 +2337,7 @@
           tilt: "0.9deg",
           // Set ke "pending" selama jadwal ke Rumbai belum pasti; ganti ke format WIB saat tanggalnya sudah fix:
           unlockAt: "pending",
-          lockedHint: "baru boleh dibuka pas della udah balik ke rumbai yaa.. kalau udah tau jadwalnya, infoin ke abang yaww",
+          lockedHint: "baru boleh dibuka pas della udah balik ke rumbai yaa",
           image: "./assets/images/pekanbaru.jpg",
           imageAlt: "Ilustrasi meja belajar cerah di kamar kos dengan pot bunga kawat bulu",
           note: "selamat balik ke rutinitas kampus yaa..\n\ntaruh pot kecil ini di pojok meja. jangan sering telat mam, apalagi lupain mam karena lagi sibuk-sibuknyaa.\n\nkalau suatu malam ngerasa sepi, telpon aja abang langsung biar kalo tepar orangnya kebangun.",
@@ -2367,9 +2367,9 @@
         "tahan dulu tangannya della, nanti segelnya kebuka sendiri kok"
       ],
       lockedPendingResponses: [
-        "kapan balik ke rumbai nih? infoin ke abang yaww biar segelnya dibuka",
-        "eits, sabar dulu yaa.. kasih tau abang dulu kapan nyampenya",
-        "jangan ngintip dulu dong tuan putri, kabarin abang dulu jadwal ke rumbainya yaww"
+        "eits, segelnya belum ada tanggalnya nih.. sabar dulu yaa",
+        "hoax kalau gak penasaran, tunggu nyampe kosan dulu yaww",
+        "tahan dulu tangannya tuan putri, belum waktunya dibuka"
       ],
 
       // Konfigurasi game puzzle 3x3 & tumpukan foto polaroid yang kebuka pas puzzle selesai
@@ -3212,7 +3212,7 @@
       const isPending = !Number.isFinite(remainingMs);
       let countdownHtml = "";
       if (isPending) {
-        countdownHtml = `<div class="countdown-box is-pending"><span>jadwal balik masih belum ditentuin</span></div>`;
+        countdownHtml = `<div class="countdown-box is-pending"><span>jadwalnya masih belum pasti · infoin ke abang yaww</span></div>`;
       } else {
         const cd = formatCountdownParts(remainingMs);
         countdownHtml = `
