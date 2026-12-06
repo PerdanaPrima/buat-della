@@ -2311,8 +2311,9 @@
           tilt: "-1deg",
           unlockAt: null, // null = langsung bisa dibuka sekarang
           lockedHint: "",
-          image: "./assets/images/duri.jpg",
-          imageAlt: "Foto momen presentasi akhir magang di Duri",
+          image: "./assets/images/duri.jpg?v=2",
+          imagePos: "50% 60%",
+          imageAlt: "Foto momen presentasi akhir magang Della di PT. Mobilkom Telekomindo Duri",
           note: "makasih ya selama di duri udah warnain hari abang, semoga sampai selama-lamanya yaa.. dari yang awalnya gak kenal, sampai jadi orang yang paling sering dicariin tiap hari.",
           sign: "bangga sama della"
         },
@@ -3139,7 +3140,7 @@
       front.className = "pc-face pc-front";
       front.innerHTML = `
         <div class="pc-photo">
-          <img src="${card.image}" alt="${card.imageAlt}" loading="lazy" />
+          <img src="${card.image}" alt="${card.imageAlt}" loading="lazy" style="object-position:${card.imagePos || "50% 50%"}" />
         </div>
         <div class="pc-front-meta">
           <div>
