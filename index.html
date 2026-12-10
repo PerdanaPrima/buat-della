@@ -2290,7 +2290,7 @@
       waDisplay: "082283432739",
       heroSign: "- abang",
 
-      // 4 surat/kartu pos: Duri & Minas terbuka, Pekanbaru (Rumbai) nunggu kabar, Berastagi terkunci countdown!
+      // 5 surat/kartu pos: Duri & Minas terbuka, Medan terbuka 12:00 WIB hari ini, Berastagi countdown, Pekanbaru (Rumbai) nunggu kabar!
       // Format waktu WIB: "YYYY-MM-DDTHH:mm:ss+07:00" | null = langsung terbuka | "pending" = nunggu jadwal
       chapters: [
         {
@@ -2331,25 +2331,25 @@
           sign: "rehat dulu yaa"
         },
         {
-          id: "pekanbaru",
-          where: "pekanbaru · rumbai",
-          title: "balik lagi ke meja kuliah",
-          caption: "pot kecil ini siap duduk di pojok meja rumbai",
-          tilt: "0.9deg",
-          // Set ke "pending" selama jadwal ke Rumbai belum pasti; ganti ke format WIB saat tanggalnya sudah fix:
-          unlockAt: "pending",
-          lockedHint: "baru boleh dibuka pas della udah balik ke rumbai yaa",
-          image: "./assets/images/pekanbaru.jpg",
-          imageAlt: "Ilustrasi meja belajar cerah di kamar kos dengan pot bunga kawat bulu",
-          note: "selamat balik ke rutinitas kampus yaa..\n\ntaruh pot kecil ini di pojok meja. jangan sering telat mam, apalagi lupain mam karena lagi sibuk-sibuknyaa.\n\nkalau suatu malam ngerasa sepi, telpon aja abang langsung biar kalo tepar orangnya kebangun.",
-          sign: "mangat terus di rumbai"
+          id: "medan",
+          where: "medan, sumut",
+          title: "ketemu catherine di medan",
+          caption: "have fun bareng bestie, tapi inget jam pulang yaww",
+          tilt: "-0.6deg",
+          // Terbuka hari ini 10 Des 2026 jam 12:00 siang WIB:
+          unlockAt: "2026-12-10T12:00:00+07:00",
+          lockedHint: "baru boleh dibuka jam 12 siang hari ini pas udah di medan yaa",
+          image: "./assets/images/medan.jpg",
+          imageAlt: "Ilustrasi sudut kafe cerah di Medan dengan dua minuman dingin, camilan, dan laptop",
+          note: "semoga bimbingan laporan KP online-nya terkejar yaa hari ini.\n\nnanti di medan have fun sama catherine, tapi pakaiannya jangan seksi-seksi banget, sama jangan pulang malam-malam banget juga yaa.. apa mau diculik di mobil lagi part 2? hehe",
+          sign: "tiati di medan yaww"
         },
         {
           id: "berastagi",
           where: "berastagi, sumut",
           title: "akhirnya sampai rumah",
           caption: "udara dingin, masakan rumah, dan full turu",
-          tilt: "-0.7deg",
+          tilt: "0.8deg",
           // Ganti tanggal & jam kedatangan di Berastagi di sini (WIB +07:00):
           unlockAt: "2027-01-10T00:00:00+07:00",
           lockedHint: "baru boleh dibuka pas della udah sampai di berastagi yaa",
@@ -2357,6 +2357,20 @@
           imageAlt: "Ilustrasi pagi berkabut di Berastagi dengan secangkir teh hangat",
           note: "selamat sampai rumah yaa tuan putri..\n\ndi sini gak usah mikirin deadline atau alarm dulu. puas-puasin ketemu keluarga, makan masakan rumah, sama turu sepuasnya.",
           sign: "have fun di rumah yaww"
+        },
+        {
+          id: "pekanbaru",
+          where: "pekanbaru · rumbai",
+          title: "balik lagi ke meja kuliah",
+          caption: "pot kecil ini siap duduk di pojok meja rumbai",
+          tilt: "-0.7deg",
+          // Set ke "pending" selama jadwal ke Rumbai belum pasti; ganti ke format WIB saat tanggalnya sudah fix:
+          unlockAt: "pending",
+          lockedHint: "baru boleh dibuka pas della udah balik ke rumbai yaa",
+          image: "./assets/images/pekanbaru.jpg",
+          imageAlt: "Ilustrasi meja belajar cerah di kamar kos dengan pot bunga kawat bulu",
+          note: "selamat balik ke rutinitas kampus yaa..\n\ntaruh pot kecil ini di pojok meja. jangan sering telat mam, apalagi lupain mam karena lagi sibuk-sibuknyaa.\n\nkalau suatu malam ngerasa sepi, telpon aja abang langsung biar kalo tepar orangnya kebangun.",
+          sign: "mangat terus di rumbai"
         }
       ],
 
